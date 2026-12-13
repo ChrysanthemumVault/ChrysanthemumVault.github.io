@@ -349,6 +349,11 @@
   "genre": "FIG.PAIR",
   "theme": "POP.TOON"
  },
+ "CV-0105": {
+  "class": "PTG",
+  "genre": "FIG",
+  "theme": "NAT + SYM"
+ },
  "CV-0107": {
   "class": "PTG",
   "genre": "LAN.NAT",
@@ -363,6 +368,11 @@
   "class": "PTG",
   "genre": "LAN.CITY",
   "theme": "POP.TOON"
+ },
+ "CV-0110": {
+  "class": "PTG",
+  "genre": "POR.SELF",
+  "theme": "POP + NAT"
  },
  "CV-0112": {
   "class": "PTG",
@@ -409,6 +419,11 @@
   "genre": "FIG.SOLO",
   "theme": "LIFE.HOME"
  },
+ "CV-0127": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "SYM.TAROT"
+ },
  "CV-0133": {
   "class": "PTG",
   "genre": "FIG.SOLO",
@@ -443,6 +458,11 @@
   "class": "PTG",
   "genre": "POR",
   "theme": "POP.COMIC + POP.FILM"
+ },
+ "CV-0156": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "FAN + MYTH"
  },
  "CV-0157": {
   "class": "PTG",
@@ -543,6 +563,16 @@
   "class": "PTG",
   "genre": "LAN.IMAG",
   "theme": "FAN + NAT.FLORA"
+ },
+ "CV-0191": {
+  "class": "PTG",
+  "genre": "LAN.IMAG",
+  "theme": "NAT"
+ },
+ "CV-0192": {
+  "class": "PTG",
+  "genre": "ANI",
+  "theme": "NAT.FAUNA"
  },
  "CV-0201": {
   "class": "BOX",

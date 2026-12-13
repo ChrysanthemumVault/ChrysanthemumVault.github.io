@@ -69,6 +69,13 @@
     "tag": "Dark disc",
     "cap": "The disc painted dark, before the gold leaf.",
     "alt": "The painting with the disc behind the figures painted dark brown"
+   },
+   {
+    "src": "assets/images/process/cv-0042/making-03.jpg",
+    "thumb": "assets/images/process/cv-0042/making-03-thumb.jpg",
+    "tag": "Ground for the gold",
+    "cap": "The disc darkened, ready for the gold leaf.",
+    "alt": "The painting before gilding: the two figures against a dark violet ground"
    }
   ],
   "refs": [
@@ -146,6 +153,20 @@
     "tag": "Photograph",
     "cap": "Reference photograph of a sycamore.",
     "alt": "A photograph looking up into the branches of a sycamore tree"
+   },
+   {
+    "src": "assets/images/process/cv-0003/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0003/reference-02-thumb.jpg",
+    "tag": "Colour sketch",
+    "cap": "A sketchbook study of the tree in watercolour.",
+    "alt": "A sketchbook page: the branching trunk of a tree in pale watercolour with patches of green leaves"
+   },
+   {
+    "src": "assets/images/process/cv-0003/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0003/reference-03-thumb.jpg",
+    "tag": "Bark study",
+    "cap": "A sketchbook study of the bark in blue and tan.",
+    "alt": "A sketchbook page: a tree trunk in patches of blue and tan among green leaf shapes"
    }
   ]
  },
@@ -164,6 +185,13 @@
     "tag": "First washes",
     "cap": "The first washes of colour.",
     "alt": "Soft washes of purple, green, blue, yellow, pink and red tufts on a white panel"
+   },
+   {
+    "src": "assets/images/process/cv-0021/making-05.jpg",
+    "thumb": "assets/images/process/cv-0021/making-05-thumb.jpg",
+    "tag": "Sketch, close",
+    "cap": "A closer view of the watercolour sketch: the Lorax on the tallest tuft.",
+    "alt": "Close view of a watercolour sketch: a small orange figure on top of a violet tuft"
    },
    {
     "src": "assets/images/process/cv-0021/making-03.jpg",
@@ -228,6 +256,27 @@
     "tag": "Digital study",
     "cap": "A digital study for the solar sail.",
     "alt": "A digital study of a blue winged craft with a round web of sail lines beside the tower"
+   },
+   {
+    "src": "assets/images/process/cv-0023/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0023/reference-03-thumb.jpg",
+    "tag": "Poster study I",
+    "cap": "A poster treatment with invented lettering, made with an image generator from the painting.",
+    "alt": "The painting reworked as a poster: the blue ship and white tower on red, under a block of invented lettering"
+   },
+   {
+    "src": "assets/images/process/cv-0023/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0023/reference-04-thumb.jpg",
+    "tag": "Poster study II",
+    "cap": "A poster treatment with invented lettering, made with an image generator from the painting.",
+    "alt": "The painting reworked as a poster: the blue ship and white tower on red, under a block of invented lettering"
+   },
+   {
+    "src": "assets/images/process/cv-0023/reference-05.jpg",
+    "thumb": "assets/images/process/cv-0023/reference-05-thumb.jpg",
+    "tag": "Poster study III",
+    "cap": "A poster treatment with invented lettering, made with an image generator from the painting.",
+    "alt": "The painting reworked as a poster: the blue ship and white tower on red, under a block of invented lettering"
    }
   ]
  },
@@ -269,6 +318,27 @@
     "tag": "Line version",
     "cap": "The design in line.",
     "alt": "A black and white line version of the seated man with a hookah before domes and minarets"
+   },
+   {
+    "src": "assets/images/process/cv-0026/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0026/reference-04-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study made with an image generator from the artist's prompt, without the lettering.",
+    "alt": "An Art Nouveau study of a red-haired youth seated in a white drape inside an ornamental arch"
+   },
+   {
+    "src": "assets/images/process/cv-0026/reference-05.jpg",
+    "thumb": "assets/images/process/cv-0026/reference-05-thumb.jpg",
+    "tag": "Second study",
+    "cap": "A second generated study of the figure.",
+    "alt": "A second Art Nouveau study of the red-haired youth, seen from the side"
+   },
+   {
+    "src": "assets/images/process/cv-0026/reference-06.jpg",
+    "thumb": "assets/images/process/cv-0026/reference-06-thumb.jpg",
+    "tag": "Colour trial",
+    "cap": "The painting in progress run through an image generator to try out the colour.",
+    "alt": "A coloured rendering of the composition: the youth in a dark drape under a green and gold Camel sign"
    }
   ]
  },
@@ -389,7 +459,15 @@
     "alt": "A tall white panel ruled in squares, some filled with greens, purple and yellow"
    }
   ],
-  "refs": []
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0047/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0047/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "The first sketch of the grid, in pencil.",
+    "alt": "A sketchbook page ruled in pencil with a scatter of shaded squares"
+   }
+  ]
  },
  "CV-0048": {
   "wip": [
@@ -415,7 +493,57 @@
     "alt": "Interlocking walkways and stairs in black, white, green and pink with a small red and white creature resting"
    }
   ],
-  "refs": []
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0048/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-01-thumb.jpg",
+    "tag": "Creature study",
+    "cap": "The creature in red and orange pencil, with the artist's notes.",
+    "alt": "A long-necked creature with a spiky mane drawn in red and orange pencil on graph paper, with handwritten notes"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-02-thumb.jpg",
+    "tag": "Blue mane",
+    "cap": "A second study, with a blue mane.",
+    "alt": "The creature lying down, drawn in tan pencil with a blue mane and tail"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-03-thumb.jpg",
+    "tag": "Aqueduct",
+    "cap": "The aqueduct in pencil on graph paper.",
+    "alt": "A pencil drawing of arches, channels and stairways on graph paper"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-04-thumb.jpg",
+    "tag": "Creature placed",
+    "cap": "The creature set inside the aqueduct.",
+    "alt": "A pencil drawing of curving channels and arches with the creature drawn in red at the centre"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-05.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-05-thumb.jpg",
+    "tag": "Seussian landscape",
+    "cap": "The creature resting in a landscape, in colour.",
+    "alt": "The creature lying on a green hillside beside a twisting tree, in coloured pencil"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-06.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-06-thumb.jpg",
+    "tag": "Sketchbook page",
+    "cap": "A sketchbook page with blossoms and a faint study.",
+    "alt": "A sketchbook page with a cluster of blossoms at the left and a faint pencil study at the right"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-07.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-07-thumb.jpg",
+    "tag": "Notes",
+    "cap": "A page of notes and small sketches filed with this work.",
+    "alt": "A sketchbook page of handwritten notes around a pencil drawing of an arch built of bricks"
+   }
+  ]
  },
  "CV-0049": {
   "wip": [],
@@ -565,6 +693,13 @@
     "tag": "Line study",
     "cap": "A line study for the composition.",
     "alt": "A line drawing of a slender man leaning on a stepped column beside jars, under a curtain and a hanging lamp"
+   },
+   {
+    "src": "assets/images/process/cv-0055/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0055/reference-02-thumb.jpg",
+    "tag": "Found painting",
+    "cap": "A digital painting of Bagoas found online, where the pose began.",
+    "alt": "A dark digital painting of a young man in a draped cloth leaning against a column by lamplight"
    }
   ]
  },
@@ -606,11 +741,25 @@
     "tag": "Second sketch",
     "cap": "A second sketch, with a city under the tree.",
     "alt": "A sketch of a wide tree with a small city among its roots"
+   },
+   {
+    "src": "assets/images/process/cv-0057/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0057/reference-03-thumb.jpg",
+    "tag": "Whole spread",
+    "cap": "The pencil sketch again, the whole sketchbook spread.",
+    "alt": "A sketchbook spread in pencil: a wide tree with a dark band of foliage and spreading roots, rings drawn faintly above"
    }
   ]
  },
  "CV-0071": {
   "wip": [
+   {
+    "src": "assets/images/process/cv-0071/making-03.jpg",
+    "thumb": "assets/images/process/cv-0071/making-03-thumb.jpg",
+    "tag": "First pass in white",
+    "cap": "The blossoms laid in white, before the leaves were worked up.",
+    "alt": "An early stage: white lilac sprays in a glass vase on a pink cloth against a dark ground"
+   },
    {
     "src": "assets/images/process/cv-0071/making-01.jpg",
     "thumb": "assets/images/process/cv-0071/making-01-thumb.jpg",
@@ -694,6 +843,13 @@
     "tag": "Border study",
     "cap": "A study with an Art Nouveau border.",
     "alt": "The two uniformed men smiling at each other inside a border of lilies"
+   },
+   {
+    "src": "assets/images/process/cv-0090/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0090/reference-04-thumb.jpg",
+    "tag": "Second variation",
+    "cap": "A second generated variation of the kiss.",
+    "alt": "An illustration of two men kissing, one in a blue star uniform, the other with a metal arm and a rifle slung in front"
    }
   ]
  },
@@ -809,6 +965,41 @@
     "tag": "Perspective grid",
     "cap": "A perspective grid for the composition.",
     "alt": "Thin blue perspective lines on black marking out the towers and the bridge"
+   },
+   {
+    "src": "assets/images/process/cv-0094/reference-05.jpg",
+    "thumb": "assets/images/process/cv-0094/reference-05-thumb.jpg",
+    "tag": "Line version, blue",
+    "cap": "The composition in blue line.",
+    "alt": "A blue line drawing of domed towers on either side of a waterfall, joined by a bridge"
+   },
+   {
+    "src": "assets/images/process/cv-0094/reference-06.jpg",
+    "thumb": "assets/images/process/cv-0094/reference-06-thumb.jpg",
+    "tag": "Light and value",
+    "cap": "A study of the ruin overgrown, made to work out light and value.",
+    "alt": "A study of the towers overgrown with vines on either side of a waterfall"
+   },
+   {
+    "src": "assets/images/process/cv-0094/reference-07.jpg",
+    "thumb": "assets/images/process/cv-0094/reference-07-thumb.jpg",
+    "tag": "Daylight study",
+    "cap": "A generated study of the city whole, in daylight.",
+    "alt": "A bright study of white towers with gold domes around a waterfall and an arched bridge"
+   },
+   {
+    "src": "assets/images/process/cv-0094/reference-08.jpg",
+    "thumb": "assets/images/process/cv-0094/reference-08-thumb.jpg",
+    "tag": "Pencil study",
+    "cap": "A generated pencil study of the ruin.",
+    "alt": "A pencil-style study of ruined arcaded towers either side of a waterfall and bridge"
+   },
+   {
+    "src": "assets/images/process/cv-0094/reference-09.jpg",
+    "thumb": "assets/images/process/cv-0094/reference-09-thumb.jpg",
+    "tag": "White on black",
+    "cap": "The line drawing reversed to white on black.",
+    "alt": "A white-on-black line drawing of the canyon city with its bridge and waterfall"
    }
   ]
  },
@@ -835,6 +1026,13 @@
     "tag": "Full length",
     "cap": "A full-length version.",
     "alt": "A line drawing of the horned, goat-legged man standing full length beside the lamp post"
+   },
+   {
+    "src": "assets/images/process/cv-0097/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0097/reference-04-thumb.jpg",
+    "tag": "Second line version",
+    "cap": "A second line version, the scarf in red.",
+    "alt": "A line study of a horned, bearded satyr in a red scarf taking a selfie beside a lamp post in snowy woods"
    }
   ]
  },
@@ -922,6 +1120,27 @@
     "tag": "Shopping centre",
     "cap": "A shopping centre from The Jetsons, found online.",
     "alt": "Blue towers and a sign lettered Shopping Center and Parking"
+   },
+   {
+    "src": "assets/images/process/cv-0109/reference-05.jpg",
+    "thumb": "assets/images/process/cv-0109/reference-05-thumb.jpg",
+    "tag": "Background",
+    "cap": "A background from The Jetsons, found online.",
+    "alt": "A wide cartoon background of towers on stilts and floating platforms against a pale sky"
+   },
+   {
+    "src": "assets/images/process/cv-0109/reference-06.jpg",
+    "thumb": "assets/images/process/cv-0109/reference-06-thumb.jpg",
+    "tag": "City drawing",
+    "cap": "A retro-futurist city drawing gathered for reference.",
+    "alt": "A sepia line drawing of a retro-futurist city of domes, towers and walkways"
+   },
+   {
+    "src": "assets/images/process/cv-0109/reference-07.jpg",
+    "thumb": "assets/images/process/cv-0109/reference-07-thumb.jpg",
+    "tag": "Wide drawing",
+    "cap": "A wide concept drawing, found online.",
+    "alt": "A wide sepia concept drawing of a curving retro-futurist interior"
    }
   ]
  },
@@ -935,11 +1154,25 @@
     "alt": "A pale blue and white painting of a sleeping face inside rings and interlaced arcs"
    },
    {
+    "src": "assets/images/process/cv-0114/making-06.jpg",
+    "thumb": "assets/images/process/cv-0114/making-06-thumb.jpg",
+    "tag": "Dotted ring",
+    "cap": "The dotted ring drawn round the face.",
+    "alt": "An early stage: a pale face with closed eyes inside a ring of dots, the pattern in thin blue line"
+   },
+   {
     "src": "assets/images/process/cv-0114/making-02.jpg",
     "thumb": "assets/images/process/cv-0114/making-02-thumb.jpg",
     "tag": "Blue ring",
     "cap": "The dark blue ring added.",
     "alt": "The face inside a strong dark blue ring, with dotted borders"
+   },
+   {
+    "src": "assets/images/process/cv-0114/making-07.jpg",
+    "thumb": "assets/images/process/cv-0114/making-07-thumb.jpg",
+    "tag": "Grey ring",
+    "cap": "A grey ring laid inside the blue one.",
+    "alt": "The painting in progress: the face inside a grey ring and a dark blue ring, the petals pale blue"
    },
    {
     "src": "assets/images/process/cv-0114/making-03.jpg",
@@ -1036,6 +1269,13 @@
     "tag": "Earlier state",
     "cap": "An earlier state, the palaces still unpainted.",
     "alt": "Red and white domed palaces above a dark wall of blue waterfalls, with a swan at the lower right"
+   },
+   {
+    "src": "assets/images/process/cv-0116/making-04.jpg",
+    "thumb": "assets/images/process/cv-0116/making-04-thumb.jpg",
+    "tag": "Palaces in colour",
+    "cap": "A later state: the palaces in colour, a tree at the centre of the lower band.",
+    "alt": "The panel in progress: domed palaces in brown and gold under a night sky, a tree and a swan in the lower band"
    }
   ],
   "refs": [],
@@ -1057,6 +1297,20 @@
     "tag": "Early stage",
     "cap": "An early stage.",
     "alt": "The portrait in profile with the green shirt painted and the background still pale"
+   },
+   {
+    "src": "assets/images/process/cv-0011/making-02.jpg",
+    "thumb": "assets/images/process/cv-0011/making-02-thumb.jpg",
+    "tag": "Yellow ground",
+    "cap": "The yellow ground and the brown squares laid in.",
+    "alt": "The self-portrait in progress: a man in profile in a green shirt against a yellow wall with brown squares"
+   },
+   {
+    "src": "assets/images/process/cv-0011/making-03.jpg",
+    "thumb": "assets/images/process/cv-0011/making-03-thumb.jpg",
+    "tag": "On the wall",
+    "cap": "A later state, hung on the studio wall.",
+    "alt": "The self-portrait hanging on a white wall, the skin tones worked up, an orange edge showing"
    }
   ],
   "refs": [
@@ -1268,6 +1522,13 @@
     "tag": "Line study",
     "cap": "A line study for the card.",
     "alt": "An Art Nouveau tarot design in line of a bearded man enthroned in robes, lettered The High Priestess"
+   },
+   {
+    "src": "assets/images/process/cv-0178/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0178/reference-02-thumb.jpg",
+    "tag": "Colour study",
+    "cap": "A generated colour study for the card.",
+    "alt": "A tarot-card study in gold and brown of a seated bare-chested man in a grey robe, hand at his chin"
    }
   ]
  },
@@ -1279,6 +1540,13 @@
     "tag": "Begun",
     "cap": "The figure begun in pale blue against the towers.",
     "alt": "A faceless figure in a pale blue gown raising one hand among grey towers"
+   },
+   {
+    "src": "assets/images/process/cv-0058/making-02.jpg",
+    "thumb": "assets/images/process/cv-0058/making-02-thumb.jpg",
+    "tag": "The dress turned green",
+    "cap": "The dress repainted green, the face still blank.",
+    "alt": "The painting in progress: a figure in a green gown with a blank face among grey towers"
    }
   ],
   "refs": [
@@ -1302,6 +1570,13 @@
     "tag": "Black and white",
     "cap": "The study reversed to white on black.",
     "alt": "The figure in the gown drawn in white on a black ground"
+   },
+   {
+    "src": "assets/images/process/cv-0058/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0058/reference-04-thumb.jpg",
+    "tag": "Second line version",
+    "cap": "A second line version of the study.",
+    "alt": "A pencil-style study of a robed woman holding a small galaxy in one hand, city towers behind her"
    }
   ]
  },
@@ -1364,6 +1639,13 @@
     "alt": "A loose blue sketch of three figures on canvas"
    },
    {
+    "src": "assets/images/process/cv-0008/making-04.jpg",
+    "thumb": "assets/images/process/cv-0008/making-04-thumb.jpg",
+    "tag": "First colour",
+    "cap": "Colour laid over the drawing, the canvas turned on its side.",
+    "alt": "An early stage in pastel colour: three robed figures in red, yellow and violet"
+   },
+   {
     "src": "assets/images/process/cv-0008/making-02.jpg",
     "thumb": "assets/images/process/cv-0008/making-02-thumb.jpg",
     "tag": "Robes blocked in",
@@ -1405,6 +1687,13 @@
     "tag": "Colour page",
     "cap": "A colour model page of the character, found online.",
     "alt": "A pink cartoon mountain lion in collar and cuffs, striking a pose"
+   },
+   {
+    "src": "assets/images/process/cv-0017/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0017/reference-03-thumb.jpg",
+    "tag": "Cartoon still",
+    "cap": "A still of Snagglepuss outside his cave, found online.",
+    "alt": "A cartoon still: a pink mountain lion with raised arms beside a blue rock cave with a door"
    }
   ],
   "wip": [
@@ -1414,6 +1703,13 @@
     "tag": "Underpainting",
     "cap": "The underpainting: trees and figure in thin pink over yellow.",
     "alt": "Faint pink trees and a small pink figure over a pale yellow ground"
+   },
+   {
+    "src": "assets/images/process/cv-0017/making-05.jpg",
+    "thumb": "assets/images/process/cv-0017/making-05-thumb.jpg",
+    "tag": "Bushes added",
+    "cap": "The underpainting with the bushes laid in.",
+    "alt": "The painting at an early stage: pale pink trees and figure on yellow, with green bushes added"
    },
    {
     "src": "assets/images/process/cv-0017/making-02.jpg",
@@ -1554,6 +1850,15 @@
     "cap": "A drawing by another artist, found online, used for the pose.",
     "alt": "A drawing of a bound, kneeling half-orc seen from the side"
    }
+  ],
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0046/making-01.jpg",
+    "thumb": "assets/images/process/cv-0046/making-01-thumb.jpg",
+    "tag": "Ink drawing",
+    "cap": "The ink drawing on the canvas, before the colour washes.",
+    "alt": "The canvas at the ink stage: a bearded half-orc kneeling with his hands bound behind him, looking up"
+   }
   ]
  },
  "CV-0077": {
@@ -1564,6 +1869,13 @@
     "tag": "Generated study",
     "cap": "A study made with an image generator from the artist's prompt.",
     "alt": "A muscular cartoon camel in a white harness and shorts, smoking"
+   },
+   {
+    "src": "assets/images/process/cv-0077/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0077/reference-02-thumb.jpg",
+    "tag": "Second study",
+    "cap": "A second generated study, in a white harness.",
+    "alt": "A generated study of a muscular camel figure in a white harness and white briefs, holding a cigarette pack"
    }
   ]
  },
@@ -1600,6 +1912,41 @@
     "tag": "Line version",
     "cap": "A study in line.",
     "alt": "A line drawing of a skull-faced figure in an ornate tarot border, titled Death"
+   },
+   {
+    "src": "assets/images/process/cv-0108/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-04-thumb.jpg",
+    "tag": "Study: the scythe",
+    "cap": "Another study gathered for the card: Death as a young man with a scythe.",
+    "alt": "A tarot-card study of a dark-haired man in a black robe holding a scythe, framed in gold"
+   },
+   {
+    "src": "assets/images/process/cv-0108/reference-05.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-05-thumb.jpg",
+    "tag": "Study: hooded",
+    "cap": "Another study for the card, hooded and skull-faced.",
+    "alt": "A tarot-card study in green and black of a hooded figure with a skull face and a skeletal hand"
+   },
+   {
+    "src": "assets/images/process/cv-0108/reference-06.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-06-thumb.jpg",
+    "tag": "Study: colour",
+    "cap": "The line study in colour.",
+    "alt": "A tarot-card study in brown and gold of a skull-faced man with one arm raised"
+   },
+   {
+    "src": "assets/images/process/cv-0108/reference-07.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-07-thumb.jpg",
+    "tag": "Study: skull and raven",
+    "cap": "A second generated study, with a skull, a raven and an hourglass.",
+    "alt": "A dark tarot-card study of a bare-chested man holding a skull, a raven at his shoulder"
+   },
+   {
+    "src": "assets/images/process/cv-0108/reference-08.jpg",
+    "thumb": "assets/images/process/cv-0108/reference-08-thumb.jpg",
+    "tag": "Study: Major Arcana",
+    "cap": "Another study for the card, with an hourglass and skulls.",
+    "alt": "A tarot-card study of a skull-faced, bare-chested man with an hourglass and a skull below"
    }
   ]
  },
@@ -1689,6 +2036,13 @@
     "tag": "Woodblock print",
     "cap": "An iris print after Ohara Koson, the source of the composition.",
     "alt": "A Japanese woodblock print of blue irises with long green leaves"
+   },
+   {
+    "src": "assets/images/process/cv-0168/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0168/reference-02-thumb.jpg",
+    "tag": "Second print",
+    "cap": "A second iris print, in blue, found online.",
+    "alt": "A Japanese woodblock print of blue irises with long green leaves"
    }
   ]
  },
@@ -1728,11 +2082,74 @@
  "CV-0203": {
   "wip": [
    {
+    "src": "assets/images/process/cv-0203/making-02.jpg",
+    "thumb": "assets/images/process/cv-0203/making-02-thumb.jpg",
+    "tag": "Star map: Ursa Minor",
+    "cap": "Design sheet for the north panel: the stars of Ursa Minor, with a stone for each.",
+    "alt": "Graph paper with black dots for stars, each labelled with a size and a gemstone, titled Ursa Minor"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-03.jpg",
+    "thumb": "assets/images/process/cv-0203/making-03-thumb.jpg",
+    "tag": "Star map: southern sky",
+    "cap": "Design sheet for the south panel: Centaurus, Crux and their neighbours.",
+    "alt": "Graph paper with black dots for stars inside a red border, and a list of stones in red ink"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-04.jpg",
+    "thumb": "assets/images/process/cv-0203/making-04-thumb.jpg",
+    "tag": "Star map: Scorpius",
+    "cap": "Design sheet for the west panel: Scorpius.",
+    "alt": "Graph paper with black dots for the stars of Scorpius and a list of stones beside them"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-05.jpg",
+    "thumb": "assets/images/process/cv-0203/making-05-thumb.jpg",
+    "tag": "Star map: Orion",
+    "cap": "Design sheet for the east panel: Orion.",
+    "alt": "Graph paper with black dots for the stars of Orion and a list of stones beside them"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-06.jpg",
+    "thumb": "assets/images/process/cv-0203/making-06-thumb.jpg",
+    "tag": "Reverse: vase",
+    "cap": "A design for a panel's reverse: a vase with a flowering branch, the stars as its nodes.",
+    "alt": "White pencil on grey paper: a round vase with a tall jointed branch, small circles marking points along it"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-07.jpg",
+    "thumb": "assets/images/process/cv-0203/making-07-thumb.jpg",
+    "tag": "Reverse: teapot",
+    "cap": "A design for a panel's reverse: a teapot with a stem of red flowers.",
+    "alt": "White and red pencil on grey paper: a teapot holding a tall stem of red flowers"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-08.jpg",
+    "thumb": "assets/images/process/cv-0203/making-08-thumb.jpg",
+    "tag": "Reverse: blossoms",
+    "cap": "A design for a panel's reverse: a vase of blossoms in green.",
+    "alt": "White and green pencil on grey paper: a footed vase with a spray of blossoms"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-09.jpg",
+    "thumb": "assets/images/process/cv-0203/making-09-thumb.jpg",
+    "tag": "Reverse: branches",
+    "cap": "A design for a panel's reverse: a vase of budding branches in violet.",
+    "alt": "A design drawn in violet and white line on grey paper: a vase holding tall budding branches"
+   },
+   {
     "src": "assets/images/process/cv-0203/making-01.jpg",
     "thumb": "assets/images/process/cv-0203/making-01-thumb.jpg",
     "tag": "Star chart",
     "cap": "The star positions plotted on graph paper, with notes.",
     "alt": "A sheet of graph paper with stars plotted and labelled in red and black ink"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-10.jpg",
+    "thumb": "assets/images/process/cv-0203/making-10-thumb.jpg",
+    "tag": "Reliquary sketch",
+    "cap": "The reliquary sketched in red on the worktable, beside a wooden mock-up of its frame.",
+    "alt": "A worktable with red pencil sketches of a small shrine-like case and a wooden frame model standing on the paper"
    }
   ]
  },
@@ -1744,6 +2161,41 @@
     "tag": "Lines drawn",
     "cap": "The top of the skull with the calendar stone drawn in white line.",
     "alt": "A teal skull seen from above with a round carved-stone design drawn in white, on a sheet of handwritten notes"
+   },
+   {
+    "src": "assets/images/process/cv-0206/making-02.jpg",
+    "thumb": "assets/images/process/cv-0206/making-02-thumb.jpg",
+    "tag": "Lines: front",
+    "cap": "The design in white line on the teal ground: the front.",
+    "alt": "The teal skull from the front with its design drawn in white line, on a table of markers and notes"
+   },
+   {
+    "src": "assets/images/process/cv-0206/making-03.jpg",
+    "thumb": "assets/images/process/cv-0206/making-03-thumb.jpg",
+    "tag": "Lines: left side",
+    "cap": "The left side in line.",
+    "alt": "The teal skull from the left with a seated figure drawn in white line"
+   },
+   {
+    "src": "assets/images/process/cv-0206/making-04.jpg",
+    "thumb": "assets/images/process/cv-0206/making-04-thumb.jpg",
+    "tag": "Lines: back",
+    "cap": "The pyramid on the back, in line.",
+    "alt": "The back of the teal skull with a stepped pyramid drawn in white line"
+   },
+   {
+    "src": "assets/images/process/cv-0206/making-05.jpg",
+    "thumb": "assets/images/process/cv-0206/making-05-thumb.jpg",
+    "tag": "Lines: right side",
+    "cap": "The right side in line, one patch primed white.",
+    "alt": "The teal skull from the right, drawn in white line, with a small patch painted white"
+   },
+   {
+    "src": "assets/images/process/cv-0206/making-06.jpg",
+    "thumb": "assets/images/process/cv-0206/making-06-thumb.jpg",
+    "tag": "Lines: base",
+    "cap": "The base in line, the skull tipped back.",
+    "alt": "The teal skull tipped back to show glyphs and a doorway drawn in white line on its base"
    }
   ]
  },
@@ -1771,6 +2223,20 @@
     "tag": "The lid",
     "cap": "The lid painted, on the worktable.",
     "alt": "A round white lid painted with a blue landscape, lying on a desk"
+   },
+   {
+    "src": "assets/images/process/cv-0207/making-02.jpg",
+    "thumb": "assets/images/process/cv-0207/making-02-thumb.jpg",
+    "tag": "Lid open",
+    "cap": "The lid open on the worktable, the lining showing.",
+    "alt": "The container on a worktable with its lid open, a lining of bright painted paper showing"
+   },
+   {
+    "src": "assets/images/process/cv-0207/making-03.jpg",
+    "thumb": "assets/images/process/cv-0207/making-03-thumb.jpg",
+    "tag": "On end",
+    "cap": "Stood on end: the painted side and the lining.",
+    "alt": "The container standing on end, blue-and-white painting outside and a brightly coloured lining inside"
    }
   ]
  },
@@ -1782,6 +2248,315 @@
     "tag": "Figure reference",
     "cap": "The reference image for the figure and his hammer.",
     "alt": "An illustration of a green-skinned nude half-orc in a collar and cuffs holding a large ornamented war hammer"
+   }
+  ]
+ },
+ "CV-0025": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0025/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0025/reference-01-thumb.jpg",
+    "tag": "Ray study",
+    "cap": "A coloured-pencil study of the sun's rays.",
+    "alt": "A yellow sunburst of straight rays around a white disc ringed with pale blue points"
+   }
+  ]
+ },
+ "CV-0072": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0072/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0072/reference-01-thumb.jpg",
+    "tag": "Marker sketch",
+    "cap": "A sketchbook drawing of the trees in driving rain.",
+    "alt": "A sketchbook page of loose green and blue marker lines: a row of trees under slanting rain"
+   }
+  ]
+ },
+ "CV-0213": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0213/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0213/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "The first pencil sketch, with a bee.",
+    "alt": "A pencil sketch on graph paper of a key with a yellow honeycomb head, among other small sketches"
+   },
+   {
+    "src": "assets/images/process/cv-0213/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0213/reference-02-thumb.jpg",
+    "tag": "Digital design",
+    "cap": "Digital drawings of the pendant, with notes on the stones.",
+    "alt": "Line drawings of a key-shaped pendant with a honeycomb head, seen from several sides, with handwritten notes"
+   }
+  ]
+ },
+ "CV-0217": {
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0217/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0217/detail-01-thumb.jpg",
+    "tag": "The face",
+    "cap": "The face at the centre of the sun.",
+    "alt": "Close view of a sun face with blue-lidded eyes inside a ring of dark blue points"
+   }
+  ]
+ },
+ "CV-0220": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0220/making-01.jpg",
+    "thumb": "assets/images/process/cv-0220/making-01-thumb.jpg",
+    "tag": "Underpainting",
+    "cap": "The underpainting in watercolour.",
+    "alt": "A pink pony beside a twisted tree under an orange canopy, in thin watercolour"
+   },
+   {
+    "src": "assets/images/process/cv-0220/making-02.jpg",
+    "thumb": "assets/images/process/cv-0220/making-02-thumb.jpg",
+    "tag": "In oil",
+    "cap": "On the easel, worked up in oil.",
+    "alt": "The painting on an easel: the pony in magenta with a blue mane beside a brown tree, an orange canopy and grey-blue cloud"
+   }
+  ]
+ },
+ "CV-0221": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0221/making-01.jpg",
+    "thumb": "assets/images/process/cv-0221/making-01-thumb.jpg",
+    "tag": "Waves blocked in",
+    "cap": "An earlier stage: the waves blocked in.",
+    "alt": "A canvas of sweeping blue and white wave forms under a yellow sky"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0221/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0221/reference-01-thumb.jpg",
+    "tag": "Found painting",
+    "cap": "A painting by Dr. Seuss, found online, the source of the composition.",
+    "alt": "A painting of tall stylized green waves with a small figure flying a kite above them"
+   }
+  ]
+ },
+ "CV-0223": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0223/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0223/reference-01-thumb.jpg",
+    "tag": "Cartoon still",
+    "cap": "A still from The Flintstones, found online.",
+    "alt": "A cartoon still: two women seated on a stone sofa in a cave living room"
+   },
+   {
+    "src": "assets/images/process/cv-0223/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0223/reference-02-thumb.jpg",
+    "tag": "Black and white",
+    "cap": "The still in black and white, for the drawing.",
+    "alt": "The same cartoon still in black and white"
+   }
+  ]
+ },
+ "CV-0225": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0225/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0225/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "A sketchbook drawing of the swirls in coloured pencil.",
+    "alt": "A sketchbook page of looping lines in blue and red pencil"
+   }
+  ],
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0225/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0225/detail-01-thumb.jpg",
+    "tag": "Close view",
+    "cap": "A close view of the painted surface.",
+    "alt": "Close view of the painting: a pink teardrop ringed by bands of mauve, navy and pale blue"
+   }
+  ]
+ },
+ "CV-0228": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0228/making-01.jpg",
+    "thumb": "assets/images/process/cv-0228/making-01-thumb.jpg",
+    "tag": "Chalk drawing",
+    "cap": "The dragon drawn in yellow chalk on the blue ground.",
+    "alt": "A canvas painted blue with the head and wing of a dragon outlined in yellow chalk"
+   },
+   {
+    "src": "assets/images/process/cv-0228/making-02.jpg",
+    "thumb": "assets/images/process/cv-0228/making-02-thumb.jpg",
+    "tag": "Dragon in white",
+    "cap": "The dragon painted in, with the rocks and sky under way.",
+    "alt": "The painting in progress: a white dragon on dark rocks against an orange sky and a dark blue sea"
+   },
+   {
+    "src": "assets/images/process/cv-0228/making-03.jpg",
+    "thumb": "assets/images/process/cv-0228/making-03-thumb.jpg",
+    "tag": "Later stage",
+    "cap": "A later stage, photographed at an angle.",
+    "alt": "The painting lying flat, seen at an angle: the white dragon, orange clouds and blue sea"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0228/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0228/reference-01-thumb.jpg",
+    "tag": "Found illustration",
+    "cap": "A fantasy illustration of a white dragon, found online, the source of the composition.",
+    "alt": "An illustration of a white dragon perched on a rock spire above the sea, with orange clouds behind"
+   }
+  ]
+ },
+ "CV-0229": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0229/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0229/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "A sketchbook drawing of the floating island and its tree, with a tower below.",
+    "alt": "A pencil sketch of an island floating in the air with a tree on top and a tall tower beside it, with notes"
+   },
+   {
+    "src": "assets/images/process/cv-0229/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0229/reference-02-thumb.jpg",
+    "tag": "Colour sketch",
+    "cap": "The floating island in colour, its tree in gold.",
+    "alt": "A sketchbook page: a floating island with a golden tree and hanging roots beside a small tower"
+   }
+  ]
+ },
+ "CV-0110": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0110/making-02.jpg",
+    "thumb": "assets/images/process/cv-0110/making-02-thumb.jpg",
+    "tag": "Drawing and first washes",
+    "cap": "The drawing with its first washes: the face in orange, the robe still in line.",
+    "alt": "An early stage: a face laid in orange, an embroidered robe in pencil line, a violet castle and tree behind"
+   },
+   {
+    "src": "assets/images/process/cv-0110/making-01.jpg",
+    "thumb": "assets/images/process/cv-0110/making-01-thumb.jpg",
+    "tag": "Before the beard",
+    "cap": "An earlier stage, the face still clean-shaven.",
+    "alt": "The self-portrait at an earlier stage, without the beard"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0110/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0110/reference-01-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study made with an image generator from the artist's own likeness, the source of the pose.",
+    "alt": "A black-and-white portrait study of a man in an embroidered robe before flowering branches"
+   }
+  ]
+ },
+ "CV-0127": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0127/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0127/reference-01-thumb.jpg",
+    "tag": "Sketch",
+    "cap": "A sketchbook drawing for the Queen of Cups: a crane and a sun.",
+    "alt": "A loose marker sketch of a crane, a red sun and looping lines"
+   }
+  ]
+ },
+ "CV-0156": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0156/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0156/reference-01-thumb.jpg",
+    "tag": "Found drawing",
+    "cap": "A digital drawing of the two figures, found online, the source of the composition.",
+    "alt": "A digital drawing of two men lying together, one red-skinned with horns"
+   }
+  ]
+ },
+ "CV-0191": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0191/making-01.jpg",
+    "thumb": "assets/images/process/cv-0191/making-01-thumb.jpg",
+    "tag": "Early colour",
+    "cap": "An early stage on the table, the valley still in pink.",
+    "alt": "The triangular canvas at an early stage: a yellow sky, blue peaks and a pink valley above a bare tree"
+   }
+  ]
+ },
+ "CV-0192": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0192/making-01.jpg",
+    "thumb": "assets/images/process/cv-0192/making-01-thumb.jpg",
+    "tag": "Earlier photograph",
+    "cap": "An earlier photograph of the panel.",
+    "alt": "The panel at an earlier stage: the koi in red over grey stones"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0192/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-01-thumb.jpg",
+    "tag": "Charcoal sketch",
+    "cap": "A sketchbook drawing of a koi with trailing fins.",
+    "alt": "A charcoal sketch of a koi with long flowing fins"
+   },
+   {
+    "src": "assets/images/process/cv-0192/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-02-thumb.jpg",
+    "tag": "Watercolour sketch",
+    "cap": "A koi in a blue wash.",
+    "alt": "A watercolour sketch of an orange koi seen from above in loose blue strokes"
+   },
+   {
+    "src": "assets/images/process/cv-0192/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-03-thumb.jpg",
+    "tag": "Stream sketch",
+    "cap": "A koi among ringed green pebbles.",
+    "alt": "A watercolour sketch of an orange koi over a pattern of green rings"
+   },
+   {
+    "src": "assets/images/process/cv-0192/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-04-thumb.jpg",
+    "tag": "Ring of koi",
+    "cap": "An idea sketch: koi gathered in a ring.",
+    "alt": "A watercolour sketch of several koi with their heads meeting in a circle"
+   }
+  ]
+ },
+ "CV-0028": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0028/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0028/reference-01-thumb.jpg",
+    "tag": "Line study",
+    "cap": "A line drawing made for the composition.",
+    "alt": "A black-and-white line drawing of a smiling man in a cowboy hat and open plaid shirt leaning in a doorway"
+   },
+   {
+    "src": "assets/images/process/cv-0028/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0028/reference-02-thumb.jpg",
+    "tag": "Second line study",
+    "cap": "A second line drawing, the expression changed.",
+    "alt": "A second black-and-white line drawing of the same figure, grinning"
+   }
+  ]
+ },
+ "CV-0164": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0164/making-01.jpg",
+    "thumb": "assets/images/process/cv-0164/making-01-thumb.jpg",
+    "tag": "Earlier state",
+    "cap": "An earlier state, the colour laid in flat.",
+    "alt": "The panel in progress: trees in violet and pink over a blue stream and green banks, inside a ruled border"
    }
   ]
  }
