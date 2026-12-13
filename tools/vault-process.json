@@ -146,6 +146,20 @@
     "tag": "Photograph",
     "cap": "Reference photograph of a sycamore.",
     "alt": "A photograph looking up into the branches of a sycamore tree"
+   },
+   {
+    "src": "assets/images/process/cv-0003/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0003/reference-02-thumb.jpg",
+    "tag": "Colour sketch",
+    "cap": "A sketchbook study of the tree in watercolour.",
+    "alt": "A sketchbook page: the branching trunk of a tree in pale watercolour with patches of green leaves"
+   },
+   {
+    "src": "assets/images/process/cv-0003/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0003/reference-03-thumb.jpg",
+    "tag": "Bark study",
+    "cap": "A sketchbook study of the bark in blue and tan.",
+    "alt": "A sketchbook page: a tree trunk in patches of blue and tan among green leaf shapes"
    }
   ]
  },
@@ -389,7 +403,15 @@
     "alt": "A tall white panel ruled in squares, some filled with greens, purple and yellow"
    }
   ],
-  "refs": []
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0047/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0047/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "The first sketch of the grid, in pencil.",
+    "alt": "A sketchbook page ruled in pencil with a scatter of shaded squares"
+   }
+  ]
  },
  "CV-0048": {
   "wip": [
@@ -415,7 +437,57 @@
     "alt": "Interlocking walkways and stairs in black, white, green and pink with a small red and white creature resting"
    }
   ],
-  "refs": []
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0048/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-01-thumb.jpg",
+    "tag": "Creature study",
+    "cap": "The creature in red and orange pencil, with the artist's notes.",
+    "alt": "A long-necked creature with a spiky mane drawn in red and orange pencil on graph paper, with handwritten notes"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-02-thumb.jpg",
+    "tag": "Blue mane",
+    "cap": "A second study, with a blue mane.",
+    "alt": "The creature lying down, drawn in tan pencil with a blue mane and tail"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-03-thumb.jpg",
+    "tag": "Aqueduct",
+    "cap": "The aqueduct in pencil on graph paper.",
+    "alt": "A pencil drawing of arches, channels and stairways on graph paper"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-04-thumb.jpg",
+    "tag": "Creature placed",
+    "cap": "The creature set inside the aqueduct.",
+    "alt": "A pencil drawing of curving channels and arches with the creature drawn in red at the centre"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-05.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-05-thumb.jpg",
+    "tag": "Seussian landscape",
+    "cap": "The creature resting in a landscape, in colour.",
+    "alt": "The creature lying on a green hillside beside a twisting tree, in coloured pencil"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-06.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-06-thumb.jpg",
+    "tag": "Sketchbook page",
+    "cap": "A sketchbook page with blossoms and a faint study.",
+    "alt": "A sketchbook page with a cluster of blossoms at the left and a faint pencil study at the right"
+   },
+   {
+    "src": "assets/images/process/cv-0048/reference-07.jpg",
+    "thumb": "assets/images/process/cv-0048/reference-07-thumb.jpg",
+    "tag": "Notes",
+    "cap": "A page of notes and small sketches filed with this work.",
+    "alt": "A sketchbook page of handwritten notes around a pencil drawing of an arch built of bricks"
+   }
+  ]
  },
  "CV-0049": {
   "wip": [],
@@ -606,6 +678,13 @@
     "tag": "Second sketch",
     "cap": "A second sketch, with a city under the tree.",
     "alt": "A sketch of a wide tree with a small city among its roots"
+   },
+   {
+    "src": "assets/images/process/cv-0057/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0057/reference-03-thumb.jpg",
+    "tag": "Whole spread",
+    "cap": "The pencil sketch again, the whole sketchbook spread.",
+    "alt": "A sketchbook spread in pencil: a wide tree with a dark band of foliage and spreading roots, rings drawn faintly above"
    }
   ]
  },
@@ -1728,6 +1807,55 @@
  "CV-0203": {
   "wip": [
    {
+    "src": "assets/images/process/cv-0203/making-02.jpg",
+    "thumb": "assets/images/process/cv-0203/making-02-thumb.jpg",
+    "tag": "Star map: Ursa Minor",
+    "cap": "Design sheet for the north panel: the stars of Ursa Minor, with a stone for each.",
+    "alt": "Graph paper with black dots for stars, each labelled with a size and a gemstone, titled Ursa Minor"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-03.jpg",
+    "thumb": "assets/images/process/cv-0203/making-03-thumb.jpg",
+    "tag": "Star map: southern sky",
+    "cap": "Design sheet for the south panel: Centaurus, Crux and their neighbours.",
+    "alt": "Graph paper with black dots for stars inside a red border, and a list of stones in red ink"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-04.jpg",
+    "thumb": "assets/images/process/cv-0203/making-04-thumb.jpg",
+    "tag": "Star map: Scorpius",
+    "cap": "Design sheet for the west panel: Scorpius.",
+    "alt": "Graph paper with black dots for the stars of Scorpius and a list of stones beside them"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-05.jpg",
+    "thumb": "assets/images/process/cv-0203/making-05-thumb.jpg",
+    "tag": "Star map: Orion",
+    "cap": "Design sheet for the east panel: Orion.",
+    "alt": "Graph paper with black dots for the stars of Orion and a list of stones beside them"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-06.jpg",
+    "thumb": "assets/images/process/cv-0203/making-06-thumb.jpg",
+    "tag": "Reverse: vase",
+    "cap": "A design for a panel's reverse: a vase with a flowering branch, the stars as its nodes.",
+    "alt": "White pencil on grey paper: a round vase with a tall jointed branch, small circles marking points along it"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-07.jpg",
+    "thumb": "assets/images/process/cv-0203/making-07-thumb.jpg",
+    "tag": "Reverse: teapot",
+    "cap": "A design for a panel's reverse: a teapot with a stem of red flowers.",
+    "alt": "White and red pencil on grey paper: a teapot holding a tall stem of red flowers"
+   },
+   {
+    "src": "assets/images/process/cv-0203/making-08.jpg",
+    "thumb": "assets/images/process/cv-0203/making-08-thumb.jpg",
+    "tag": "Reverse: blossoms",
+    "cap": "A design for a panel's reverse: a vase of blossoms in green.",
+    "alt": "White and green pencil on grey paper: a footed vase with a spray of blossoms"
+   },
+   {
     "src": "assets/images/process/cv-0203/making-01.jpg",
     "thumb": "assets/images/process/cv-0203/making-01-thumb.jpg",
     "tag": "Star chart",
@@ -1782,6 +1910,279 @@
     "tag": "Figure reference",
     "cap": "The reference image for the figure and his hammer.",
     "alt": "An illustration of a green-skinned nude half-orc in a collar and cuffs holding a large ornamented war hammer"
+   }
+  ]
+ },
+ "CV-0025": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0025/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0025/reference-01-thumb.jpg",
+    "tag": "Ray study",
+    "cap": "A coloured-pencil study of the sun's rays.",
+    "alt": "A yellow sunburst of straight rays around a white disc ringed with pale blue points"
+   }
+  ]
+ },
+ "CV-0072": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0072/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0072/reference-01-thumb.jpg",
+    "tag": "Marker sketch",
+    "cap": "A sketchbook drawing of the trees in driving rain.",
+    "alt": "A sketchbook page of loose green and blue marker lines: a row of trees under slanting rain"
+   }
+  ]
+ },
+ "CV-0213": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0213/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0213/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "The first pencil sketch, with a bee.",
+    "alt": "A pencil sketch on graph paper of a key with a yellow honeycomb head, among other small sketches"
+   },
+   {
+    "src": "assets/images/process/cv-0213/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0213/reference-02-thumb.jpg",
+    "tag": "Digital design",
+    "cap": "Digital drawings of the pendant, with notes on the stones.",
+    "alt": "Line drawings of a key-shaped pendant with a honeycomb head, seen from several sides, with handwritten notes"
+   }
+  ]
+ },
+ "CV-0217": {
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0217/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0217/detail-01-thumb.jpg",
+    "tag": "The face",
+    "cap": "The face at the centre of the sun.",
+    "alt": "Close view of a sun face with blue-lidded eyes inside a ring of dark blue points"
+   }
+  ]
+ },
+ "CV-0220": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0220/making-01.jpg",
+    "thumb": "assets/images/process/cv-0220/making-01-thumb.jpg",
+    "tag": "Underpainting",
+    "cap": "The underpainting in watercolour.",
+    "alt": "A pink pony beside a twisted tree under an orange canopy, in thin watercolour"
+   },
+   {
+    "src": "assets/images/process/cv-0220/making-02.jpg",
+    "thumb": "assets/images/process/cv-0220/making-02-thumb.jpg",
+    "tag": "In oil",
+    "cap": "On the easel, worked up in oil.",
+    "alt": "The painting on an easel: the pony in magenta with a blue mane beside a brown tree, an orange canopy and grey-blue cloud"
+   }
+  ]
+ },
+ "CV-0221": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0221/making-01.jpg",
+    "thumb": "assets/images/process/cv-0221/making-01-thumb.jpg",
+    "tag": "Waves blocked in",
+    "cap": "An earlier stage: the waves blocked in.",
+    "alt": "A canvas of sweeping blue and white wave forms under a yellow sky"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0221/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0221/reference-01-thumb.jpg",
+    "tag": "Found painting",
+    "cap": "A painting by Dr. Seuss, found online, the source of the composition.",
+    "alt": "A painting of tall stylized green waves with a small figure flying a kite above them"
+   }
+  ]
+ },
+ "CV-0223": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0223/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0223/reference-01-thumb.jpg",
+    "tag": "Cartoon still",
+    "cap": "A still from The Flintstones, found online.",
+    "alt": "A cartoon still: two women seated on a stone sofa in a cave living room"
+   },
+   {
+    "src": "assets/images/process/cv-0223/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0223/reference-02-thumb.jpg",
+    "tag": "Black and white",
+    "cap": "The still in black and white, for the drawing.",
+    "alt": "The same cartoon still in black and white"
+   }
+  ]
+ },
+ "CV-0225": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0225/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0225/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "A sketchbook drawing of the swirls in coloured pencil.",
+    "alt": "A sketchbook page of looping lines in blue and red pencil"
+   }
+  ],
+  "detail": [
+   {
+    "src": "assets/images/process/cv-0225/detail-01.jpg",
+    "thumb": "assets/images/process/cv-0225/detail-01-thumb.jpg",
+    "tag": "Close view",
+    "cap": "A close view of the painted surface.",
+    "alt": "Close view of the painting: a pink teardrop ringed by bands of mauve, navy and pale blue"
+   }
+  ]
+ },
+ "CV-0228": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0228/making-01.jpg",
+    "thumb": "assets/images/process/cv-0228/making-01-thumb.jpg",
+    "tag": "Chalk drawing",
+    "cap": "The dragon drawn in yellow chalk on the blue ground.",
+    "alt": "A canvas painted blue with the head and wing of a dragon outlined in yellow chalk"
+   },
+   {
+    "src": "assets/images/process/cv-0228/making-02.jpg",
+    "thumb": "assets/images/process/cv-0228/making-02-thumb.jpg",
+    "tag": "Dragon in white",
+    "cap": "The dragon painted in, with the rocks and sky under way.",
+    "alt": "The painting in progress: a white dragon on dark rocks against an orange sky and a dark blue sea"
+   },
+   {
+    "src": "assets/images/process/cv-0228/making-03.jpg",
+    "thumb": "assets/images/process/cv-0228/making-03-thumb.jpg",
+    "tag": "Later stage",
+    "cap": "A later stage, photographed at an angle.",
+    "alt": "The painting lying flat, seen at an angle: the white dragon, orange clouds and blue sea"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0228/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0228/reference-01-thumb.jpg",
+    "tag": "Found illustration",
+    "cap": "A fantasy illustration of a white dragon, found online, the source of the composition.",
+    "alt": "An illustration of a white dragon perched on a rock spire above the sea, with orange clouds behind"
+   }
+  ]
+ },
+ "CV-0229": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0229/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0229/reference-01-thumb.jpg",
+    "tag": "Pencil sketch",
+    "cap": "A sketchbook drawing of the floating island and its tree, with a tower below.",
+    "alt": "A pencil sketch of an island floating in the air with a tree on top and a tall tower beside it, with notes"
+   },
+   {
+    "src": "assets/images/process/cv-0229/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0229/reference-02-thumb.jpg",
+    "tag": "Colour sketch",
+    "cap": "The floating island in colour, its tree in gold.",
+    "alt": "A sketchbook page: a floating island with a golden tree and hanging roots beside a small tower"
+   }
+  ]
+ },
+ "CV-0110": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0110/making-01.jpg",
+    "thumb": "assets/images/process/cv-0110/making-01-thumb.jpg",
+    "tag": "Before the beard",
+    "cap": "An earlier stage, the face still clean-shaven.",
+    "alt": "The self-portrait at an earlier stage, without the beard"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0110/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0110/reference-01-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "A study made with an image generator from the artist's own likeness, the source of the pose.",
+    "alt": "A black-and-white portrait study of a man in an embroidered robe before flowering branches"
+   }
+  ]
+ },
+ "CV-0127": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0127/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0127/reference-01-thumb.jpg",
+    "tag": "Sketch",
+    "cap": "A sketchbook drawing for the Queen of Cups: a crane and a sun.",
+    "alt": "A loose marker sketch of a crane, a red sun and looping lines"
+   }
+  ]
+ },
+ "CV-0156": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0156/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0156/reference-01-thumb.jpg",
+    "tag": "Found drawing",
+    "cap": "A digital drawing of the two figures, found online, the source of the composition.",
+    "alt": "A digital drawing of two men lying together, one red-skinned with horns"
+   }
+  ]
+ },
+ "CV-0191": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0191/making-01.jpg",
+    "thumb": "assets/images/process/cv-0191/making-01-thumb.jpg",
+    "tag": "Early colour",
+    "cap": "An early stage on the table, the valley still in pink.",
+    "alt": "The triangular canvas at an early stage: a yellow sky, blue peaks and a pink valley above a bare tree"
+   }
+  ]
+ },
+ "CV-0192": {
+  "wip": [
+   {
+    "src": "assets/images/process/cv-0192/making-01.jpg",
+    "thumb": "assets/images/process/cv-0192/making-01-thumb.jpg",
+    "tag": "Earlier photograph",
+    "cap": "An earlier photograph of the panel.",
+    "alt": "The panel at an earlier stage: the koi in red over grey stones"
+   }
+  ],
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0192/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-01-thumb.jpg",
+    "tag": "Charcoal sketch",
+    "cap": "A sketchbook drawing of a koi with trailing fins.",
+    "alt": "A charcoal sketch of a koi with long flowing fins"
+   },
+   {
+    "src": "assets/images/process/cv-0192/reference-02.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-02-thumb.jpg",
+    "tag": "Watercolour sketch",
+    "cap": "A koi in a blue wash.",
+    "alt": "A watercolour sketch of an orange koi seen from above in loose blue strokes"
+   },
+   {
+    "src": "assets/images/process/cv-0192/reference-03.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-03-thumb.jpg",
+    "tag": "Stream sketch",
+    "cap": "A koi among ringed green pebbles.",
+    "alt": "A watercolour sketch of an orange koi over a pattern of green rings"
+   },
+   {
+    "src": "assets/images/process/cv-0192/reference-04.jpg",
+    "thumb": "assets/images/process/cv-0192/reference-04-thumb.jpg",
+    "tag": "Ring of koi",
+    "cap": "An idea sketch: koi gathered in a ring.",
+    "alt": "A watercolour sketch of several koi with their heads meeting in a circle"
    }
   ]
  }
