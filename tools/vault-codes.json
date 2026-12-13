@@ -369,6 +369,11 @@
   "genre": "STL.OBJ",
   "theme": "SYM + LIFE"
  },
+ "CV-0113": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "LIFE.HOME + POP"
+ },
  "CV-0114": {
   "class": "PTG",
   "genre": "ABS",
@@ -453,6 +458,11 @@
   "class": "PTG",
   "genre": "ABS",
   "theme": "SYM.VAN + SYM"
+ },
+ "CV-0160": {
+  "class": "PTG",
+  "genre": "FIG.SOLO",
+  "theme": "WEST"
  },
  "CV-0161": {
   "class": "PTG",
