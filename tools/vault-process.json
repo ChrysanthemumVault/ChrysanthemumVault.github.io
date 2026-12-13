@@ -1773,5 +1773,16 @@
     "alt": "A round white lid painted with a blue landscape, lying on a desk"
    }
   ]
+ },
+ "CV-0080": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0080/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0080/reference-01-thumb.jpg",
+    "tag": "Figure reference",
+    "cap": "The reference image for the figure and his hammer.",
+    "alt": "An illustration of a green-skinned nude half-orc in a collar and cuffs holding a large ornamented war hammer"
+   }
+  ]
  }
 }
