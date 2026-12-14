@@ -224,7 +224,7 @@ function gate(o){
    o.enter(key)      the page's own move into a sector, made when the view is through the hexagon */
 function mount(o){
   const rootEl=o.root,stage=o.stage,cv=o.stars,c=cv.getContext('2d'),bloom=o.bloom;
-  const by={};o.sectors.forEach(t=>{by[t.key]=t;t.plain=t.name.replace(/ /g,' ');});
+  const by={};o.sectors.forEach(t=>{by[t.key]=t;t.plain=t.name.replace(/\u00a0/g,' ');});
   const glow={g:sprite(GOLD),r:sprite(RED)};
   let stars=null,W=0,H=0,dpr=1;
   let soft=null,locked=null,cur=null;       // the sector the pointer rests on, the one pressed, and the one now lit
@@ -239,7 +239,7 @@ function mount(o){
   /* ── the banks ── */
   const items=o.sectors.map((t,n)=>{
     const a=el('a',{class:'bk'+(t.red?' classified':''),href:t.href,'aria-label':t.say},[
-      el('span',{class:'bn'},[t.name,' ',el('span',{class:'bc'},'['+t.count+']')]),
+      el('span',{class:'bn'},[t.name,'\u00a0',el('span',{class:'bc'},'['+t.count+']')]),
       el('span',{class:'bs'},[el('span',{class:'bnum'},t.num?V.code(t.num):'·'),el('span',{class:'bgo','aria-hidden':'true'},'Enter')])]);
     const it={t:t,a:a,lit:false,at:0};
     let wait=0;
