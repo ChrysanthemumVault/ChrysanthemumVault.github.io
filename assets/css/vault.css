@@ -107,11 +107,13 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .bk.on .bn::after{opacity:1;box-shadow:0 0 8px rgba(255,226,150,.95)}
 .bk.on .bnum{color:var(--gold-bright)}
 .console.acquired .bk.lit:not(.on){opacity:.46}
-/* under a pointer that can hover; a finger's last touch is not left looking lit */
+/* Under a pointer that can hover, a name brightens the moment it is pointed at, but only while
+   no sector is lit. Once one is, the console alone says which bank is lit, so a bank the pointer
+   merely crosses on its way to the flower never looks lit while its stars are not. (A finger's
+   last touch is not left looking lit either.) */
 @media(hover:hover){
-  .bk:hover .bn{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75);border-bottom-color:#fff3cf}
-  .bk.classified:hover .bn{color:#ffd9cf;text-shadow:0 0 14px rgba(255,140,110,.8);border-bottom-color:#ffb4a2}
-  .console.acquired .bk.lit:not(.on):hover{opacity:1}
+  .console:not(.acquired) .bk:hover .bn{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75);border-bottom-color:#fff3cf}
+  .console:not(.acquired) .bk.classified:hover .bn{color:#ffd9cf;text-shadow:0 0 14px rgba(255,140,110,.8);border-bottom-color:#ffb4a2}
 }
 @media(prefers-reduced-motion:reduce){.bk.lit,.console.booting .rd .r2{animation:none}}
 .bk:focus-visible{outline:1px solid var(--gold-bright);outline-offset:1px}
