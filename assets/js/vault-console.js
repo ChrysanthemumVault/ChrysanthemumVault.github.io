@@ -243,7 +243,14 @@ function mount(o){
       el('span',{class:'bs'},[el('span',{class:'bnum'},t.num?V.code(t.num):'·'),el('span',{class:'bgo','aria-hidden':'true'},'Enter')])]);
     const it={t:t,a:a,lit:false,at:0};
     let wait=0;
-    a.addEventListener('pointerenter',ev=>{if(ev.pointerType==='touch'||!it.lit)return;clearTimeout(wait);wait=setTimeout(()=>rest(t.key),soft&&soft!==t.key?90:20);});
+    /* Resting on a bank lights it at once when nothing is lit. With a sector already lit, a
+       pointer that is only crossing this bank on its way to the flower must not change it:
+       crossing takes longer to count than moving down the bank from one name to the next. */
+    a.addEventListener('pointerenter',ev=>{
+      if(ev.pointerType==='touch'||!it.lit)return;
+      clearTimeout(wait);
+      wait=setTimeout(()=>rest(t.key),!cur||cur===t.key?20:heading(ev)?340:locked?130:50);
+    });
     a.addEventListener('pointerleave',ev=>{clearTimeout(wait);if(ev.pointerType!=='touch'&&locked&&soft===t.key)drop(160);});
     a.addEventListener('focus',()=>{let seen=true;try{seen=a.matches(':focus-visible');}catch(e){}if(seen&&it.lit)rest(t.key);});
     a.addEventListener('blur',()=>{if(soft===t.key&&!inside)drop(120);});
@@ -264,6 +271,17 @@ function mount(o){
     /* watched, the banks come on across the seconds in which the petals are unfolding; found open, at once */
     ord.forEach((n,k)=>{items[n].at=watch?4.3+k*(3.1/Math.max(1,items.length-1)):k*42+60;items[n].lit=false;items[n].a.classList.remove('lit');});
     live=false;bootAt=performance.now();rootEl.classList.add('booting');rootEl.classList.toggle('dark',watch);
+  }
+
+  /* is the pointer on its way to the flower? Judged from how it has moved over the last few moments. */
+  const trail=[];
+  rootEl.addEventListener('pointermove',ev=>{if(ev.pointerType==='touch')return;const now=performance.now();trail.push([ev.clientX,ev.clientY,now]);while(trail.length>2&&now-trail[0][2]>110)trail.shift();});
+  function heading(ev){
+    if(trail.length<2)return false;
+    const a=trail[0],b=trail[trail.length-1],dt=(b[2]-a[2])/1000;if(dt<=0)return false;
+    const vx=(b[0]-a[0])/dt,vy=(b[1]-a[1])/dt,sp=Math.hypot(vx,vy);if(sp<90)return false;
+    const r=stage.getBoundingClientRect(),dx=r.left+r.width/2-ev.clientX,dy=r.top+r.height/2-ev.clientY,d=Math.hypot(dx,dy)||1;
+    return (vx*dx+vy*dy)/(sp*d)>.55;
   }
 
   /* ── which sector is lit ── */
