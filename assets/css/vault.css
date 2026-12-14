@@ -53,43 +53,103 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0a0c0f}
 .count{color:var(--ink-dim);margin:14px 0 18px;font-size:19px}
 
-/* ───────── THE GALAXY: the bloom with its labelled petals ───────── */
+/* ───────── THE GALAXY: the bloom, the stars on it, and the sectors in two banks beside it ───────── */
+.console{display:grid;grid-template-columns:minmax(196px,250px) minmax(0,1fr) minmax(196px,250px);grid-template-areas:". read ." "bl stage br";column-gap:clamp(8px,1.6vw,26px);align-items:center;margin:0 0 10px}
 .stage{position:relative;height:clamp(420px,66vh,700px);margin:0 0 10px;transition:transform .62s cubic-bezier(.5,0,.2,1),opacity .55s ease}
+.console .stage{grid-area:stage;margin:0;min-width:0}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .labels{position:absolute;inset:0;pointer-events:none}
-.stage .labels .ent{pointer-events:auto}
+.stage #bloom{transition:opacity .45s ease}
+.stage #stars{pointer-events:none}
+.console.acquired .stage{cursor:crosshair}
+.console.acquired .stage.aim{cursor:pointer}
+.console.acquired #bloom{opacity:.56}
 #v-home{overflow:clip}
-.stage svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .stage.zoom{transform:scale(2.6);opacity:0}
-.lead{fill:none;stroke:rgba(232,201,122,.55);stroke-width:1;transition:stroke .25s,opacity .4s}
-.tipdot{fill:#fff3cf;transition:opacity .4s}
-.seedpt{fill:#fff6d8;filter:drop-shadow(0 0 5px rgba(255,226,150,.95));pointer-events:none}
-.tipray{stroke:#fff3cf;stroke-width:1;opacity:.75;transition:opacity .4s}
-.hit{fill:transparent;pointer-events:auto;cursor:pointer}
-.glowpetal{fill:rgba(255,236,176,.30);stroke:#fff3cf;stroke-width:1.4;filter:drop-shadow(0 0 7px rgba(255,226,150,.9));opacity:0;transition:opacity .3s;pointer-events:none}
-.glowpetal.on{opacity:1}
-.openpetal{fill:rgba(255,236,176,.13);stroke:rgba(255,243,207,.72);stroke-width:1;filter:drop-shadow(0 0 5px rgba(255,226,150,.55));opacity:0;transition:opacity .45s;pointer-events:none}
-.openpetal.on{opacity:1}
-.stage.unsettled .openpetal{opacity:0}
-.tipray.sel{opacity:1;stroke-width:1.5}
-.ent{position:absolute;left:0;top:0;width:min-content;background:none;border:0;padding:4px 6px;margin:0;cursor:pointer;text-align:center;color:inherit;font:inherit;line-height:1.15;transition:opacity .28s;will-change:transform}
-.ent .en{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);transition:color .2s,text-shadow .2s}
-.ent .en{padding-bottom:5px}
-.ent .ec{display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;letter-spacing:.2em;color:var(--ink-dim);padding-top:6px;white-space:nowrap}
-.ent:focus-visible{outline:1px solid var(--gold-bright);outline-offset:3px}
-/* Classified, 12,000: the petal that leads behind the door */
-.ent.classified .en{color:#ef8f78;letter-spacing:.2em}
-.ent.classified .ec{color:#c0685a}
-.ent.classified.on .en,.ent.classified:hover .en{color:#ffd9cf;text-shadow:0 0 14px rgba(255,140,110,.8)}
-.arms a.classified .t,.arms a.classified .n{color:#ef8f78}
-.ent.on .en,.ent:hover .en{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75)}
-.stage.dimmed .ent:not(.on),.stage.dimmed .lead:not(.on),.stage.dimmed .tipray:not(.on){opacity:.42}
-.lead.on{stroke:#fff3cf;stroke-width:1.3}
-.stage.nameless .ent{opacity:0;pointer-events:none}
-.stage.unsettled .ent,.stage.unsettled .lead,.stage.unsettled .tipdot,.stage.unsettled .tipray{opacity:0;pointer-events:none}
+/* the readout: what the console is doing, in two short lines over the flower */
+.readout{grid-area:read;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .6s}
+.console p.rd{margin:0;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;line-height:1.3}
+.rd .r1{display:block;font-size:16.5px;letter-spacing:.24em;color:var(--gold-bright);transition:color .25s}
+.rd .r2{display:block;font-size:13.5px;letter-spacing:.22em;color:var(--ink-dim);margin-top:3px;min-height:1.3em}
+.console.red .rd .r1{color:#ef8f78}
+.console.dark .readout{opacity:0}
+.console.booting .rd .r2{animation:rd-wait 1.1s steps(1) infinite}
+@keyframes rd-wait{50%{opacity:.35}}
+/* a bank of sectors: each a name with its count over a line, and its number under it */
+.bank{display:flex;flex-direction:column;gap:3px;align-self:center;min-width:0;width:100%;max-width:340px}
+.bank.left{justify-self:end}
+.bank.right{justify-self:start}
+.bank.left{grid-area:bl;text-align:right}
+.bank.right{grid-area:br;text-align:left}
+.bk{position:relative;display:block;padding:8px 6px 7px;text-decoration:none;color:inherit;opacity:0;pointer-events:none;-webkit-tap-highlight-color:transparent;transition:opacity .28s}
+.bank.left .bk{padding-left:18px}
+.bank.right .bk{padding-right:18px}
+.bk.lit{opacity:1;pointer-events:auto;animation:bk-on .5s steps(1) backwards}
+@keyframes bk-on{0%{opacity:0}14%{opacity:1}28%{opacity:.18}44%{opacity:1}60%{opacity:.5}76%{opacity:1}}
+/* the cap at a bank's outer edge, as on a ship's console */
+.bk::before{content:'';position:absolute;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--gold-dim);opacity:.5;transition:background .2s,opacity .2s,box-shadow .2s}
+.bank.left .bk::before{left:0}
+.bank.right .bk::before{right:0}
+.bk .bn{position:relative;display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:18px;letter-spacing:.13em;line-height:1.15;text-transform:uppercase;color:var(--gold-bright);padding:0 2px 5px;border-bottom:1px solid rgba(232,201,122,.5);transition:color .2s,text-shadow .2s,border-color .2s}
+.bk .bc{white-space:nowrap}
+/* the line ends in a point on the side that faces the flower */
+.bk .bn::after{content:'';position:absolute;bottom:-3px;width:5px;height:5px;border-radius:50%;background:var(--gold-bright);opacity:.7;transition:opacity .2s,box-shadow .2s,background .2s}
+.bank.left .bn::after{right:-3px}
+.bank.right .bn::after{left:-3px}
+.bk .bs{display:flex;gap:12px;align-items:baseline;padding:5px 2px 0;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+.bank.left .bs{flex-direction:row-reverse}
+.bk .bgo{display:none;color:#fff6d8;letter-spacing:.16em}
+.bk.locked .bgo{display:inline}
+/* the way in points toward the flower from either bank */
+.bank.left .bgo::after{content:'\00a0\2192'}
+.bank.right .bgo::before{content:'\2190\00a0'}
+.bk.on .bn{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75);border-bottom-color:#fff3cf}
+.bk.on::before{background:#fff3cf;opacity:1;box-shadow:0 0 10px rgba(255,226,150,.8)}
+.bk.on .bn::after{opacity:1;box-shadow:0 0 8px rgba(255,226,150,.95)}
+.bk.on .bnum{color:var(--gold-bright)}
+.console.acquired .bk.lit:not(.on){opacity:.46}
+/* under a pointer that can hover; a finger's last touch is not left looking lit */
+@media(hover:hover){
+  .bk:hover .bn{color:#fff6d8;text-shadow:0 0 14px rgba(255,226,150,.75);border-bottom-color:#fff3cf}
+  .bk.classified:hover .bn{color:#ffd9cf;text-shadow:0 0 14px rgba(255,140,110,.8);border-bottom-color:#ffb4a2}
+  .console.acquired .bk.lit:not(.on):hover{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.bk.lit,.console.booting .rd .r2{animation:none}}
+.bk:focus-visible{outline:1px solid var(--gold-bright);outline-offset:1px}
+/* Classified, 12,000: the sector behind the door */
+.bk.classified .bn{color:#ef8f78;border-bottom-color:rgba(239,143,120,.55)}
+.bk.classified .bn::after{background:#ef8f78}
+.bk.classified::before{background:#c0685a}
+.bk.classified .bnum{color:#c0685a}
+.bk.classified.on .bn{color:#ffd9cf;text-shadow:0 0 14px rgba(255,140,110,.8);border-bottom-color:#ffb4a2}
+.bk.classified.on::before{background:#ffb4a2;box-shadow:0 0 10px rgba(255,140,110,.8)}
+.bk.classified.on .bn::after{background:#ffd9cf;box-shadow:0 0 8px rgba(255,140,110,.95)}
+.bk.classified.on .bnum,.bk.classified .bgo{color:#ffb4a2}
+@media(max-width:1020px){
+  /* a narrow screen: the flower above, its readout, and the two banks as a console beneath */
+  .console{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage stage" "read read" "bl br";column-gap:16px}
+  .bank{align-self:start;gap:2px}
+  .readout{min-height:74px;padding:4px 0 8px}
+  .bk .bn{font-size:16px;letter-spacing:.1em}
+  .rd .r1{font-size:15.5px;letter-spacing:.18em}
+  .rd .r2{font-size:13px;letter-spacing:.16em}
+}
+/* the hexagon a sector is entered by, and the door that is asked at inside it */
+.hexgate{position:fixed;inset:0;z-index:90;touch-action:none;--gold-dim:#94783a;--ink-dim:#a8966a;--ink:#ddc697}
+.hexgate canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hexdoor{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) scale(.965);box-sizing:border-box;width:min(580px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;text-align:center;background:rgba(8,9,13,.975);border:1px solid rgba(239,143,120,.6);box-shadow:0 0 40px rgba(5,6,8,.9);padding:30px 26px 26px;opacity:0;transition:opacity .2s,transform .2s;
+  font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,Arial,sans-serif;font-size:20px;line-height:1.5;color:var(--ink)}
+.hexdoor.on{opacity:1;transform:translate(-50%,-50%)}
+.hexdoor:focus{outline:none}
+.hexdoor .hd-k{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:#ef8f78;margin:0 0 6px}
+.hexdoor h2{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-weight:400;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:#ffd9cf;margin:0 0 14px}
+.hexdoor p{margin:0 0 12px}
+.hexdoor .hd-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.hexdoor .btn.solid{background:#ef8f78;border-color:#ef8f78;color:#14100a}
 .replay{position:absolute;right:0;bottom:-6px;opacity:0;visibility:hidden;transition:opacity .5s;font-size:12px;padding:9px 13px;border-color:var(--line-soft);color:var(--ink-dim)}
 .replay.show{opacity:.8;visibility:visible}
 .replay:hover,.replay:focus-visible{opacity:1}
+.release{position:absolute;left:0;bottom:-6px;font-size:12px;padding:9px 13px;border-color:var(--line-soft);color:var(--ink-dim);opacity:.85}
+.release:hover,.release:focus-visible{opacity:1}
 .caption{display:none;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin:0 0 18px;min-height:74px}
 .caption .cn{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-bright);display:block}
 .caption .cc{display:block;color:var(--ink-dim);font-size:18px;border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
@@ -102,12 +162,12 @@ details.fwrap summary:hover,details.fwrap summary:focus-visible{border-color:var
 .arms .c,.sat .c{color:var(--ink-dim);font-size:19px}
 .sat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 
-/* ───────── ONE ARM: a chart in galactic coordinates ───────── */
+/* ───────── ONE SECTOR: a chart in galactic coordinates ───────── */
 #v-arm{overflow:clip}
 .eyebrow.code{font-size:22px;letter-spacing:.2em;color:var(--gold);margin-bottom:2px}
 details.fwrap.arrow summary::after{content:'  →'}
 details.fwrap.arrow[open] summary::after{content:'  ↓'}
-/* an arm's heading: one strip, its parts side by side, the filter opening beneath it */
+/* a sector's heading: one strip, its parts side by side, the filter opening beneath it */
 .armbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:0 0 14px;border-bottom:1px solid var(--line-soft)}
 .armbar .back{margin:0}
 .armbar .armname{display:flex;align-items:baseline;gap:14px}
@@ -196,6 +256,17 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0;background:#fff6d8;box-shadow:0 0 8px rgba(255,226,150,.8)}
 .legend .w{background:var(--bg);border:1.5px solid #fff3cf;box-shadow:none}
 .legend .a{background:#b89a55;box-shadow:none;width:9px;height:9px}
+
+/* the sector behind the door keeps the red it has on the flower */
+#v-arm.classified .eyebrow.code{color:#c0685a}
+#v-arm.classified .armbar h1{color:#ef8f78}
+.field.classified .grid .ring.rim{stroke:rgba(239,143,120,.66)}
+.field.classified .grid .heart{fill:#ef8f78}
+.field.classified .pt .core{fill:#ffd9cf}
+.field.classified .pt.wip .core{fill:var(--bg);stroke:#ffb4a2}
+.field.classified .pt .ray{stroke:#ffb4a2}
+.field.classified .slab .sid{color:#c9786a}
+#v-star.classified .w-id{color:#ef8f78}
 
 /* ───────── ONE WORK: the catalogue entry, charted as a planetary system and shown as a hologram ───────── */
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin:4px 0 22px}
@@ -316,11 +387,9 @@ footer{border-top:1px solid var(--line-soft);padding:26px clamp(16px,4vw,48px);c
 @media(max-width:1000px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools .tq{grid-column:1/-1}}
 @media(max-width:860px){.object{grid-template-columns:1fr}}
 @media(max-width:900px){
-  .ent{display:none}
-  .lead{display:none}
   .caption{display:flex}
   .stage{height:min(56vh,94vw)}
-  /* the arm's strip on a phone: the way back and the filter share the first row */
+  /* the sector's strip on a phone: the way back and the filter share the first row */
   .armbar{gap:8px 14px;padding-bottom:12px}
   .armbar details.fwrap{order:1;margin-left:auto}
   .armbar .armname{order:2;flex-basis:100%}

@@ -10,8 +10,13 @@ It reads
   tools/vault-process.json   the pictures chosen for a work, each with a two- or three-word descriptor (tag), a caption
                              and a description: its stages in the making (wip), its references (refs), and close
                              views of the finished piece (detail)
+  eighteen-plus.html         the cards of the works behind the door (Classified, 12,000)
+  tools/vault-classified-making.json   a descriptor, caption and description for each in-progress picture named in
+                             one of those cards' data-more
 and writes
-  assets/data/vault-works.js
+  assets/data/vault-works.js        the open galaxy and gallery, with only a count of the works behind the door
+  assets/data/vault-classified.js   the works behind the door, for the Classified sector's chart and systems. The
+                             pages load it only after a visitor has said they are an adult.
 
 It needs Pillow, to read the size of each picture so the pages can keep its place while it loads.
 
@@ -89,3 +94,55 @@ with open(path('assets', 'data', 'vault-works.js'), 'w', encoding='utf-8') as f:
             "/* how many works stand behind the door (Classified, 12,000): a count only, nothing of the works themselves */\n"
             "window.VAULT_CLASSIFIED=%d;\n" % len(re.findall(r'<figure class="art-card"', open(path('eighteen-plus.html'), encoding='utf-8').read())))
 print('%d works written to assets/data/vault-works.js' % len(works))
+
+# ---- the works behind the door: the same record for each, from the room's own cards ----
+room = open(path('eighteen-plus.html'), encoding='utf-8').read()
+making = json.load(open(path('tools', 'vault-classified-making.json'), encoding='utf-8'))
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
+behind, seen = [], {}
+for m in re.finditer(r'<figure class="art-card"([^>]*)>(.*?)</figure>', room, re.S):
+    attrs, body = m.group(1), m.group(2)
+    def g(pat, src=body):
+        f = re.search(pat, src, re.S)
+        return f.group(1) if f else ''
+    shown = g(r'class="art-id">([^<]*)<')
+    cv = re.match(r'CV-\d{4}', shown)
+    if not cv:
+        sys.exit('A card in eighteen-plus.html has no catalogue number: %s' % html.unescape(g(r'data-title="([^"]*)"')))
+    cv = cv.group(0)
+    seen[cv] = seen.get(cv, 0) + 1
+    key = cv + ('-%d' % seen[cv] if seen[cv] > 1 else '')
+    title, meta, status = (html.unescape(g(r'data-%s="([^"]*)"' % k)) for k in ('title', 'meta', 'status'))
+    parts = [p.strip() for p in meta.split(' · ')]
+    dated = [p for p in parts if re.search(r'\b(19|20)\d\d\b', p)]
+    date = dated[-1] if dated else ''
+    label = ' · '.join(p for p in parts if p != date) if date else meta
+    years = re.findall(r'(?:19|20)\d\d', date)
+    full, thumb = g(r'href="([^"]*)"'), g(r'<img data-src="([^"]*)"')
+    with Image.open(path(full)) as im: fw, fh = im.size
+    # the other pictures a card carries are stages in the making when their names say so, and views of the piece otherwise
+    stages, views = [], []
+    for src in [x for x in g(r'data-more="([^"]*)"').split('|') if x]:
+        th = src[:-4] + '-thumb.jpg'
+        pic = dict(src=src, thumb=th if os.path.exists(path(th)) else src)
+        if '-making-' in src:
+            d = making.get(src, {})
+            pic.update(tag=d.get('tag', 'Earlier state'), cap=d.get('cap', 'The work at an earlier stage.'),
+                       alt=d.get('alt', '%s at an earlier stage' % title))
+            stages.append(pic)
+        else:
+            pic.update(tag='View %d' % (len(views) + 2), cap='Another view of the piece.', alt='%s, view %d' % (title, len(views) + 2))
+            views.append(pic)
+    behind.append(dict(key=key, id=shown, title=title, label=label, date=date[:1].upper() + date[1:],
+                       year=int(years[-1]) if years else None, status=status,
+                       wip=bool(re.search(r'in progress', status, re.I)), archive='data-archive' in attrs,
+                       full=full, thumb=thumb, alt=html.unescape(g(r'alt="([^"]*)"')),
+                       w=int(g(r'width="(\d+)"') or 0), h=int(g(r'height="(\d+)"') or 0), fw=fw, fh=fh,
+                       cls='PTG', genre='', subs=[], arms=['CLASSIFIED'], process=stages, refs=[], details=views))
+js = json.dumps(behind, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+with open(path('assets', 'data', 'vault-classified.js'), 'w', encoding='utf-8') as f:
+    f.write("/* Chrysanthemum Vault: the works behind the door (Classified, 12,000).\n"
+            "   Made by tools/build_vault_data.py from the cards in eighteen-plus.html. A page loads this file only after\n"
+            "   a visitor has said they are 18 or older; until then it knows nothing of these works but how many there are. */\n"
+            "window.VAULT_CLASSIFIED_WORKS=" + js + ";\n")
+print('%d works written to assets/data/vault-classified.js' % len(behind))

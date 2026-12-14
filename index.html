@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Barlow+Semi+Condensed:wght@400;500&display=swap" rel="stylesheet"/>
-<link href="assets/css/vault.css?v=hologram1" rel="stylesheet"/>
+<link href="assets/css/vault.css?v=console1" rel="stylesheet"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Chrysanthemum Vault","url":"https://chrysanthemumvault.com/","email":"contact@chrysanthemumvault.com","foundingDate":"2025","description":"A private gallery of fine art, marquetry, curiosities, jewelry, and archival works, with bespoke commissions undertaken by appointment."}
 </script>
@@ -326,7 +326,13 @@ main.gx figure{margin:0}
 .gx-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;margin:0 0 4px}
 .gx-head h1{font-size:clamp(22px,2.4vw,30px);margin:0}
 .gx-head .lede{flex:1 1 420px;max-width:none;margin:0;font-size:19px;color:var(--ink-dim)}
-#v-home .stage{height:clamp(440px,calc(100vh - 236px),860px)}
+/* The flower takes the height the window can give it, and the two banks stand close on either
+   side of it: on a wide screen the console is let out past the page's column so the flower is
+   not made small to fit between them. */
+#v-home{overflow-x:visible;overflow-y:clip}
+#v-home .console{--sh:clamp(440px,calc(100vh - 292px),820px);--gap:clamp(8px,1.6vw,26px);
+  width:min(calc(100vw - 2*clamp(16px,4vw,48px)),calc(var(--sh)*1.08 + 500px + 2*var(--gap)));position:relative;left:50%;transform:translateX(-50%);column-gap:var(--gap)}
+#v-home .stage{height:var(--sh)}
 #below[hidden]{display:none}
 
 @media(max-width:1679px){
@@ -340,10 +346,8 @@ main.gx figure{margin:0}
   .nav-right{margin-left:auto}
   .cats{order:5;flex:0 0 100%;justify-content:space-between;border-top:1px solid rgba(201,161,51,0.2);gap:0}
   .cat{flex:1 1 0;min-width:0;padding:7px 2px 7px}
-  #v-home .stage{height:clamp(420px,calc(100vh - 330px),760px)}
-}
-@media(max-width:900px){
-  #v-home .stage{height:min(56vh,94vw)}
+  #v-home .console{width:auto;left:auto;transform:none;column-gap:16px}
+  #v-home .stage{height:clamp(300px,min(50vh,88vw),560px)}
 }
 @media(max-width:700px){
   .navbar{position:relative}
@@ -488,40 +492,41 @@ main.gx figure{margin:0}
   </div>
 </header>
 
-<!-- ══ THE GALAXY ══ the bloom and its opening, the arms, and each work's entry -->
+<!-- ══ THE GALAXY ══ the bloom and its opening, the sectors, and each work's entry -->
 <main class="gx">
-<!-- THE GALAXY: the bloom, with a label on twelve of its petals -->
+<!-- THE GALAXY: the bloom with a star on it for every work, and the sectors in two banks beside it (assets/js/vault-console.js) -->
 <section id="v-home" class="view">
   <div class="gx-head">
     <h1 tabindex="-1">The Chrysanthemum Galaxy</h1>
-    <p class="lede">The works of Karl S. Crismond. Each named petal is an arm of the galaxy, and each arm is a theme. Choose a name to travel down it.</p>
+    <p class="lede">The works of Karl S. Crismond. Every work is a star on the flower and every theme a sector of the galaxy. Choose a sector to light its stars; any lit star leads in.</p>
   </div>
 
-  <div class="stage unsettled" id="stage" data-opening="play">
-    <canvas id="bloom" aria-hidden="true"></canvas>
-    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
-    <div class="labels" id="labels"></div>
-    <button class="btn replay" id="replay" type="button">Replay the opening</button>
-  </div>
-  <div class="caption" id="caption" aria-live="polite">
-    <span><span class="cn" id="cap-name">Choose an arm</span><span class="cc" id="cap-count">Touch a star on the flower, or use the list below.</span></span>
-    <button class="btn solid" id="cap-enter" type="button" hidden>Enter</button>
+  <div class="console booting" id="console">
+    <div class="readout" id="readout">
+      <p class="rd" aria-live="polite"><span class="r1" id="read-1">Vault console</span><span class="r2" id="read-2">Coming online</span></p>
+    </div>
+    <nav class="bank left" id="bank-l" aria-label="Sectors 1000 to 7000"></nav>
+    <div class="stage" id="stage" data-opening="play">
+      <canvas id="bloom" aria-hidden="true"></canvas>
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <button class="btn release" id="read-release" type="button" hidden>Release</button>
+      <button class="btn replay" id="replay" type="button">Replay the opening</button>
+    </div>
+    <nav class="bank right" id="bank-r" aria-label="Sectors 8000 to 12,000, and Other"></nav>
   </div>
 
-  <p class="hint">Every star on an arm's chart is a work by Karl S. Crismond, and every star opens into a solar system of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
-  <p class="eyebrow" style="margin-top:26px">The arms</p>
-  <ul class="arms" id="armlist"></ul>
-  <p class="eyebrow">Beyond the galaxy</p>
+  <p class="hint">Each sector opens on a chart of its works, and every star on that chart opens into a solar system of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
+  <p class="eyebrow" style="margin-top:26px">Beyond the galaxy</p>
   <div class="sat">
     <a href="gallery.html"><span class="t">The Gallery</span><span class="c">The same works, plainly hung</span></a>
     <a href="early-works.html"><span class="t">Early Works</span><span class="c">1990s to 2015</span></a>
-    <a href="eighteen-plus.html"><span class="t">Classified</span><span class="c">12,000 · Adults only, 18+</span></a>
+    <a href="eighteen-plus.html"><span class="t">The 18+ Room</span><span class="c">Classified, plainly hung · Adults only</span></a>
   </div>
 </section>
 
-<!-- ONE ARM: a chart in galactic coordinates, each work a star on a stalk above or below the disc -->
+<!-- ONE SECTOR: a chart in galactic coordinates, each work a star on a stalk above or below the disc -->
 <section id="v-arm" hidden>
-  <!-- the arm's heading is one strip across the top, so the chart stands high on the screen -->
+  <!-- the sector's heading is one strip across the top, so the chart stands high on the screen -->
   <header class="armbar">
     <a class="back" href="#/">← The Galaxy</a>
     <div class="armname"><p class="eyebrow code" id="arm-num"></p><h1 id="arm-name" tabindex="-1"></h1></div>
@@ -531,14 +536,14 @@ main.gx figure{margin:0}
   </header>
   <div class="field chart" id="armfield"></div>
   <div class="caption armcap" id="arm-cap" aria-live="polite" hidden>
-    <span><span class="cn" id="arm-cap-name">Choose a star</span><span class="cc" id="arm-cap-id">Touch a star, or step along the arm with Next.</span></span>
+    <span><span class="cn" id="arm-cap-name">Choose a star</span><span class="cc" id="arm-cap-id">Touch a star, or step through the sector with Next.</span></span>
     <a class="btn solid" id="arm-cap-open" hidden>Open</a>
   </div>
   <div class="walk">
     <button class="btn" id="walk-prev" type="button" aria-label="Previous star">← Prev</button>
     <span class="pos" id="walk-pos" aria-live="polite"></span>
     <button class="btn" id="walk-next" type="button" aria-label="Next star">Next →</button>
-    <a class="btn" id="arm-gallery" href="gallery.html">See this arm in the gallery</a>
+    <a class="btn" id="arm-gallery" href="gallery.html">See this sector in the gallery</a>
     <button class="btn" id="arm-reset" type="button" hidden>Reset the view</button>
   </div>
   <p class="legend"><span><i class="f"></i>Finished: above the plane</span><span><i class="w"></i>In progress: below the plane</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
@@ -570,7 +575,7 @@ main.gx figure{margin:0}
 <!-- ══ BELOW THE GALAXY (real page content — same copy the modals show,
      always present, no JS required; nav links and the banner's icons land here
      if a click is ever not intercepted by the modal script). It is put away
-     while an arm or a single work is open. ══ -->
+     while a sector or a single work is open. ══ -->
 <section class="pillars">
   <div class="below-wrap">
     <div class="pillars-grid">
@@ -2519,11 +2524,12 @@ main.gx figure{margin:0}
   </div>
 </div>
 
-<script src="assets/data/vault-works.js?v=hologram1"></script>
-<script src="assets/js/chrysanthemum-bloom.js"></script>
-<script src="assets/js/vault.js?v=hologram1"></script>
+<script src="assets/data/vault-works.js?v=console1"></script>
+<script src="assets/js/chrysanthemum-bloom.js?v=console1"></script>
+<script src="assets/js/vault.js?v=console1"></script>
 <script src="assets/js/vault-system.js?v=hologram1"></script>
-<script src="assets/js/vault-galaxy.js?v=hologram1"></script>
+<script src="assets/js/vault-console.js?v=console1"></script>
+<script src="assets/js/vault-galaxy.js?v=console1"></script>
 <script>
 /* ── MODAL CONTENT ── */
 const C={
@@ -2570,7 +2576,7 @@ function openArt(a){
   modalBg.classList.add('open');
   closeBtn.focus();
 }
-/* the sections below belong to the galaxy's first page; an arm or a work is left before going to one */
+/* the sections below belong to the galaxy's first page; a sector or a work is left before going to one */
 function toGalaxy(){if(window.VaultGalaxy)VaultGalaxy.home();}
 /* Gallery views: Paintings shows every piece; Archive shows the not-for-sale and private-collection pieces */
 const galleryEl=document.querySelector('.gallery');
