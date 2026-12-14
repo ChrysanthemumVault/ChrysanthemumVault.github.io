@@ -27,18 +27,24 @@ const CLS={PTG:'Painting',WOP:'Work on paper',BOX:'Box',CUR:'Curiosity',ORN:'Orn
 const GEN={FIG:'Figure',POR:'Portrait',LAN:'Landscape',STL:'Still life',ANI:'Animal',ABS:'Abstraction',DES:'Design'};
 const STAGE={fin:'Finished',wip:'In progress',arc:'Archive'};
 const T={};THEME_LIST.forEach(t=>{T[t[0]]={key:t[0],num:t[1],name:t[2],about:t[3]};});
+/* Classified, 12,000: the sector behind the door. It is not in the list above, because its works
+   are not in the data this page begins with; they are added only after a visitor has said they are an adult. */
+T.CLASSIFIED={key:'CLASSIFIED',num:12000,name:'Classified',about:'Adults only. Paintings and drawings of the male nude, many showing arousal; most are still in progress.',classified:true};
 /* a theme's number as it is written: 7000, 10,000 */
 const code=n=>n>=10000?n.toLocaleString('en-US'):String(n);
 
-const works=(root.VAULT_WORKS||[]).map((w,i)=>{
+function ready(w,i){
   w.n=i;
   if(!w.arms||!w.arms.length)w.arms=['OTHER'];
   w.gen=w.genre?w.genre.split('.')[0]:'';
   w.stage=w.archive?'arc':(w.wip?'wip':'fin');
   w.process=w.process||[];w.refs=w.refs||[];w.details=w.details||[];
   return w;
-});
+}
+const works=(root.VAULT_WORKS||[]).map(ready);
 const byKey={};works.forEach(w=>{byKey[w.key]=w;});
+/* more works joining the list after the page has begun: the ones from behind the door */
+function add(list){(list||[]).forEach(w=>{if(byKey[w.key])return;ready(w,works.length);works.push(w);byKey[w.key]=w;});}
 
 /* inside an arm: finished first, then in progress, then the archive; newest first within each */
 const rank={fin:0,wip:1,arc:2};
@@ -150,5 +156,5 @@ function section(w,id,themeHref){
   return el('div');
 }
 
-root.Vault={works,byKey,themes,T,code,SUB,CLS,GEN,STAGE,inArm,order,el,svg,jump,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
+root.Vault={works,byKey,themes,T,add,code,SUB,CLS,GEN,STAGE,inArm,order,el,svg,jump,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
 })(window);

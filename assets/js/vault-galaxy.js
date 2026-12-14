@@ -1,10 +1,12 @@
 /* Chrysanthemum Vault: the galaxy.
-   The bloom is the way in. Twelve of its long outer florets carry a theme's name on a fine
-   gold leader. Choosing one opens that arm: a chart in galactic coordinates, a slanted disc with
-   each work a star on a stalk above or below it, its title and number on an elbow line; the chart can be
-   taken hold of and tilted. Choosing a star closes a reticle on it and opens its catalogue
-   entry, where the work is charted as a planetary system and shown as a hologram: its first
-   reference the star, its other pictures on orbits of their own, the work the largest body. */
+   The bloom is the way in. Every work is a star on it, and the themes stand beside it in two
+   banks; choosing a theme lights its constellation, and any lit star leads through a hexagon
+   into that sector (assets/js/vault-console.js). A sector is a chart in galactic coordinates:
+   a slanted disc with each work a star on a stalk above or below it, its title and number on
+   an elbow line; the chart can be taken hold of and tilted. Choosing a star closes a reticle
+   on it and opens its catalogue entry, where the work is charted as a planetary system and
+   shown as a hologram: its first reference the star, its other pictures on orbits of their
+   own, the work the largest body. */
 (function(){
 'use strict';
 const V=window.Vault,el=V.el,svg=V.svg,jump=V.jump,plural=V.plural,T=V.T;
@@ -24,227 +26,91 @@ function show(name){
 }
 function hash01(str,salt){let h=2166136261^(salt||0);for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return ((h>>>0)%100000)/100000;}
 
-/* ───────── A BLOOM WITH NAMES ON ITS PETALS ─────────
-   Used for the galaxy, where the names are themes. A name is written over a line and its number under it, and the line
-   bends down to the petal. The names sit on an oval drawn round the flower, each as near its
-   own floret's tip as it can be while leaving its neighbours room, and travel round with the
-   flower as it turns. Resting on a name stops the turning and lights its petal. */
-function labelled(stage,opt){
-  const overlay=stage.querySelector('svg.leaders'),labels=stage.querySelector('.labels');
-  const bloom=ChrysanthemumBloom.mount(stage.querySelector('canvas'),opt.mount);
-  const glow=svg('path',{class:'glowpetal'}),open=svg('path',{class:'openpetal'});
-  let ents=[],active=null,marked=null,timer=0;
-  function pick(n){
-    const cand=[],out=[];
-    for(let i=bloom.count-40;i<bloom.count;i++){const fl=bloom.floret(i);if(fl.outer&&!fl.stray)cand.push({i:i,a:fl.angle});}
-    for(let k=0;k<n;k++){
-      const target=k*2*Math.PI/n;let best=null,bd=9;
-      cand.forEach(c=>{if(out.indexOf(c.i)>=0)return;let d=Math.abs(c.a-target);d=Math.min(d,2*Math.PI-d);if(d<bd){bd=d;best=c;}});
-      out.push(best.i);
-    }
-    return out;
-  }
-  /* entries: {name, sub, say, choose(entry), id} */
-  function set(entries){
-    clearTimeout(timer);active=null;marked=null;stage.classList.remove('dimmed');
-    overlay.textContent='';labels.textContent='';overlay.appendChild(open);overlay.appendChild(glow);glow.classList.remove('on');open.classList.remove('on');
-    const picks=pick(entries.length);
-    ents=entries.map((d,i)=>{
-      const btn=el('button',{type:'button',class:'ent'+(d.cls?' '+d.cls:''),'aria-label':d.say||d.name},[el('span',{class:'en'},d.name),d.sub?el('span',{class:'ec'},d.sub):null]);
-      const e={d:d,floret:picks[i],btn:btn,idx:i,w:150,h:60,ry:40,p:[0,0],psi:0,
-        path:svg('path',{class:'lead'}),ray:svg('path',{class:'tipray'}),dot:svg('circle',{class:'tipdot',r:2.2}),seed:svg('circle',{class:'seedpt',r:2.6}),hit:svg('circle',{class:'hit',r:22})};
-      [e.path,e.ray,e.dot,e.seed,e.hit].forEach(x=>overlay.appendChild(x));labels.appendChild(btn);
-      btn.addEventListener('pointerenter',()=>setActive(e));btn.addEventListener('pointerleave',release);
-      btn.addEventListener('focus',()=>setActive(e));btn.addEventListener('blur',release);
-      btn.addEventListener('click',()=>d.choose(e));
-      e.hit.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch')setActive(e);});
-      e.hit.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch')release();});
-      e.hit.addEventListener('click',()=>{if(narrow()&&opt.tapFirst)setActive(e);else d.choose(e);});
-      return e;
-    });
-    measure();
-  }
-  let shut=false,shutAt=0,since=0;     // whether the flower was watched opening, when it was first seen closed, and when it was found open
-  function measure(){ents.forEach(e=>{if(e.btn.offsetWidth){const n=e.btn.firstChild;e.w=e.btn.offsetWidth;e.h=e.btn.offsetHeight;e.ry=n.offsetTop+n.offsetHeight;}});layout(bloom);}
-  function layout(api){
-    if(!api.size())return;                               // the flower is not on screen
-    /* Read as a console coming to life. As a petal begins to open, a point leaves the heart
-       of the flower and travels out to where that petal's name will stand. There it becomes
-       the arm: the line the name will stand on, then the slant reaching in to where the
-       petal's tip will come to rest, so every arm is in place before the petals have settled,
-       with no name on it yet. As the last of those petals comes out the names are written on,
-       one after another, and can be chosen. A flower found already open has its arms at once and its names straight after. */
-    const ok=api.opened(),now=performance.now();
-    if(!ok&&!shutAt)shutAt=now;
-    let drawn=0,least=1;
-    ents.forEach(e=>{const u=api.unfurled?api.unfurled(e.floret):(ok?1:0);e.g=Math.max(0,Math.min(1,(u-.02)/.3));e.r=Math.max(0,Math.min(1,(u-.32)/.4));e.tipOn=Math.max(0,Math.min(1,(u-.72)/.1));if(e.g>0)drawn++;least=Math.min(least,u);});
-    if(least<.9)since=0;
-    else if(!since){
-      shut=shutAt>0&&now-shutAt>1500;shutAt=0;since=now;          // watched opening only if it stood closed a while, not for a first frame
-      ents.slice().sort((x,y)=>x.psi-y.psi).forEach((e,k)=>{e.btn.style.transitionDelay=(shut?k*55:0)+'ms';});
-      setTimeout(()=>layout(bloom),320);setTimeout(()=>ents.forEach(e=>{e.btn.style.transitionDelay='';}),2200);
-    }
-    const names=since>0&&now-since>=(shut?150:300);
-    stage.classList.toggle('unsettled',!drawn);
-    stage.classList.toggle('nameless',!names);
-    if(!drawn||!ents.length)return;
-    const c=api.centre(),S=api.size(),n=ents.length,TAU=2*Math.PI;
-    let i,it,e,mw=0,mh=0;
-    for(i=0;i<n;i++){mw=Math.max(mw,ents[i].w);mh=Math.max(mh,ents[i].h);}
-    /* the oval leaves room outside it for the widest and the tallest name, so none can leave the stage */
-    const rx=Math.max(110,Math.min(.42*S+80,stage.clientWidth/2-Math.max(opt.sideRoom||168,mw+10))),ry=Math.max(84,Math.min(.31*S+56,stage.clientHeight/2-Math.max(opt.endRoom||74,mh+8)));
-    for(i=0;i<n;i++){e=ents[i];e.p=api.tip(e.floret);e.psi=Math.atan2((e.p[1]-c[1])/ry,(e.p[0]-c[0])/rx);}
-    const ord=ents.slice().sort((a,b)=>a.psi-b.psi);
-    for(it=0;n>1&&it<14;it++){
-      for(i=0;i<n;i++){
-        const a=ord[i],b=ord[(i+1)%n],gap=b.psi-a.psi+(i===n-1?TAU:0),mid=a.psi+gap/2;
-        const sn=Math.abs(Math.sin(mid)),cn=Math.abs(Math.cos(mid));
-        const arc=1.08*Math.min(((a.w+b.w)/2+18)/Math.max(sn,.05),((a.h+b.h)/2+10)/Math.max(cn,.05));
-        const need=arc/Math.hypot(rx*Math.sin(mid),ry*Math.cos(mid));
-        if(gap<need){const d=(need-gap)/2;a.psi-=d;b.psi+=d;}
-      }
-    }
-    /* that pass works from sizes alone. This one looks at where each name will really sit, and
-       parts any two neighbours that still touch by as much as they overlap, so the names never
-       cross however the flower has turned. */
-    /* a name runs outward from its place on the oval, so the line that bends down to the petal
-       passes beside the words and never through them; over and under the flower it slides across */
-    const seat=e=>{const dx=Math.cos(e.psi),dy=Math.sin(e.psi);
-      return [c[0]+rx*dx+Math.tanh(dx*9)*(e.w/2+6)-e.w/2,c[1]+ry*dy+Math.sign(dy)*Math.pow(Math.abs(dy),.6)*(e.h/2+4)-e.h/2];};
-    for(it=0;n>1&&it<40;it++){
-      let moved=false;
-      for(i=0;i<n;i++){
-        const a=ord[i],b=ord[(i+1)%n],gap=b.psi-a.psi+(i===n-1?TAU:0);
-        if(gap>Math.PI)continue;                         // they face each other across the flower
-        const A=seat(a),B=seat(b);
-        const px=Math.min(A[0]+a.w,B[0]+b.w)-Math.max(A[0],B[0])+12,py=Math.min(A[1]+a.h,B[1]+b.h)-Math.max(A[1],B[1])+8;
-        if(px>0&&py>0){
-          const mid=a.psi+gap/2,d=.55*Math.min(px,py)/Math.hypot(rx*Math.sin(mid),ry*Math.cos(mid));
-          a.psi-=d;b.psi+=d;moved=true;
-        }
-      }
-      if(!moved)break;
-    }
-    for(i=0;i<n;i++){
-      e=ents[i];const p=e.p,dx=Math.cos(e.psi),dy=Math.sin(e.psi),ax=c[0]+rx*dx,ay=c[1]+ry*dy,at=seat(e);
-      e.btn.style.transform='translate('+f(at[0])+'px,'+f(at[1])+'px)';
-      const line=at[1]+e.ry,x1=at[0]-5,x2=at[0]+e.w+5,jx=(x1+x2)/2-Math.tanh(dx*9)*(x2-x1)/2;
-      const nearX=Math.abs(jx-x1)<Math.abs(jx-x2)?x1:x2,farX=nearX===x1?x2:x1;
-      e.path.setAttribute('d','M'+f(farX)+','+f(line)+' H'+f(nearX)+' M'+f(jx)+','+f(line)+' L'+f(p[0])+','+f(p[1]));
-      /* the arm is drawn as far as its petal has earned: the line first, then the slant in to the tip; the tip lights as they meet */
-      if(!e.pl){e.path.setAttribute('pathLength','1');e.path.style.strokeDasharray='1';e.pl=1;}
-      e.path.style.strokeDashoffset=f(1-e.r);e.ray.style.opacity=e.dot.style.opacity=e.tipOn<1?f(e.tipOn):'';
-      /* the point on its way out from the heart; it rests at the elbow while the arm is drawn, then goes out */
-      const k=e.g*e.g*(3-2*e.g);
-      e.seed.setAttribute('cx',f(c[0]+(jx-c[0])*k));e.seed.setAttribute('cy',f(c[1]+(line-c[1])*k));
-      e.seed.style.opacity=e.g<=0?'0':f(1-e.tipOn);
-      e.dot.setAttribute('cx',f(p[0]));e.dot.setAttribute('cy',f(p[1]));
-      e.ray.setAttribute('d','M'+f(p[0]-7)+','+f(p[1])+' H'+f(p[0]+7)+' M'+f(p[0])+','+f(p[1]-7)+' V'+f(p[1]+7));
-      e.hit.setAttribute('cx',f(p[0]));e.hit.setAttribute('cy',f(p[1]));
-    }
-    const outline=e=>'M'+api.shape(e.floret).map(q=>f(q[0])+','+f(q[1])).join(' L')+' Z';
-    if(marked)open.setAttribute('d',outline(marked));
-    if(active)glow.setAttribute('d',outline(active));
-  }
-  /* the petal whose part is open below stays softly lit */
-  function mark(id){
-    marked=null;
-    ents.forEach(e=>{const on=e.d.id===id;e.btn.classList.toggle('sel',on);e.ray.classList.toggle('sel',on);e.path.classList.toggle('sel',on);if(on)marked=e;});
-    open.classList.toggle('on',!!marked);layout(bloom);
-  }
-  function clearActive(){
-    clearTimeout(timer);
-    if(!active)return;
-    active.btn.classList.remove('on');active.path.classList.remove('on');active.ray.classList.remove('on');
-    glow.classList.remove('on');stage.classList.remove('dimmed');active=null;bloom.hold(false);
-    if(opt.onActive)opt.onActive(null);
-  }
-  function setActive(e){
-    clearTimeout(timer);
-    if(active===e)return;
-    clearActive();active=e;
-    e.btn.classList.add('on');e.path.classList.add('on');e.ray.classList.add('on');glow.classList.add('on');stage.classList.add('dimmed');
-    bloom.hold(true);layout(bloom);
-    if(opt.onActive)opt.onActive(e);
-  }
-  function release(){clearTimeout(timer);if(narrow()&&opt.tapFirst)return;timer=setTimeout(clearActive,240);}
-  bloom.onFrame(layout);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
-  addEventListener('resize',measure);
-  return {bloom:bloom,set:set,measure:measure,clearActive:clearActive,active:()=>active,ents:()=>ents,mark:mark};
-}
-
-/* ───────── THE GALAXY ───────── */
+/* ───────── THE GALAXY ─────────
+   The flower, the stars on it and the two banks of sectors beside it are the console
+   (assets/js/vault-console.js). This page tells it what the sectors are and which works there
+   are, and takes the visitor into a sector when the console says the view is through. */
 const stage=$('stage');
-let home=null;
+let con=null;
+/* The sector behind the door. Nothing of its works is in the data this page begins with but
+   their number. They are fetched only once a visitor has said they are 18 or older, here or
+   in the room itself (eighteen-plus.html keeps the same note for the length of the visit). */
+const doorPassed=()=>{try{return sessionStorage.getItem('cv18')==='1';}catch(e){return false;}};
+let fetching=null;
+function loadClassified(done){
+  const have=()=>V.inArm('CLASSIFIED').length>0;
+  if(have()){done(true);return;}
+  if(window.VAULT_CLASSIFIED_WORKS){V.add(window.VAULT_CLASSIFIED_WORKS);done(have());return;}
+  if(fetching){fetching.push(done);return;}
+  fetching=[done];
+  const s=document.createElement('script'),end=ok=>{const q=fetching;fetching=null;if(ok)V.add(window.VAULT_CLASSIFIED_WORKS);q.forEach(fn=>fn(ok&&have()));};
+  s.src='assets/data/vault-classified.js?v=console1';
+  s.onload=()=>end(!!window.VAULT_CLASSIFIED_WORKS);s.onerror=()=>{s.remove();end(false);};
+  document.head.appendChild(s);
+}
 function buildHome(){
-  const ul=$('armlist');
-  const nClassified=window.VAULT_CLASSIFIED||0;
-  V.themes.forEach(t=>{
-    ul.appendChild(el('li',{},el('a',{href:'#/arm/'+t.key},[el('span',{class:'n'},t.num?V.code(t.num):'·'),el('span',{class:'t'},t.name),el('span',{class:'c'},plural(V.inArm(t.key).length,'work'))])));
-  });
-  if(nClassified)ul.appendChild(el('li',{},el('a',{href:'eighteen-plus.html',class:'classified'},[el('span',{class:'n'},V.code(12000)),el('span',{class:'t'},'Classified'),el('span',{class:'c'},plural(nClassified,'work')+' \u00b7 adults only')])));
-  if(!window.ChrysanthemumBloom){stage.hidden=true;$('caption').hidden=true;return;}
+  const nClassified=window.VAULT_CLASSIFIED||0,plain=t=>t.name.replace(' ',' ');
+  const sectors=V.themes.map(t=>{const n=V.inArm(t.key).length;
+    return {key:t.key,num:t.num,name:t.name,count:n,href:'#/arm/'+t.key,say:plain(t)+', '+plural(n,'work')+'.'+(t.num?' Sector '+V.code(t.num)+'.':'')};});
+  /* Classified, 12,000, stands after the numbered themes and before Other, which has no number */
+  if(nClassified){
+    const c=T.CLASSIFIED,at=sectors.findIndex(x=>!x.num);
+    sectors.splice(at<0?sectors.length:at,0,{key:c.key,num:c.num,name:c.name,count:nClassified,red:true,href:'#/arm/'+c.key,
+      say:'Classified, '+plural(nClassified,'work')+'. Sector 12,000. Adults only, 18 and over.',door:()=>!doorPassed(),ready:loadClassified});
+  }
+  const banks=[$('bank-l'),$('bank-r')];
+  if(!window.ChrysanthemumBloom||!window.VaultConsole){
+    /* without the flower the sectors are still a list of plain links */
+    stage.hidden=true;$('readout').hidden=true;
+    sectors.forEach((t,n)=>banks[n<Math.ceil(sectors.length/2)?0:1].appendChild(el('a',{class:'bk lit'+(t.red?' classified':''),href:t.href},[el('span',{class:'bn'},t.name+' ['+t.count+']'),el('span',{class:'bs'},t.num?V.code(t.num):'·')])));
+    return;
+  }
   /* Where the page asks for it (the home page), the opening plays in full the first time the
-     galaxy is seen in a visit; after that, and on a page that opens on an arm or a work, the
+     galaxy is seen in a visit; after that, and on a page that opens on a sector or a work, the
      flower is found already open. Replay shows it again. */
   let seen=true;
   if(stage.dataset.opening==='play'&&!/^#\/(arm|star)\//.test(location.hash)){
     try{seen=!!sessionStorage.getItem('vault-opened');sessionStorage.setItem('vault-opened','1');}catch(e){seen=false;}
   }
-  home=labelled(stage,{mount:seen?{startAt:29,replay:$('replay')}:{replay:$('replay')},tapFirst:true,onActive:e=>{
-    $('cap-name').textContent=e?e.d.name:'Choose an arm';
-    $('cap-count').textContent=e?e.d.count:'Touch a star on the flower, or use the list below.';
-    $('cap-enter').hidden=!e;
-  }});
-  window.vaultBloom=home.bloom;
-  const petals=V.themes.map(t=>{const n=V.inArm(t.key).length;
-    return {id:t.key,name:t.name+'\u00a0['+n+']',sub:t.num?V.code(t.num):'',count:t.num?V.code(t.num):'An arm of its own',say:t.name+', '+plural(n,'work')+'. Travel down this arm.',choose:enter};});
-  /* Classified, 12,000: the one petal that is not an arm. It leads to the room behind the door, which asks a visitor's age before it shows anything. */
-  if(nClassified)petals.push({id:'CLASSIFIED',cls:'classified',name:'Classified\u00a0['+nClassified+']',sub:V.code(12000),count:V.code(12000)+' \u00b7 Adults only, 18+',say:'Classified, '+plural(nClassified,'work')+'. Adults only, 18 and over. Opens the room behind the door.',choose:classified});
-  home.set(petals);
-  $('cap-enter').addEventListener('click',()=>{const a=home.active();if(a)a.d.choose(a);});
-}
-/* a deliberate choice zooms into that petal, then the arm opens */
-function enter(e){
-  if(reduce){location.hash='#/arm/'+e.d.id;return;}
-  const p=home.bloom.tip(e.floret);
-  stage.style.transformOrigin=f(p[0])+'px '+f(p[1])+'px';
-  stage.classList.add('zoom');
-  setTimeout(()=>{location.hash='#/arm/'+e.d.id;},540);
-}
-function classified(e){
-  if(reduce||!e||e.floret==null){location.href='eighteen-plus.html';return;}
-  const p=home.bloom.tip(e.floret);
-  stage.style.transformOrigin=f(p[0])+'px '+f(p[1])+'px';
-  stage.classList.add('zoom');
-  setTimeout(()=>{location.href='eighteen-plus.html';},540);
+  const bloom=ChrysanthemumBloom.mount($('bloom'),seen?{startAt:29,replay:$('replay')}:{replay:$('replay')});
+  window.vaultBloom=bloom;
+  /* every work is a star on the flower, seated in the order of the catalogue; the works behind
+     the door are stars too, though the page knows only how many they are */
+  const stars=V.works.filter(w=>w.arms.indexOf('CLASSIFIED')<0).sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0).map(w=>({key:w.key,themes:w.arms}));
+  for(let i=1;i<=nClassified;i++)stars.push({key:'CLASSIFIED-'+(i<10?'0':'')+i,themes:['CLASSIFIED'],red:true});
+  con=VaultConsole.mount({root:$('console'),stage:stage,stars:$('stars'),bloom:bloom,banks:banks,sectors:sectors,works:stars,
+    read:[$('read-1'),$('read-2')],release:$('read-release'),watched:!seen,
+    enter:key=>{location.hash='#/arm/'+key;}});
+  window.vaultConsole=con;
 }
 function showHome(){
   show('home');document.title=homeTitle;
-  if(home)home.clearActive();
+  if(con)con.reset();
   requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('zoom')));
 }
 
-/* ───────── ONE ARM: A CHART IN GALACTIC COORDINATES ─────────
-   An arm is drawn the way the stars near the Sun are charted: a disc seen at a slant, ruled
+/* ───────── ONE SECTOR: A CHART IN GALACTIC COORDINATES ─────────
+   (In the code a sector is still called an arm, and its address is still #/arm/KEY, so links
+   made before the names left the petals arrive where they always did.)
+   A sector is drawn the way the stars near the Sun are charted: a disc seen at a slant, ruled
    with rings and spokes, and each work a star on a stalk that rises from its place on the
    disc. Finished works stand above the plane on solid stalks; works in progress hang below it
    on dotted ones. The places on the disc follow the flower's own golden-angle spiral, with the
-   arm's first work nearest the centre. Every star's name rides an elbow line: the title over
+   sector's first work nearest the centre. Every star's name rides an elbow line: the title over
    the line and the catalogue number under it. */
 const GOLDEN=Math.PI*(3-Math.sqrt(5));
 function rng(seed){let s=0;for(let i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;s=s||7;
   return function(){s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
-let arm=null;     // the arm now shown: its key, works, filters, stars and where the page was scrolled
+let arm=null;     // the sector now shown: its key, works, filters, stars and where the page was scrolled
 function showArm(key){
   if(!T[key]||!V.inArm(key).length){location.hash='';return;}
   show('arm');
+  views.arm.classList.toggle('classified',key==='CLASSIFIED');
   const t=T[key];document.title=t.name.replace(' ',' ')+' · Chrysanthemum Vault';
   if(arm&&arm.key===key&&arm.width===$('armfield').clientWidth){applyFilters();return;}   // coming back: nothing is rebuilt
   const ws=V.inArm(key),keep=(arm&&arm.key===key)?arm.state:null;
   arm={key:key,ws:ws,state:keep||{sub:'',cls:'',gen:'',stage:''},stars:[],lit:null,order:[],scrollY:0,width:0,left:null,small:false};
-  $('arm-num').textContent=t.num?V.code(t.num):'An arm of its own';
+  $('arm-num').textContent=t.num?V.code(t.num):'A sector of its own';
   $('arm-name').textContent=t.name;
   $('arm-lede').textContent=t.about;
   if(!keep){
@@ -274,7 +140,7 @@ function showArm(key){
 function buildField(){
   const host=$('armfield'),ws=arm.ws,n=ws.length,W=host.clientWidth,small=W<640,key=arm.key;
   arm.width=W;arm.stars=[];arm.lit=null;arm.small=small;
-  host.textContent='';host.classList.remove('leaving','still');
+  host.textContent='';host.classList.remove('leaving','still');host.classList.toggle('classified',key==='CLASSIFIED');
   $('arm-cap').hidden=!small;
   const list=$('arm-list');list.textContent='';list.hidden=!small;
   /* the names are measured first, so the chart can be laid out round them */
@@ -322,7 +188,8 @@ function buildField(){
     dust.push([Rx*rr*Math.cos(a),Rx*rr*Math.sin(a),.4+r()*.5,(r()<.3?'rgba(255,240,200,':'rgba(214,166,70,')+f(.1+.34*r()*(1-.55*rr))+')']);
   }
   const s=svg('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
-  s.appendChild(svg('defs',{},svg('radialGradient',{id:'pt-halo'},[svg('stop',{offset:0,'stop-color':'#fff3cf','stop-opacity':.55}),svg('stop',{offset:.35,'stop-color':'#e8c97a','stop-opacity':.16}),svg('stop',{offset:1,'stop-color':'#e8c97a','stop-opacity':0})])));
+  const hue=key==='CLASSIFIED'?['#ffd9cf','#ef8f78']:['#fff3cf','#e8c97a'];      // the stars behind the door keep the red they have on the flower
+  s.appendChild(svg('defs',{},svg('radialGradient',{id:'pt-halo'},[svg('stop',{offset:0,'stop-color':hue[0],'stop-opacity':.55}),svg('stop',{offset:.35,'stop-color':hue[1],'stop-opacity':.16}),svg('stop',{offset:1,'stop-color':hue[1],'stop-opacity':0})])));
   /* the plane: three rings and eight spokes, as on a chart of the nearest stars */
   const grid=svg('g',{class:'grid'}),plane=svg('path',{class:'plane'}),rings=[1,2,3].map(q=>svg('path',{class:'ring'+(q===3?' rim':'')})),spokes=[0,1,2,3].map(()=>svg('path',{class:'spoke'}));
   [plane].concat(rings,spokes).forEach(x=>grid.appendChild(x));
@@ -620,14 +487,14 @@ function applyFilters(){
 function pos(){
   const p=arm.lit==null?-1:arm.order.indexOf(arm.lit),w=arm.lit==null?null:arm.stars[arm.lit].w,g=$('arm-gallery');
   $('walk-pos').textContent=p<0?'':(p+1)+' of '+arm.order.length;
-  g.textContent=w?'See '+w.id+' in the gallery':'See this arm in the gallery';
-  g.href=w?'gallery.html#/object/'+w.key:'gallery.html#/?theme='+arm.key;
+  if(arm.key==='CLASSIFIED'){g.textContent='See these works in the 18+ room';g.href='eighteen-plus.html';}     // the gallery does not hold them; the room does
+  else{g.textContent=w?'See '+w.id+' in the gallery':'See this sector in the gallery';g.href=w?'gallery.html#/object/'+w.key:'gallery.html#/?theme='+arm.key;}
   $('arm-cap-name').textContent=w?w.title:'Choose a star';
-  $('arm-cap-id').textContent=w?w.id+' · '+V.STAGE[w.stage]:'Touch a star, or step along the arm with Next.';
+  $('arm-cap-id').textContent=w?w.id+' · '+V.STAGE[w.stage]:'Touch a star, or step through the sector with Next.';
   const o=$('arm-cap-open');o.hidden=!w;
   if(w){o.href='#/star/'+w.key+'?arm='+arm.key;o.setAttribute('aria-label','Open '+w.title);}
 }
-/* walk the arm one star at a time */
+/* walk the sector one star at a time */
 function step(d){
   if(!arm.order.length)return;
   let p=arm.lit==null?(d>0?-1:arm.order.length):arm.order.indexOf(arm.lit);
@@ -659,11 +526,14 @@ function showStar(key,q){
   star={w:w,armKey:armKey};
   /* the way back: The Galaxy / the arm / this work */
   $('star-back').textContent=armName;$('star-back').href='#/arm/'+armKey;$('star-crumb').textContent=w.title;
-  $('star-back2').textContent='← Back along the '+armName+' arm';$('star-back2').href='#/arm/'+armKey;
+  $('star-back2').textContent='← Back to the '+armName+' sector';$('star-back2').href='#/arm/'+armKey;
+  views.star.classList.toggle('classified',armKey==='CLASSIFIED');
   $('star-id').textContent=w.id;$('star-title').textContent=w.title;
   $('star-sub').textContent=[w.label,w.date||(w.wip?'In progress':'Undated')].filter(Boolean).join(' · ');
-  $('star-gallery').href='gallery.html#/object/'+w.key;
-  /* neighbours on this arm, in the order the arm is walked */
+  const sg=$('star-gallery');
+  if(armKey==='CLASSIFIED'){sg.href='eighteen-plus.html';sg.textContent='See it in the 18+ room';}
+  else{sg.href='gallery.html#/object/'+w.key;sg.textContent='See it in the gallery';}
+  /* neighbours in this sector, in the order the sector is walked */
   const list=(arm&&arm.key===armKey&&arm.order.length)?arm.order.map(i=>arm.stars[i].w):V.inArm(armKey);
   const at=list.indexOf(w);
   setNav($('star-prev'),at>0?list[at-1]:null,armKey);setNav($('star-next'),at>=0&&at<list.length-1?list[at+1]:null,armKey);
@@ -700,11 +570,24 @@ function route(){
   const was=current,wasArm=arm,raw=location.hash;
   let anchor=null;
   if(raw.length>1&&raw.charAt(1)!=='/'){try{anchor=document.getElementById(decodeURIComponent(raw.slice(1)));}catch(e){}}
+  /* The sector behind the door, or one of its works, reached by its address (a link, the back
+     button, a page loaded afresh). If the door has been passed in this visit its works are
+     fetched and shown; if not, the door is asked at first, and turning back leads to the galaxy. */
+  const behind=(path[0]==='arm'&&path[1]==='CLASSIFIED')||(path[0]==='star'&&path[1]&&!V.byKey[path[1]]&&q.get('arm')==='CLASSIFIED');
+  if(behind&&!V.inArm('CLASSIFIED').length&&(window.VAULT_CLASSIFIED||0)){
+    if(!current)showHome();
+    const home=()=>{if(location.hash.replace(/^#\/?/,''))location.hash='#/';else route();};
+    if(doorPassed())loadClassified(ok=>{if(ok)route();else home();});
+    else if(window.VaultConsole)VaultConsole.gate({red:true,door:true,ready:loadClassified,through:route,back:home,
+      lines:['Sector 12,000','Classified',plural(window.VAULT_CLASSIFIED,'work')+' \u00b7 Adults only']});
+    else location.href='eighteen-plus.html';
+    return;
+  }
   if(path[0]==='arm'&&path[1])showArm(path[1]);
   else if(path[0]==='star'&&path[1])showStar(path[1],q);
   else showHome();
   if(was&&was!==current){
-    /* back from a work to the arm it came from: the same place, and the same star lit */
+    /* back from a work to the sector it came from: the same place, and the same star lit */
     if(current==='arm'&&was==='star'&&arm===wasArm&&arm.left){
       const fld=$('armfield');
       jump(arm.scrollY);
@@ -723,7 +606,7 @@ $('walk-next').addEventListener('click',()=>step(1));
 let rz=0;
 addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(current==='arm'&&arm&&arm.width!==$('armfield').clientWidth){buildField();applyFilters();}},220);});
 buildHome();
-/* for the home page's own links: leave an arm or a work and stand on the galaxy's first page */
+/* for the home page's own links: leave a sector or a work and stand on the galaxy's first page */
 window.VaultGalaxy={home:function(){if(current&&current!=='home'){history.pushState(null,'','#/');route();}}};
 addEventListener('hashchange',route);
 route();

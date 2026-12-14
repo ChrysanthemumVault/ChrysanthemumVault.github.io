@@ -19,6 +19,11 @@
                    kept until the florets begin to open, so the flash can still be seen
      turn(a)       set the flower a radians further round, so two blooms need not sit alike
      opened()      true once the outer florets are fully out; names can hang on them from then
+     at(i,s)       a place on floret i's midrib, s of the way from its foot (0) to its end (1), on the
+                   canvas right now. It is the settled floret's place, so it is known before the floret has opened
+     far(i)        how far along floret i its outermost point lies, 0 to 1 (the end curls back past it)
+     flat(i,s)     the same place seen face-on and at rest, in units of the flower's size: for laying
+                   things out on the flower once, whatever the screen
      centre(), size(), time(), settled(), count */
 (function(root){
 'use strict';
@@ -566,6 +571,10 @@ if(btn)btn.addEventListener('click',function(){fast=1;start(0)});
 
 /* ---------- for pages that hang labels on the flower ---------- */
 function settledP(i){var C=cache[i];if(!C)C=cache[i]={P:petal3(i,1,S*.1,S*.4)};return C;}
+function farOf(c){var best=-1,far=K,j,d;for(j=0;j<=K;j++){d=Math.hypot(c[j][0],c[j][1]);if(d>best){best=d;far=j;}}return far;}
+function along(c,s){var f=Math.max(0,Math.min(K,s*K)),m=Math.min(K-1,Math.floor(f)),g=f-m;return [lerp(c[m][0],c[m+1][0],g),lerp(c[m][1],c[m+1][1],g),lerp(c[m][2],c[m+1][2],g)];}
+var unit=[];                                   // every floret at rest in a flower of size 1: its midrib does not depend on the screen
+function unitC(i){if(!unit[i])unit[i]=petal3(i,1,.1,.4).c;return unit[i];}
 function onCanvas(p){var q=px(p),cl=Math.cos(leanNow),sl=Math.sin(leanNow);return [cx+q[0]*cl-q[1]*sl,cy+q[0]*sl+q[1]*cl];}
 var api={
   replay:function(){fast=1;start(0)},
@@ -584,10 +593,13 @@ var api={
   size:function(){return S},
   floret:function(i){var a=(i*GOLDEN)%(2*Math.PI);return {angle:a,outer:i>=INNER,stray:i>=INNER&&hz(i,7)<.125}},
   tip:function(i){
-    var C=settledP(i),c=C.P.c,j;
-    if(C.far==null){var best=-1;C.far=K;for(j=0;j<=K;j++){var d=Math.hypot(c[j][0],c[j][1]);if(d>best){best=d;C.far=j;}}}
+    var C=settledP(i),c=C.P.c;
+    if(C.far==null)C.far=farOf(c);
     return onCanvas(c[C.far]);
   },
+  at:function(i,s){return onCanvas(along(settledP(i).P.c,s));},
+  far:function(i){return farOf(unitC(i))/K;},
+  flat:function(i,s){var q=along(unitC(i),s);return [q[0],q[1]];},
   shape:function(i){
     var P=settledP(i).P,out=[],j;
     for(j=0;j<=K;j++)out.push(onCanvas(P.L[j]));
