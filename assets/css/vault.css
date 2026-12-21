@@ -242,6 +242,9 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 .armlist i.arc{background:#b89a55;box-shadow:none;width:8px;height:8px}
 .armlist .stt{font-size:20px;line-height:1.2}
 .armlist .sid{grid-column:2;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13px;letter-spacing:.2em;color:#bf9d50}
+/* a sector too crowded for names on its chart is listed on a wide page too: there the list runs in columns */
+@media(min-width:760px){.armlist{columns:2;column-gap:44px}.armlist li{break-inside:avoid}}
+@media(min-width:1180px){.armlist{columns:3}}
 /* the reticle: a ring with four ticks that closes on the chosen star and blinks */
 .reticle{position:fixed;left:var(--fx);top:var(--fy);width:56px;height:56px;margin:-28px 0 0 -28px;border:1.5px solid #fff3cf;border-radius:50%;pointer-events:none;z-index:60;box-shadow:0 0 14px rgba(255,243,207,.35);animation:ret-in .42s cubic-bezier(.2,.8,.2,1) both,ret-blink .48s steps(1) .44s both}
 .reticle::before{content:'';position:absolute;inset:-16px;background:linear-gradient(#fff3cf,#fff3cf) left center/12px 1.5px no-repeat,linear-gradient(#fff3cf,#fff3cf) right center/12px 1.5px no-repeat,linear-gradient(#fff3cf,#fff3cf) center top/1.5px 12px no-repeat,linear-gradient(#fff3cf,#fff3cf) center bottom/1.5px 12px no-repeat}
