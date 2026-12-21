@@ -135,38 +135,49 @@ function showArm(key){
   applyFilters();
 }
 /* The chart. A wide screen carries every name on the chart, each beside its star. A phone has
-   no room for that: there the chart shows the stars alone, the chosen star's name is written
-   under the chart, and every work is listed below. */
+   no room for that, and neither has a sector with more stars on one side of the plane than can
+   be named side by side: there the chart shows the stars alone, the chosen star's name is
+   written under the chart, and every work is listed below. */
 function buildField(){
-  const host=$('armfield'),ws=arm.ws,n=ws.length,W=host.clientWidth,small=W<640,key=arm.key;
-  arm.width=W;arm.stars=[];arm.lit=null;arm.small=small;
+  const host=$('armfield'),ws=arm.ws,n=ws.length,W=host.clientWidth,key=arm.key;
+  const up=ws.filter(w=>w.stage!=='wip').length,down=n-up;
+  let plan=chartPlan(W,up,down,false),labs=[],size=[],lay=null;
+  arm.width=W;arm.stars=[];arm.lit=null;
   host.textContent='';host.classList.remove('leaving','still');host.classList.toggle('classified',key==='CLASSIFIED');
+  if(!plan.small){
+    /* the names are measured first, so the chart can be laid out round them */
+    const labW=Math.round(Math.max(150,Math.min(204,W*.19)));
+    labs=ws.map(w=>{
+      const a=el('a',{class:'slab '+w.stage,href:'#/star/'+w.key+'?arm='+key,title:w.title,style:'max-width:'+labW+'px;visibility:hidden',
+        'aria-label':w.title+', '+w.id+', '+V.dateShort(w)+', '+V.STAGE[w.stage].toLowerCase()+'. Open this work.'},
+        [el('span',{class:'stt'},w.title),el('span',{class:'sid'},w.id)]);
+      host.appendChild(a);
+      /* a title takes two lines at most on the chart; a longer one is cut at a word and is whole on its own page */
+      const t=a.firstChild,words=w.title.split(' ');
+      while(t.offsetHeight>54&&words.length>1){words.pop();t.textContent=words.join(' ').replace(/[\s—–:,(]+$/,'')+'…';}
+      return a;
+    });
+    /* each name's width, the height of its title over the line, and of its number under it */
+    size=labs.map(a=>[a.offsetWidth+2,a.firstChild.offsetHeight,a.offsetHeight-a.firstChild.offsetHeight]);
+    /* the room each side of the plane begins with: enough for its names to lie a little under half full */
+    const room=side=>{let a=0;ws.forEach((w,i)=>{if((w.stage!=='wip')===side)a+=(size[i][0]+12)*(size[i][1]+size[i][2]+12);});return a?Math.max(150,a/(W*.47)):34;};
+    let zone=[room(true),room(false)];
+    /* more room is given only to the side of the plane where names still collide. The weighing
+       a chart may take is limited, so one that cannot be settled never holds the page. */
+    chartWork=0;
+    for(let grow=0;grow<12;grow++){
+      lay=layoutChart(W,ws,size,plan,key,zone);
+      if(!lay.clash||chartWork>CHART_WORK)break;
+      zone=[lay.over?zone[0]*1.1:zone[0],lay.under?zone[1]*1.1:zone[1]];
+    }
+    /* names that would still lie on one another are not written at all */
+    if(lay.clash){labs.forEach(a=>a.remove());labs=[];size=[];plan=chartPlan(W,up,down,true);}
+  }
+  const small=plan.small;
+  if(small)lay=layoutChart(W,ws,size,plan,key,[up?150:30,down?128:30]);
+  arm.small=small;
   $('arm-cap').hidden=!small;
   const list=$('arm-list');list.textContent='';list.hidden=!small;
-  /* the names are measured first, so the chart can be laid out round them */
-  const labW=Math.round(Math.max(150,Math.min(204,W*.19)));
-  const labs=small?[]:ws.map(w=>{
-    const a=el('a',{class:'slab '+w.stage,href:'#/star/'+w.key+'?arm='+key,title:w.title,style:'max-width:'+labW+'px;visibility:hidden',
-      'aria-label':w.title+', '+w.id+', '+V.dateShort(w)+', '+V.STAGE[w.stage].toLowerCase()+'. Open this work.'},
-      [el('span',{class:'stt'},w.title),el('span',{class:'sid'},w.id)]);
-    host.appendChild(a);
-    /* a title takes two lines at most on the chart; a longer one is cut at a word and is whole on its own page */
-    const t=a.firstChild,words=w.title.split(' ');
-    while(t.offsetHeight>54&&words.length>1){words.pop();t.textContent=words.join(' ').replace(/[\s—–:,(]+$/,'')+'…';}
-    return a;
-  });
-  /* each name's width, the height of its title over the line, and of its number under it */
-  const size=labs.map(a=>[a.offsetWidth+2,a.firstChild.offsetHeight,a.offsetHeight-a.firstChild.offsetHeight]);
-  /* the room each side of the plane begins with: enough for its names to lie a little under half full */
-  const up=ws.filter(w=>w.stage!=='wip').length,down=n-up;
-  const room=side=>{let a=0;ws.forEach((w,i)=>{if((w.stage!=='wip')===side)a+=(size[i][0]+12)*(size[i][1]+size[i][2]+12);});return a?Math.max(150,a/(W*.47)):34;};
-  let zone=small?[up?150:30,down?128:30]:[room(true),room(false)],lay=null;
-  /* more room is given only to the side of the plane where names still collide */
-  for(let grow=0;grow<12;grow++){
-    lay=layoutChart(W,ws,size,small,key,zone);
-    if(!lay.clash)break;
-    zone=[lay.over?zone[0]*1.1:zone[0],lay.under?zone[1]*1.1:zone[1]];
-  }
   const H=lay.H,cx=lay.cx,cy=lay.cy,Rx=lay.Rx,Ry=lay.Ry;
   host.style.height=H+'px';
   /* The chart is a solid thing: the disc, each star's foot on it and its head above or below.
@@ -358,13 +369,49 @@ let rocked=false;
   host.addEventListener('click',ev=>{if(Date.now()-let_go<350){ev.preventDefault();ev.stopPropagation();}},true);
   $('arm-reset').addEventListener('click',()=>{if(arm&&arm.reset)arm.reset();});
 })();
+/* How a chart is drawn at this width. Stalks on one side of the plane stand 21 apart where
+   there is room and never nearer than 18: nearer, a stalk would cross the star beside it. A side
+   with more stars than the plane has room for is given a wider plane, as wide as the page
+   allows, and then closer stalks. When even that is not enough the names cannot be written
+   beside their stars, and the chart is drawn as it is on a phone: the stars alone, the chosen
+   star's name under the chart, and every work listed below. */
+function chartPlan(W,up,down,plain){
+  const most=Math.max(up,down),base=Math.min(W*.36,440);
+  if(!plain&&W>=640){
+    const widest=Math.max(base,W/2-60),need=g=>(most-1)*g/1.9;
+    if(need(21)<=base)return {small:false,Rx:base,gap:21};
+    if(need(21)<=widest)return {small:false,Rx:need(21),gap:21};
+    if(need(18)<=widest)return {small:false,Rx:widest,gap:1.9*widest/(most-1)};
+  }
+  return {small:true,Rx:Math.min(W/2-12,440),gap:9};
+}
+/* A row of feet set out exactly. xs are the places wanted, in order; each foot is put as near
+   its own as it can be while standing g from its neighbours, and the row is kept between lo
+   and hi, which it fits whenever g is no more than their distance shared among the feet. */
+function spread(xs,g,lo,hi){
+  const n=xs.length,blocks=[],out=[];
+  for(let k=0;k<n;k++){
+    let b=[xs[k]-k*g,1];
+    while(blocks.length&&blocks[blocks.length-1][0]/blocks[blocks.length-1][1]>b[0]/b[1]){const p=blocks.pop();b=[b[0]+p[0],b[1]+p[1]];}
+    blocks.push(b);
+  }
+  blocks.forEach(b=>{for(let j=0;j<b[1];j++)out.push(b[0]/b[1]+out.length*g);});
+  if(!n)return out;
+  out[0]=Math.max(out[0],lo);for(let k=1;k<n;k++)out[k]=Math.max(out[k],out[k-1]+g);
+  out[n-1]=Math.min(out[n-1],hi);for(let k=n-2;k>=0;k--)out[k]=Math.min(out[k],out[k+1]-g);
+  return out;
+}
+/* the weighing done for the chart now being laid out, and how much of it one chart may take:
+   the fullest chart on the site settles in about a fifth of this */
+let chartWork=0;
+const CHART_WORK=4e7;
 /* Where everything goes. The feet are fixed by the spiral. Each head is then tried at every
    height its side of the plane allows, with its name to the left and to the right, and takes
    the place where the name lies over no other name, no star and not the disc, and over as few
    stalks as it can: a stalk may pass behind a name, as lines do behind the lettering of a map.
    zone is the room above and below the disc; if names still collide the caller gives more. */
-function layoutChart(W,ws,size,small,key,zone){
-  const n=ws.length,cx=W/2,Rx=small?W/2-12:Math.min(W*.36,440),Ry=Rx*(small?.3:.27),pad=small?16:12;
+function layoutChart(W,ws,size,plan,key,zone){
+  const small=plan.small,gap=plan.gap,n=ws.length,cx=W/2,Rx=plan.Rx,Ry=Rx*(small?.3:.27),pad=small?16:12;
   const cy=pad+zone[0]+Ry,H=Math.round(cy+Ry+zone[1]+pad),th0=hash01(key,5)*6.283;
   const st=ws.map((w,i)=>{
     const rr=.95*Math.sqrt((i+.55)/(n+.1)),a=th0+i*GOLDEN;
@@ -372,13 +419,27 @@ function layoutChart(W,ws,size,small,key,zone){
   });
   /* two stalks on the same side of the plane never stand in one line: their feet are eased apart */
   [true,false].forEach(side=>{
-    const row=st.filter(s=>s.up===side).sort((a,b)=>a.fx-b.fx),gap=small?9:21;
+    const row=st.filter(s=>s.up===side).sort((a,b)=>a.fx-b.fx),was=row.map(s=>s.fx);
     for(let it=0;it<60;it++){
       let moved=false;
       for(let k=1;k<row.length;k++){const d=row[k].fx-row[k-1].fx;if(d<gap){const m=(gap-d)/2+.01;row[k-1].fx-=m;row[k].fx+=m;moved=true;}}
       if(!moved)break;
     }
     row.forEach(s=>{const half=Rx*.97*Math.sqrt(Math.max(0,1-Math.pow((s.fy-cy)/Ry,2)));s.fx=Math.max(cx-half,Math.min(cx+half,s.fx));});
+    /* On a crowded side easing is not enough: feet pressed to the rim end in one line. Then the
+       whole row is set out afresh, each foot as near its place on the spiral as it can be with
+       its neighbours a full step away, and a foot that would stand off the disc is brought in
+       along the disc's depth, not across it. */
+    const xs=row.map(s=>s.fx).sort((a,b)=>a-b),near=small?4:17.5;
+    let tight=false;for(let k=1;k<xs.length;k++)if(xs[k]-xs[k-1]<near)tight=true;
+    if(tight){
+      const lim=Rx*.95,to=spread(was,Math.min(gap,2*lim/(row.length-1)),cx-lim,cx+lim);
+      row.forEach((s,k)=>{
+        s.fx=to[k];
+        const deep=Ry*.97*Math.sqrt(Math.max(0,1-Math.pow((s.fx-cx)/(Rx*.97),2)));
+        s.fy=Math.max(cy-deep,Math.min(cy+deep,s.fy));
+      });
+    }
   });
   if(small){
     st.forEach(s=>{s.hy=s.up?pad+8+(s.fy-34-pad-8)*Math.pow(s.want,.8):s.fy+34+(H-pad-8-s.fy-34)*(1-Math.pow(s.want,.8));});
@@ -393,20 +454,23 @@ function layoutChart(W,ws,size,small,key,zone){
     const z=size[s.i],ry=hy+(s.up?-b[1]:b[1]),x=dir>0?s.fx+b[0]:s.fx-b[0]-z[0];
     return {hy:hy,dir:dir,ry:ry,x:x,rect:[x-6,ry-z[1]-5,x+z[0]+6,ry+z[2]+5]};
   }
-  function score(s,c){
-    /* what may never happen counts in thousands; a stalk behind a name counts a little */
+  /* the others as they now stand: each one's name, head and stalk, three to a star */
+  const others=s=>{const o3=[];for(let k=0;k<n;k++){const o=st[k];if(o===s||!o.lab)continue;o3.push(o.lab.rect,head(o,o.lab.hy),stalk(o,o.lab.hy));}return o3;};
+  function score(s,c,o3,stop){
+    /* what may never happen counts in thousands; a stalk behind a name counts a little.
+       A place already worse than the best one found (stop) is not weighed to the end. */
     const R=c.rect,hd=head(s,c.hy),sk=stalk(s,c.hy);let sc=0;
     if(R[0]<4||R[2]>W-4||R[1]<4||R[3]>H-4)sc+=1000;
     if(onDisc(R))sc+=1000;
-    for(let k=0;k<n;k++){
-      const o=st[k];if(o===s||!o.lab)continue;
-      const oh=head(o,o.lab.hy),os=stalk(o,o.lab.hy);
-      if(hits(R,o.lab.rect))sc+=1000;
-      if(hits(R,oh)||hits(hd,o.lab.rect))sc+=1000;
+    for(let k=0;k<o3.length&&sc<stop;k+=3){
+      const oR=o3[k],oh=o3[k+1],os=o3[k+2];
+      chartWork++;
+      if(hits(R,oR))sc+=1000;
+      if(hits(R,oh)||hits(hd,oR))sc+=1000;
       if(hits(hd,oh))sc+=1000;
       if(hits(sk,oh)||hits(hd,os))sc+=1000;
       if(hits(R,os))sc+=12;
-      if(hits(sk,o.lab.rect))sc+=12;
+      if(hits(sk,oR))sc+=12;
     }
     return sc;
   }
@@ -423,17 +487,19 @@ function layoutChart(W,ws,size,small,key,zone){
         const z=size[s.i],lo=s.up?pad+z[1]+16:s.fy+36,hi=s.up?s.fy-36:H-pad-z[2]-16,span=Math.max(0,hi-lo),steps=Math.max(1,Math.round(span/11));
         const want=s.up?hi-span*(.1+.6*s.want):lo+span*(.1+.6*s.want);
         let best=null,bs=1e9;s.lab=null;
+        const o3=others(s);
         for(let q=0;q<=steps;q++){
           const hy=lo+span*q/steps;
           for(let dir=1;dir>=-1;dir-=2)for(let b=0;b<3;b++){
-            const c=place(s,hy,dir,bends[b]),sc=score(s,c)+Math.abs(hy-want)*.03+(dir*(s.fx-cx)<0?1.5:0)+b*2;
+            const c=place(s,hy,dir,bends[b]),more=Math.abs(hy-want)*.03+(dir*(s.fx-cx)<0?1.5:0)+b*2;
+            const sc=score(s,c,o3,bs-more+1e-6)+Math.abs(hy-want)*.03+(dir*(s.fx-cx)<0?1.5:0)+b*2;
             if(sc<bs){bs=sc;best=c;}
           }
         }
         s.lab=best;s.sc=bs;
       });
     }
-    let clash=0;mine.forEach(s=>{if(score(s,s.lab)>=1000)clash++;});
+    let clash=0;mine.forEach(s=>{if(score(s,s.lab,others(s),1e9)>=1000)clash++;});
     return clash;
   }
   const clash=[true,false].map(side=>{
