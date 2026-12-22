@@ -6,6 +6,8 @@ Run from the top of the repository:   python3 tools/build_vault_data.py
 It reads
   index.html                 the cards of every work shown on the home page (title, label, status, images)
   tools/vault-codes.json     each shown work's catalogue codes: class, genre and theme only
+  tools/vault-sorting.json   each shown work's room, home sector, cross-references, series, showcase place and
+                             for-sale choice (run tools/apply_sorting.py first: it puts the cards in their rooms)
   tools/vault-more.json      a short description (alt text) for an extra view named in a card's data-more
   tools/vault-process.json   the pictures chosen for a work, each with a two- or three-word descriptor (tag), a caption
                              and a description: its stages in the making (wip), its references (refs), and close
@@ -20,7 +22,8 @@ and writes
 
 It needs Pillow, to read the size of each picture so the pages can keep its place while it loads.
 
-To add a work: add its card to index.html and its codes to tools/vault-codes.json, then run this.
+To add a work: add its card to index.html, its codes to tools/vault-codes.json and its sorting to
+tools/vault-sorting.json, run tools/apply_sorting.py, then run this.
 Nothing private belongs in these files: no owners' names, notes, descriptors, flags or sources.
 """
 import json, re, os, html, sys
@@ -30,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def path(*p): return os.path.join(ROOT, *p)
 
 codes = json.load(open(path('tools', 'vault-codes.json'), encoding='utf-8'))
+sorting = json.load(open(path('tools', 'vault-sorting.json'), encoding='utf-8'))
 process = json.load(open(path('tools', 'vault-process.json'), encoding='utf-8'))
 more_alt = json.load(open(path('tools', 'vault-more.json'), encoding='utf-8'))
 page = open(path('index.html'), encoding='utf-8').read()
@@ -47,6 +51,8 @@ for m in re.finditer(r'<figure class="art-card"([^>]*)>(.*?)</figure>', page, re
     cv = cv.group(0)
     if cv not in codes:
         sys.exit('No codes for %s in tools/vault-codes.json' % cv)
+    if cv not in sorting:
+        sys.exit('No sorting for %s in tools/vault-sorting.json' % cv)
     cards.append(dict(cv=cv, id=shown, title=html.unescape(g(r'data-title="([^"]*)"')),
                       meta=html.unescape(g(r'data-meta="([^"]*)"')), status=html.unescape(g(r'data-status="([^"]*)"')),
                       full=g(r'href="([^"]*)"'), thumb=g(r'<img src="([^"]*)"'), alt=html.unescape(g(r'alt="([^"]*)"')),
@@ -67,9 +73,9 @@ for c in cards:
     years = re.findall(r'(?:19|20)\d\d', date)
     code = codes[c['cv']]
     subs = [t.strip() for t in code['theme'].split('+') if t.strip()]
-    arms = []
-    for t in subs:
-        if t.split('.')[0] not in arms: arms.append(t.split('.')[0])
+    # one home for each work: its sector, or the Archive once it is no longer with the artist
+    srt = sorting[c['cv']]
+    arms = ['ARCHIVE'] if c['archive'] else [srt['home']]
     with Image.open(path(c['full'])) as im: fw, fh = im.size      # the full picture's own size
     p = process.get(key, {})
     # the other views a card carries (data-more) are close views of the finished piece too
@@ -82,14 +88,15 @@ for c in cards:
                       year=int(years[-1]) if years else None, status=c['status'],
                       wip=bool(re.search(r'in progress', c['status'], re.I)), archive=c['archive'],
                       full=c['full'], thumb=c['thumb'], alt=c['alt'], w=c['w'], h=c['h'], fw=fw, fh=fh,
-                      cls=code['class'], genre=code['genre'], subs=subs, arms=arms,
+                      cls=code['class'], genre=code['genre'], subs=subs, arms=arms, home=srt['home'],
+                      also=srt.get('also', []), series=srt.get('series', []), show=srt.get('show', 0), avail=srt.get('avail', ''),
                       process=p.get('wip', []), refs=p.get('refs', []), details=p.get('detail', []) + views))
 
 js = json.dumps(works, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 with open(path('assets', 'data', 'vault-works.js'), 'w', encoding='utf-8') as f:
     f.write("/* Chrysanthemum Vault: the works shown in the galaxy and the gallery.\n"
-            "   Made by tools/build_vault_data.py from the home page's cards and the public part of the\n"
-            "   catalogue codes (class, genre, theme). Owner names, notes, descriptors, flags and sources are not here. */\n"
+            "   Made by tools/build_vault_data.py from the home page's cards, the public part of the catalogue codes\n"
+            "   (class, genre, theme) and each work's sorting. Owner names, notes, descriptors, flags and sources are not here. */\n"
             "window.VAULT_WORKS=" + js + ";\n"
             "/* how many works stand behind the door (Classified, 12,000): a count only, nothing of the works themselves */\n"
             "window.VAULT_CLASSIFIED=%d;\n" % len(re.findall(r'<figure class="art-card"', open(path('eighteen-plus.html'), encoding='utf-8').read())))

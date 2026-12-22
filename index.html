@@ -4,22 +4,22 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Chrysanthemum Vault</title>
-<meta name="description" content="Chrysanthemum Vault is a private gallery of fine art, marquetry, curiosities, jewelry, and archival works, with bespoke commissions undertaken by appointment. Est 2025."/>
+<meta name="description" content="Chrysanthemum Vault is a private gallery of paintings, decorative arts, jewelry, curiosities and archival works, with bespoke commissions undertaken by appointment. Est 2025."/>
 <link rel="canonical" href="https://chrysanthemumvault.com/"/>
 <meta name="theme-color" content="#0a0c0f"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Chrysanthemum Vault"/>
 <meta property="og:title" content="Chrysanthemum Vault"/>
-<meta property="og:description" content="A private gallery of fine art, marquetry, curiosities, jewelry, and archival works. Bespoke commissions by appointment. Est 2025."/>
+<meta property="og:description" content="A private gallery of paintings, decorative arts, jewelry, curiosities and archival works. Bespoke commissions by appointment. Est 2025."/>
 <meta property="og:url" content="https://chrysanthemumvault.com/"/>
 <meta name="twitter:card" content="summary"/>
 <link rel="icon" href="assets/images/favicon.png" type="image/png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Barlow+Semi+Condensed:wght@400;500&display=swap" rel="stylesheet"/>
-<link href="assets/css/vault.css?v=chart2" rel="stylesheet"/>
+<link href="assets/css/vault.css?v=sort1" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Chrysanthemum Vault","url":"https://chrysanthemumvault.com/","email":"contact@chrysanthemumvault.com","foundingDate":"2025","description":"A private gallery of fine art, marquetry, curiosities, jewelry, and archival works, with bespoke commissions undertaken by appointment."}
+{"@context":"https://schema.org","@type":"Organization","name":"Chrysanthemum Vault","url":"https://chrysanthemumvault.com/","email":"contact@chrysanthemumvault.com","foundingDate":"2025","description":"A private gallery of paintings, decorative arts, jewelry, curiosities and archival works, with bespoke commissions undertaken by appointment."}
 </script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -116,11 +116,16 @@ html,body{
 /* ════ CATEGORIES ════ the six rooms, small, across the banner */
 .cats{display:flex;align-items:stretch;gap:2px}
 .cat{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  min-width:88px;padding:8px 8px 7px;
-  text-decoration:none;cursor:pointer;transition:background .3s;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;
+  min-width:0;padding:9px 13px 8px;border-left:2px solid rgba(201,161,51,0.34);
+  text-decoration:none;cursor:pointer;transition:background .3s,border-color .3s;
 }
-.cat:hover,.cat:focus-visible{background:rgba(201,161,51,0.07);outline:none}
+.cat:hover,.cat:focus-visible{background:rgba(201,161,51,0.07);border-left-color:var(--gold-bright);outline:none}
+@media(max-width:1400px){.cat{padding:9px 9px 8px}.c-label{font-size:11.5px;letter-spacing:.1em}.c-num{letter-spacing:.12em}}
+.c-num{
+  font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:10.5px;letter-spacing:0.2em;line-height:1;
+  color:var(--gold-dim);white-space:nowrap;
+}
 .c-box{
   position:relative;width:38px;height:38px;
   border:1px solid rgba(201,161,51,0.38);
@@ -195,10 +200,12 @@ html,body{
 .g-tab.on{color:var(--gold-bright);border-color:rgba(201,161,51,0.6)}
 .gallery.archive-only .art-card:not([data-archive]){display:none}
 .jewel-panel[hidden]{display:none}
-.jewel-gallery,.objects-gallery{padding-top:clamp(10px,2vw,24px)}
+.jewel-gallery,.objects-gallery,.room-gallery{padding-top:clamp(10px,2vw,24px)}
 .gallery-intro{font-size:16px;line-height:1.75;color:var(--ink-dim);max-width:62ch;margin-bottom:34px}
-.art-grid{columns:3;column-gap:28px}
-.art-card{break-inside:avoid;margin:0 0 34px}
+.art-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;align-items:start}
+.art-card{margin:0}
+.modal.art .art-ask{display:block;text-align:center;margin-top:16px;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+.modal.art .art-ask:hover,.modal.art .art-ask:focus-visible{color:var(--gold-bright)}
 .art-link{display:block;border:1px solid var(--border-soft);padding:8px;background:#08090d;transition:border-color .25s}
 .art-link:hover,.art-link:focus-visible{border-color:rgba(201,161,51,0.6);outline:none}
 .art-link img{display:block;width:100%;height:auto}
@@ -208,8 +215,8 @@ html,body{
 .art-status{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:9px;letter-spacing:0.18em;color:var(--gold-dim);margin-top:4px}
 .art-status.art-inq{color:var(--gold)}
 .art-id{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:8.5px;letter-spacing:0.2em;color:var(--gold-dim);opacity:.75}
-@media(max-width:900px){.art-grid{columns:2}}
-@media(max-width:540px){.art-grid{columns:1}}
+@media(max-width:900px){.art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.art-grid{grid-template-columns:1fr}}
 .modal.art{width:min(980px,94vw);padding:46px 28px 26px;max-height:94vh;overflow:auto}
 .modal.art h2{font-size:15px;letter-spacing:0.2em;padding-bottom:14px;margin-bottom:16px}
 .modal.art img{display:block;max-width:100%;max-height:68vh;margin:0 auto 14px;height:auto;width:auto}
@@ -339,13 +346,25 @@ main.gx figure{margin:0}
   .nav-links{display:none}
   .nav-toggle{display:flex}
 }
+@media(max-width:1279px){
+  /* the rooms' tabs take a row of their own under the mark */
+  .navbar{flex-wrap:wrap;height:auto;gap:0 14px}
+  .nav-right{margin-left:auto}
+  .cats{order:5;flex:0 0 100%;justify-content:space-between;border-top:1px solid rgba(201,161,51,0.2);gap:0}
+  .cat{flex:1 1 auto;min-width:0}
+}
+@media(max-width:900px){
+  .cats{flex-wrap:wrap}
+  .cat{flex:1 1 30%}
+  .c-label{white-space:normal;line-height:1.15}
+}
 @media(max-width:1020px){
-  /* the icons take a row of their own under the mark */
+  /* the tabs take a row of their own under the mark */
   .navbar{flex-wrap:wrap;height:auto;padding:0 16px;gap:0 14px}
   .logo-group{height:66px}
   .nav-right{margin-left:auto}
   .cats{order:5;flex:0 0 100%;justify-content:space-between;border-top:1px solid rgba(201,161,51,0.2);gap:0}
-  .cat{flex:1 1 0;min-width:0;padding:7px 2px 7px}
+  .cat{padding:8px 8px 8px}
   #v-home .console{width:auto;left:auto;transform:none;column-gap:16px}
   #v-home .stage{height:clamp(300px,min(50vh,88vw),560px)}
 }
@@ -353,7 +372,8 @@ main.gx figure{margin:0}
   .navbar{position:relative}
   .c-box{width:32px;height:32px}
   .c-icon{width:19px;height:19px}
-  .c-label{font-size:10px;letter-spacing:.02em}
+  .c-num{font-size:9.5px;letter-spacing:.12em}
+  .c-label{font-size:11px;letter-spacing:.05em}
   .logo-group{height:60px}
   .nav-inquire{padding:9px 14px}
   .gx-head .lede{flex-basis:100%}
@@ -374,98 +394,13 @@ main.gx figure{margin:0}
     </div>
   </a>
 
-  <nav class="cats" aria-label="The catalogue">
-
-        <a class="cat" href="#gallery" data-gallery="all">
-          <div class="c-box">
-            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-              <rect x="6" y="4" width="22" height="16" rx="0.5"/>
-              <line x1="3"  y1="4"  x2="0.5" y2="22" stroke-width="1.1"/>
-              <line x1="31" y1="4"  x2="33.5" y2="22" stroke-width="1.1"/>
-              <line x1="17" y1="20" x2="17" y2="30" stroke-width="1.1"/>
-              <line x1="12" y1="30" x2="22" y2="30" stroke-width="1.1"/>
-            </svg>
-          </div>
-          <span class="c-label">PAINTINGS</span>
-        </a>
-
-        <a class="cat" href="#marquetry" data-modal="marquetry">
-          <div class="c-box">
-            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-              <rect x="4"  y="4"  width="11" height="11" rx="0.5"/>
-              <rect x="19" y="4"  width="11" height="11" rx="0.5"/>
-              <rect x="4"  y="19" width="11" height="11" rx="0.5"/>
-              <rect x="19" y="19" width="11" height="11" rx="0.5"/>
-              <line x1="7"  y1="9"  x2="12" y2="9"  stroke-width="0.85"/>
-              <line x1="22" y1="24" x2="27" y2="24" stroke-width="0.85"/>
-              <line x1="9"  y1="7"  x2="9"  y2="12" stroke-width="0.85"/>
-              <line x1="24" y1="22" x2="24" y2="27" stroke-width="0.85"/>
-            </svg>
-          </div>
-          <span class="c-label">MARQUETRY</span>
-        </a>
-
-        <a class="cat" href="#curiosities" data-modal="curiosities">
-          <div class="c-box">
-            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-              <circle cx="17" cy="14" r="10"/>
-              <ellipse cx="17" cy="14" rx="5" ry="10"/>
-              <line x1="7"  y1="14" x2="27" y2="14" stroke-width="0.9"/>
-              <line x1="8.5" y1="9"  x2="25.5" y2="9"  stroke-width="0.7"/>
-              <line x1="8.5" y1="19" x2="25.5" y2="19" stroke-width="0.7"/>
-              <line x1="17" y1="24" x2="17" y2="29" stroke-width="1.1"/>
-              <path d="M13 29 Q17 31.5 21 29" stroke-width="1.1"/>
-            </svg>
-          </div>
-          <span class="c-label">CURIOSITIES</span>
-        </a>
-
-        <a class="cat" href="#jewelry-gallery" data-jewel="designs">
-          <div class="c-box">
-            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-              <circle cx="17" cy="22" r="8"/>
-              <line x1="17" y1="14" x2="17" y2="30" stroke-width="0.85"/>
-              <line x1="9"  y1="22" x2="25" y2="22" stroke-width="0.85"/>
-              <line x1="11.3" y1="16.3" x2="22.7" y2="27.7" stroke-width="0.75"/>
-              <line x1="22.7" y1="16.3" x2="11.3" y2="27.7" stroke-width="0.75"/>
-              <path d="M14 14 Q17 7.5 20 14" stroke-width="1.1"/>
-              <line x1="17" y1="7.5" x2="17" y2="5" stroke-width="1.1"/>
-            </svg>
-          </div>
-          <span class="c-label">JEWELRY</span>
-        </a>
-
-        <a class="cat" href="#gallery" data-gallery="archive">
-          <div class="c-box">
-            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-              <rect x="5" y="4" width="18" height="26" rx="0.5"/>
-              <rect x="7" y="4" width="14" height="26" rx="0.5" stroke-width="0.7" opacity="0.55"/>
-              <line x1="9"  y1="11" x2="19" y2="11" stroke-width="1"/>
-              <line x1="9"  y1="15" x2="19" y2="15" stroke-width="1"/>
-              <line x1="9"  y1="19" x2="15" y2="19" stroke-width="1"/>
-              <rect x="23" y="6" width="4" height="22" rx="0.5" stroke-width="0.9" opacity="0.55"/>
-            </svg>
-          </div>
-          <span class="c-label">ARCHIVE</span>
-        </a>
-
-        <a class="cat" href="#commissions" data-modal="commissions">
-          <div class="c-box">
-            <svg class="c-icon" viewBox="0 0 34 34" aria-hidden="true">
-              <circle cx="17" cy="17" r="12"/>
-              <line x1="17" y1="5"  x2="17" y2="9"  stroke-width="1.1"/>
-              <line x1="17" y1="25" x2="17" y2="29" stroke-width="1.1"/>
-              <line x1="5"  y1="17" x2="9"  y2="17" stroke-width="1.1"/>
-              <line x1="25" y1="17" x2="29" y2="17" stroke-width="1.1"/>
-              <!-- compass arrow pointing up -->
-              <path d="M17 17 L19.5 8 L17 13Z" fill="rgba(201,161,51,0.38)" stroke-width="0.9"/>
-              <path d="M17 17 L14.5 26 L17 21Z" fill="rgba(201,161,51,0.15)" stroke-width="0.9"/>
-              <circle cx="17" cy="17" r="2.2" fill="rgba(201,161,51,0.5)"/>
-            </svg>
-          </div>
-          <span class="c-label">COMMISSIONS</span>
-        </a>
-
+  <nav class="cats" aria-label="The rooms">
+        <a class="cat" href="#gallery" data-goto="gallery"><span class="c-num">1000–7000</span><span class="c-label">PAINTING</span></a>
+        <a class="cat" href="#decorative-gallery" data-goto="decorative-gallery"><span class="c-num">8000</span><span class="c-label">DECORATIVE ARTS</span></a>
+        <a class="cat" href="#jewelry-gallery" data-goto="jewelry-gallery"><span class="c-num">9000</span><span class="c-label">JEWELRY &amp; GEMSTONES</span></a>
+        <a class="cat" href="#curiosities-gallery" data-goto="curiosities-gallery"><span class="c-num">10,000</span><span class="c-label">CURIOSITIES</span></a>
+        <a class="cat" href="#archive-gallery" data-goto="archive-gallery"><span class="c-num">11,000</span><span class="c-label">ARCHIVE</span></a>
+        <a class="cat" href="#commissions" data-modal="commissions"><span class="c-num">BY APPOINTMENT</span><span class="c-label">COMMISSIONS</span></a>
       </nav>
 
   <ul class="nav-links">
@@ -498,21 +433,21 @@ main.gx figure{margin:0}
 <section id="v-home" class="view">
   <div class="gx-head">
     <h1 tabindex="-1">The Chrysanthemum Galaxy</h1>
-    <p class="lede">The works of Karl S. Crismond. Every work is a star on the flower and every theme a sector of the galaxy. Choose a sector to light its stars; any lit star leads in.</p>
+    <p class="lede">The works of Karl S. Crismond. Every work is a star on the flower, and each has one home among the twelve sectors beside it. Choose a sector to light its stars; any lit star leads in.</p>
   </div>
 
   <div class="console booting" id="console">
     <div class="readout" id="readout">
       <p class="rd" aria-live="polite"><span class="r1" id="read-1">Vault console</span><span class="r2" id="read-2">Coming online</span></p>
     </div>
-    <nav class="bank left" id="bank-l" aria-label="Sectors 1000 to 7000"></nav>
+    <nav class="bank left" id="bank-l" aria-label="Sectors 1000 to 7000: painting"></nav>
     <div class="stage" id="stage" data-opening="play">
       <canvas id="bloom" aria-hidden="true"></canvas>
       <canvas id="stars" aria-hidden="true"></canvas>
       <button class="btn release" id="read-release" type="button" hidden>Release</button>
       <button class="btn replay" id="replay" type="button">Replay the opening</button>
     </div>
-    <nav class="bank right" id="bank-r" aria-label="Sectors 8000 to 12,000, and Other"></nav>
+    <nav class="bank right" id="bank-r" aria-label="Sectors 8000 to 12,000: the other rooms, the archive and Classified"></nav>
   </div>
 
   <p class="hint">Each sector opens on a chart of its works, and every star on that chart opens into a solar system of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
@@ -546,7 +481,7 @@ main.gx figure{margin:0}
     <a class="btn" id="arm-gallery" href="gallery.html">See this sector in the gallery</a>
     <button class="btn" id="arm-reset" type="button" hidden>Reset the view</button>
   </div>
-  <p class="legend"><span><i class="f"></i>Finished: above the plane</span><span><i class="w"></i>In progress: below the plane</span><span><i class="a"></i>Archive: not for sale, given, sold or lost</span></p>
+  <p class="legend"><span><i class="f"></i>Finished: a solid star on a solid line</span><span><i class="w"></i>In progress: a ring on a dotted line</span><span><i class="a"></i>Archive: given, sold, lost or scrapped</span></p>
   <ul class="armlist" id="arm-list" hidden></ul>
 </section>
 
@@ -561,7 +496,7 @@ main.gx figure{margin:0}
   <div id="star-stage"></div>
   <p class="hint" id="star-key"></p>
   <div class="row entry-foot">
-    <a class="btn" href="#contact" data-modal="inquire">Inquire about this work</a>
+    <a class="btn" id="star-inquire" href="mailto:contact@chrysanthemumvault.com">Inquire about this work</a>
     <a class="btn" id="star-prev">← Previous star</a>
     <a class="btn" id="star-next">Next star →</a>
     <a class="btn" id="star-gallery" href="gallery.html">See it in the gallery</a>
@@ -589,7 +524,7 @@ main.gx figure{margin:0}
       </div>
       <div class="pillar" id="collection">
         <h2>The Collection</h2>
-        <p>Paintings. Marquetry. Curiosities. Jewels. An archive. Everything in the Vault is the work of one artist, Karl S. Crismond, made from 2007 to the present in Japan, Italy and Texas.</p>
+        <p>Paintings. Decorative arts. Jewelry and gemstones. Curiosities. An archive. Everything in the Vault is the work of one artist, Karl S. Crismond, made from 2007 to the present in Japan, Italy and Texas.</p>
       </div>
       <div class="pillar" id="atelier">
         <h2>The Atelier</h2>
@@ -604,25 +539,25 @@ main.gx figure{margin:0}
     <div class="eyebrow" id="catalogue-heading">The Catalogue</div>
     <div class="cat-list">
       <div id="paintings">
-        <h3>Paintings</h3>
-        <p>Paintings by Karl S. Crismond in oil, acrylic, ink and gold leaf, on canvas and on Japanese wood panels, from 2008 to the present. Finished works are shown here beside a few still in progress; many more are under way in the studio.</p>
+        <h3>Painting · 1000 to 7000</h3>
+        <p>Paintings by Karl S. Crismond in oil, acrylic, ink and gold leaf, on canvas and on Japanese wood panels, from 2008 to the present. They hang in seven sectors: Flora &amp; Fauna, Terra Incognita, Archetypes, Pop Culture, The Male Form, Propaganda and Portraits. Finished works are shown beside many still in progress.</p>
       </div>
-      <div id="marquetry">
-        <h3>Marquetry</h3>
-        <p>Wood veneer work by Karl S. Crismond. The pieces now on the bench, a pair of satyr book covers and a plum-blossom panel after Hiroshige, will be shown here when they are finished.</p>
-      </div>
-      <div id="curiosities">
-        <h3>Curiosities</h3>
-        <p>Painted boxes, containers and objects by Karl S. Crismond: a caterpillar box, a blue-and-white container, two painted skulls, a displacer beast appendage, six Yule ornaments and a gemstone reliquary still in progress.</p>
-        <p><a href="#objects-gallery" style="color:inherit">See the objects and boxes ↓</a></p>
+      <div id="decorative-arts">
+        <h3>Decorative Arts · 8000</h3>
+        <p>Boxes, containers, a cabinet panel and ornaments painted, lined and finished by Karl S. Crismond, among them a caterpillar box, a blue-and-white container, six Yule ornaments and a gemstone reliquary still in progress.</p>
+        <p><a href="#decorative-gallery" style="color:inherit">See the decorative arts ↓</a></p>
       </div>
       <div id="jewelry">
-        <h3>Jewelry</h3>
+        <h3>Jewelry &amp; Gemstones · 9000</h3>
         <p>Pendants, keys and a brooch designed by Karl S. Crismond, shown beside the loose cut gemstones from his collection.</p>
       </div>
+      <div id="curiosities">
+        <h3>Curiosities · 10,000</h3>
+        <p>Odd objects by Karl S. Crismond: a painted skull, and a displacer beast appendage with its plaque.</p>
+      </div>
       <div id="archive">
-        <h3>Archive</h3>
-        <p>Works not for sale: paintings kept by the artist, paintings given or sold into private collections, works since lost, and the early works of 1990s to 2015, shown for the record.</p>
+        <h3>Archive · 11,000</h3>
+        <p>Works no longer with the artist: paintings and objects given, sold, lost or scrapped, shown for the record. The early works of the 1990s to 2015 have a page of their own.</p>
       </div>
       <div id="commissions">
         <h3>Commissions</h3>
@@ -634,51 +569,28 @@ main.gx figure{margin:0}
 
 <section class="gallery" aria-labelledby="gallery-heading">
   <div class="below-wrap">
-    <div class="eyebrow" id="gallery">Paintings · Selected Works</div>
-    <h2 id="gallery-heading" class="sr-only">Paintings: selected works</h2>
-    <div class="gallery-tabs" role="group" aria-label="Show">
-      <button type="button" class="g-tab on" data-gallery="all" aria-pressed="true">Paintings</button>
-      <button type="button" class="g-tab" data-gallery="archive" aria-pressed="false">Archive</button>
+    <div class="eyebrow" id="gallery">1000 to 7000 · Painting</div>
+    <h2 id="gallery-heading" class="sr-only">Painting: sectors 1000 to 7000</h2>
+    <div class="gallery-tabs" role="group" aria-label="More rooms">
+      <a class="g-tab" href="#archive-gallery" data-goto="archive-gallery" style="text-decoration:none">Archive · 11,000 ↓</a>
       <a class="g-tab" href="early-works.html" style="text-decoration:none">Early Works, 1990s to 2015 →</a>
-      <a class="g-tab" href="eighteen-plus.html" style="text-decoration:none">Classified · 18+ →</a>
+      <a class="g-tab" href="eighteen-plus.html" style="text-decoration:none">Classified · 12,000 · 18+ →</a>
     </div>
-    <p class="gallery-intro" id="gallery-intro" data-all="Paintings by Karl S. Crismond, 2008 to 2026, finished and in progress." data-archive="The archive: works not for sale, held in the artist's collection or in private collections, and works since lost, shown here for the record.">Paintings by Karl S. Crismond, 2008 to 2026, finished and in progress. Works not for sale, given, sold or lost also appear under Archive.</p>
-    <div class="art-grid">
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0001-red-tree.jpg" data-art data-title="Untitled (Red Tree)" data-meta="Oil on wood panel · A3 · 2008" data-status="Artist's collection · Not for sale">
+    <p class="gallery-intro" id="gallery-intro">Paintings by Karl S. Crismond, 2008 to 2026, finished and in progress. The pieces he has chosen to show first lead the room.</p>
+    <div class="art-grid" data-room="PAINT">
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0001-red-tree.jpg" data-art data-title="Untitled (Red Tree)" data-meta="Oil on wood panel · A3 · 2008" data-status="Price on request">
           <img src="assets/images/paintings/cv-0001-red-tree-thumb.jpg" alt="A wind-swept red tree against a blue and white sky over green fields" width="720" height="513" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Untitled (Red Tree)</span>
           <span class="art-meta">Oil on wood panel · A3 · 2008</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0001</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0002-phoenix-ship-over-landscape.jpg" data-art data-title="Gold Phoenix Ship over Landscape" data-meta="Oil, acrylic and gold leaf on canvas · 12 × 24 in" data-status="Artist&#x27;s collection · Not for sale">
-          <img src="assets/images/paintings/cv-0002-phoenix-ship-over-landscape-thumb.jpg" alt="A flying ship in metal leaf, a tall spire through two crescents, above a vivid green landscape wound with blue rivers" width="358" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Gold Phoenix Ship over Landscape</span>
-          <span class="art-meta">Oil, acrylic and gold leaf on canvas · 12 × 24 in</span>
-          <span class="art-status">Artist&#x27;s collection · Not for sale</span>
-          <span class="art-id">CV-0002</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0003-sycamore-tree.jpg" data-art data-title="Sycamore Tree" data-meta="Oil and acrylic on wood panel · A4" data-status="In progress · needs varnish">
-          <img src="assets/images/paintings/cv-0003-sycamore-tree-thumb.jpg" alt="A brown sycamore with swirling bark and branches against bright green" width="451" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Sycamore Tree</span>
-          <span class="art-meta">Oil and acrylic on wood panel · A4</span>
-          <span class="art-status">In progress · needs varnish</span>
-          <span class="art-id">CV-0003</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0004-oairath-anan-ziggurat-of-zenor.jpg" data-art data-title="Oairath Anan in the Ziggurat of Zenor" data-meta="Oil and acrylic on canvas · 12 × 24 in · 2024" data-status="Artist's collection · Not for sale">
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0004-oairath-anan-ziggurat-of-zenor.jpg" data-art data-title="Oairath Anan in the Ziggurat of Zenor" data-meta="Oil and acrylic on canvas · 12 × 24 in · 2024" data-status="Artist&#x27;s collection · Not for sale">
           <img src="assets/images/paintings/cv-0004-oairath-anan-ziggurat-of-zenor-thumb.jpg" alt="A small robed figure seated before a tall waterfall between violet and blue trees under a gold sky" width="353" height="720" loading="lazy" />
         </a>
         <figcaption>
@@ -686,6 +598,215 @@ main.gx figure{margin:0}
           <span class="art-meta">Oil and acrylic on canvas · 12 × 24 in · 2024</span>
           <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0004</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0002-phoenix-ship-over-landscape.jpg" data-art data-title="Gold Phoenix Ship over Landscape" data-meta="Oil, acrylic and gold leaf on canvas · 12 × 24 in" data-status="Price on request">
+          <img src="assets/images/paintings/cv-0002-phoenix-ship-over-landscape-thumb.jpg" alt="A flying ship in metal leaf, a tall spire through two crescents, above a vivid green landscape wound with blue rivers" width="358" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Gold Phoenix Ship over Landscape</span>
+          <span class="art-meta">Oil, acrylic and gold leaf on canvas · 12 × 24 in</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0002</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0018-lovers-growing-apart.jpg" data-art data-title="Lovers Growing Apart" data-meta="Watercolor · 16 × 20 in" data-status="Price on request">
+          <img src="assets/images/paintings/cv-0018-lovers-growing-apart-thumb.jpg" alt="Two blue trees leaning away from each other against orange and yellow flames" width="720" height="574" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Lovers Growing Apart</span>
+          <span class="art-meta">Watercolor · 16 × 20 in</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0018</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0019-there-will-come-soft-rains.jpg" data-art data-title="There Will Come Soft Rains" data-meta="Oil / Acrylic · 12 × 24 in" data-status="Price on request">
+          <img src="assets/images/paintings/cv-0019-there-will-come-soft-rains-thumb.jpg" alt="A snow-covered field with a broken rail fence before a line of bare pink trees under a pale yellow sky" width="720" height="362" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">There Will Come Soft Rains</span>
+          <span class="art-meta">Oil / Acrylic · 12 × 24 in</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0019</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0093-lego-tile-treasure-map.jpg" data-art data-title="LEGO Tile Treasure Map" data-meta="Oil, ink and acrylic on canvas · 14 × 14 in" data-status="Price on request">
+          <img src="assets/images/paintings/cv-0093-lego-tile-treasure-map-thumb.jpg" alt="A treasure map in the shape of a ragged tile: gold islands on blue sea, a sailing ship, an anchor, a compass mark and a dotted route to an X" width="692" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">LEGO Tile Treasure Map</span>
+          <span class="art-meta">Oil, ink and acrylic on canvas · 14 × 14 in</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0093</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0103-lazy-autumn.jpg" data-art data-title="Lazy Autumn" data-meta="Oil and acrylic on canvas · 12 × 16 in · 2025" data-status="Artist&#x27;s collection · Not for sale">
+          <img src="assets/images/paintings/cv-0103-lazy-autumn-thumb.jpg" alt="A tiger asleep on a branch beside a boy in a pale tree under a canopy of yellow leaves, with orange grass below" width="539" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Lazy Autumn</span>
+          <span class="art-meta">Oil and acrylic on canvas · 12 × 16 in · 2025</span>
+          <span class="art-status">Artist's collection · Not for sale</span>
+          <span class="art-id">CV-0103</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0107-gold-birch-forest.jpg" data-art data-title="Gold Birch Forest" data-meta="Gold leaf and acrylic on wood panel · F4 · 2026" data-status="Price on request">
+          <img src="assets/images/paintings/cv-0107-gold-birch-forest-thumb.jpg" alt="White birch trunks receding into a gold-leaf forest" width="720" height="529" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Gold Birch Forest</span>
+          <span class="art-meta">Gold leaf and acrylic on wood panel · F4 · 2026</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0107</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0117-hindu-blue.jpg" data-art data-title="Hindu Blue" data-meta="Oil, acrylic and gold ink on canvas · 16 × 6½ in · 2011" data-status="Price on request">
+          <img src="assets/images/paintings/cv-0117-hindu-blue-thumb.jpg" alt="A close view of two eyes with gold irises under heavy black brows, in a face painted entirely in blues" width="720" height="259" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Hindu Blue</span>
+          <span class="art-meta">Oil, acrylic and gold ink on canvas · 16 × 6½ in · 2011</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0117</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C1">
+        <a class="art-link" href="assets/images/paintings/cv-0163-batman-and-robin-kissing.jpg" data-art data-title="Batman and Robin Kissing" data-meta="Oil on canvas · 12 × 12 in · 2012" data-status="Price on request">
+          <img src="assets/images/paintings/cv-0163-batman-and-robin-kissing-thumb.jpg" alt="Two masked comic-book heroes kissing against flat city blocks of colour" width="720" height="701" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Batman and Robin Kissing</span>
+          <span class="art-meta">Oil on canvas · 12 × 12 in · 2012</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0163</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C1">
+        <a class="art-link" href="assets/images/paintings/cv-0182-strongman-soviet-prop.jpg" data-art data-title="Strongman — Soviet Prop" data-meta="Ink (white gesso ground) · Canvas · 12 × 16 in" data-status="In progress · finishing">
+          <img src="assets/images/paintings/cv-0182-strongman-soviet-prop-thumb.jpg" alt="Ink poster design of a sailor and a helmeted soldier gripping hands, with Russian lettering" width="542" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Strongman — Soviet Prop</span>
+          <span class="art-meta">Ink (white gesso ground) · Canvas · 12 × 16 in</span>
+          <span class="art-status">In progress · finishing</span>
+          <span class="art-id">CV-0182</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C1">
+        <a class="art-link" href="assets/images/paintings/cv-0173-cockfighting-soviet-poster.jpg" data-art data-title="Cockfighting (Soviet poster)" data-meta="Ink (white gesso ground) · Canvas · 20 × 24 in" data-status="In progress · finishing">
+          <img src="assets/images/paintings/cv-0173-cockfighting-soviet-poster-thumb.jpg" alt="Ink poster design of two shirtless men facing off over two roosters, with Russian lettering above and below" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Cockfighting (Soviet poster)</span>
+          <span class="art-meta">Ink (white gesso ground) · Canvas · 20 × 24 in</span>
+          <span class="art-status">In progress · finishing</span>
+          <span class="art-id">CV-0173</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0090-lovers-steve-and-bucky.jpg" data-art data-title="Lovers — Steve and Bucky" data-meta="Oil, ink and acrylic on canvas · 14 × 18 in" data-status="In progress · finishing · Price on request">
+          <img src="assets/images/paintings/cv-0090-lovers-steve-and-bucky-thumb.jpg" alt="Two men in uniform kissing on an orange ground inside an Art Nouveau border of irises, with a line of Russian text below" width="566" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Lovers — Steve and Bucky</span>
+          <span class="art-meta">Oil, ink and acrylic on canvas · 14 × 18 in</span>
+          <span class="art-status art-inq">In progress · finishing · Price on request</span>
+          <span class="art-id">CV-0090</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0118-i-am-c3po.jpg" data-art data-title="&quot;I am C3PO, Human Cyborg Relations&quot;" data-meta="Acrylic and oil on canvas over black gesso · 16 × 20 in" data-status="In progress · finishing">
+          <img src="assets/images/paintings/cv-0118-i-am-c3po-thumb.jpg" alt="A black and gold protocol droid shown from the chest up in a pale corridor" width="576" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">&quot;I am C3PO, Human Cyborg Relations&quot;</span>
+          <span class="art-meta">Acrylic and oil on canvas over black gesso · 16 × 20 in</span>
+          <span class="art-status">In progress · finishing</span>
+          <span class="art-id">CV-0118</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0023-tronsail-mobius.jpg" data-art data-title="Tronsail Mobius" data-meta="Oil and acrylic on canvas · 24 × 30 in" data-status="In progress · finishing">
+          <img src="assets/images/paintings/cv-0023-tronsail-mobius-thumb.jpg" alt="A blue solar-sail ship with a round red sail crossing an orange sky above a white temple city and a yellow rising sun" width="483" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Tronsail Mobius</span>
+          <span class="art-meta">Oil and acrylic on canvas · 24 × 30 in</span>
+          <span class="art-status">In progress · finishing</span>
+          <span class="art-id">CV-0023</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0011-self-portrait-from-2008-photo.jpg" data-art data-title="Self-Portrait (from 2008 photo)" data-meta="Oil / Acrylic · Canvas · 20 × 24 in" data-status="In progress · finishing">
+          <img src="assets/images/paintings/cv-0011-self-portrait-from-2008-photo-thumb.jpg" alt="Profile of a man in a bright green jacket with an orange patterned collar, against a yellow wall of squared motifs" width="584" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Self-Portrait (from 2008 photo)</span>
+          <span class="art-meta">Oil / Acrylic · Canvas · 20 × 24 in</span>
+          <span class="art-status">In progress · finishing</span>
+          <span class="art-id">CV-0011</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0042-bert-and-ernie.jpg" data-art data-title="Bert &amp; Ernie" data-meta="Oil, acrylic and gold leaf on canvas · 18 × 24 in" data-status="In progress · finishing">
+          <img src="assets/images/paintings/cv-0042-bert-and-ernie-thumb.jpg" alt="Two puppet friends in striped sweaters, one with an arm around the other, before a large gold-leaf disc on a purple ground" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Bert &amp; Ernie</span>
+          <span class="art-meta">Oil, acrylic and gold leaf on canvas · 18 × 24 in</span>
+          <span class="art-status">In progress · finishing</span>
+          <span class="art-id">CV-0042</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0088-calvin-and-hobbes.jpg" data-art data-title="Calvin &amp; Hobbes" data-meta="Oil, acrylic, gold and copper leaf on canvas · 14 × 14 in · 2024" data-status="In progress · needs varnish · Not for sale">
+          <img src="assets/images/paintings/cv-0088-calvin-and-hobbes-thumb.jpg" alt="A tiger and a small boy running along a fallen log over a stream beneath a canopy of orange autumn leaves" width="701" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Calvin &amp; Hobbes</span>
+          <span class="art-meta">Oil, acrylic, gold and copper leaf on canvas · 14 × 14 in · 2024</span>
+          <span class="art-status">In progress · needs varnish · Not for sale</span>
+          <span class="art-id">CV-0088</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C2">
+        <a class="art-link" href="assets/images/paintings/cv-0049-tarzan.jpg" data-art data-title="Tarzan" data-meta="Acrylic and ink on Japanese wood panel · B4 · 2025" data-status="In progress · needs varnish · Price on request">
+          <img src="assets/images/paintings/cv-0049-tarzan-thumb.jpg" alt="A bearded nude man crouching on a mossy branch before a bright jungle landscape" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Tarzan</span>
+          <span class="art-meta">Acrylic and ink on Japanese wood panel · B4 · 2025</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
+          <span class="art-id">CV-0049</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0039-untitled-tree-red-gold-white-black.jpg" data-art data-title="Weeping Tree Gold / White / Black / Red" data-meta="Acrylic · Canvas · 12 × 12 in" data-status="In progress · needs varnish · Price on request">
+          <img src="assets/images/paintings/cv-0039-untitled-tree-red-gold-white-black-thumb.jpg" alt="A gold tree with black line bark across a gold ground, two red suns and strokes of white blossom" width="705" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Weeping Tree Gold / White / Black / Red</span>
+          <span class="art-meta">Acrylic · Canvas · 12 × 12 in</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
+          <span class="art-id">CV-0039</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0003-sycamore-tree.jpg" data-art data-title="Sycamore Tree" data-meta="Oil and acrylic on wood panel · A4" data-status="In progress · needs varnish · Price on request">
+          <img src="assets/images/paintings/cv-0003-sycamore-tree-thumb.jpg" alt="A brown sycamore with swirling bark and branches against bright green" width="451" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Sycamore Tree</span>
+          <span class="art-meta">Oil and acrylic on wood panel · A4</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
+          <span class="art-id">CV-0003</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -711,13 +832,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0007-seahorses-hiding-in-kelp.jpg" data-art data-title="Seahorses Hiding in Kelp" data-meta="Oil on canvas · 12 × 16 in · 2026" data-status="In progress · needs varnish">
+        <a class="art-link" href="assets/images/paintings/cv-0007-seahorses-hiding-in-kelp.jpg" data-art data-title="Seahorses Hiding in Kelp" data-meta="Oil on canvas · 12 × 16 in · 2026" data-status="In progress · needs varnish · Price on request">
           <img src="assets/images/paintings/cv-0007-seahorses-hiding-in-kelp-thumb.jpg" alt="An abstract in loose strokes of blue, white, brown and grey-green, the brown forms suggesting seahorses among kelp" width="720" height="540" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Seahorses Hiding in Kelp</span>
           <span class="art-meta">Oil on canvas · 12 × 16 in · 2026</span>
-          <span class="art-status">In progress · needs varnish</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
           <span class="art-id">CV-0007</span>
         </figcaption>
       </figure>
@@ -733,13 +854,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0009-untitled-landscape-purple-misty-mountain.jpg" data-art data-title="Landscape purple misty mountain" data-meta="Oil · Canvas · 12 × 16 in" data-status="In progress · needs varnish">
+        <a class="art-link" href="assets/images/paintings/cv-0009-untitled-landscape-purple-misty-mountain.jpg" data-art data-title="Landscape purple misty mountain" data-meta="Oil · Canvas · 12 × 16 in" data-status="In progress · needs varnish · Price on request">
           <img src="assets/images/paintings/cv-0009-untitled-landscape-purple-misty-mountain-thumb.jpg" alt="Grey rock pillars rising out of pale mist under a lavender sky" width="541" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Landscape purple misty mountain</span>
           <span class="art-meta">Oil · Canvas · 12 × 16 in</span>
-          <span class="art-status">In progress · needs varnish</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
           <span class="art-id">CV-0009</span>
         </figcaption>
       </figure>
@@ -755,80 +876,36 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0011-self-portrait-from-2008-photo.jpg" data-art data-title="Self-Portrait (from 2008 photo)" data-meta="Oil / Acrylic · Canvas · 20 × 24 in" data-status="In progress · finishing">
-          <img src="assets/images/paintings/cv-0011-self-portrait-from-2008-photo-thumb.jpg" alt="Profile of a man in a bright green jacket with an orange patterned collar, against a yellow wall of squared motifs" width="584" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Self-Portrait (from 2008 photo)</span>
-          <span class="art-meta">Oil / Acrylic · Canvas · 20 × 24 in</span>
-          <span class="art-status">In progress · finishing</span>
-          <span class="art-id">CV-0011</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0015-the-pilgrimage.jpg" data-art data-title="The Pilgrimage" data-meta="Oil / Acrylic · Canvas · 24 × 36 in" data-status="In progress · finishing">
+        <a class="art-link" href="assets/images/paintings/cv-0015-the-pilgrimage.jpg" data-art data-title="The Pilgrimage" data-meta="Oil / Acrylic · Canvas · 24 × 36 in" data-status="In progress · finishing · Price on request">
           <img src="assets/images/paintings/cv-0015-the-pilgrimage-thumb.jpg" alt="A white pillar of light rising from a cluster of crystals on a stepped mesa, under a blue sky with curling clouds over an orange desert" width="474" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">The Pilgrimage</span>
           <span class="art-meta">Oil / Acrylic · Canvas · 24 × 36 in</span>
-          <span class="art-status">In progress · finishing</span>
+          <span class="art-status art-inq">In progress · finishing · Price on request</span>
           <span class="art-id">CV-0015</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0017-snagglepuss-strolling-in-the-forest.jpg" data-art data-title="Snagglepuss Strolling in the Forest — &quot;Heavens to Murgatroyd&quot;" data-meta="Oil / Acrylic · Canvas · 18 × 24 in" data-status="In progress · needs varnish">
+        <a class="art-link" href="assets/images/paintings/cv-0017-snagglepuss-strolling-in-the-forest.jpg" data-art data-title="Snagglepuss Strolling in the Forest — &quot;Heavens to Murgatroyd&quot;" data-meta="Oil / Acrylic · Canvas · 18 × 24 in" data-status="In progress · needs varnish · Price on request">
           <img src="assets/images/paintings/cv-0017-snagglepuss-strolling-in-the-forest-thumb.jpg" alt="A pink cartoon mountain lion in collar and cuffs strolling between two purple trees with dark blue blossoms against a yellow sky" width="720" height="540" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Snagglepuss Strolling in the Forest — &quot;Heavens to Murgatroyd&quot;</span>
           <span class="art-meta">Oil / Acrylic · Canvas · 18 × 24 in</span>
-          <span class="art-status">In progress · needs varnish</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
           <span class="art-id">CV-0017</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0018-lovers-growing-apart.jpg" data-art data-title="Lovers Growing Apart" data-meta="Watercolor · 16 × 20 in" data-status="Artist's collection · Not for sale">
-          <img src="assets/images/paintings/cv-0018-lovers-growing-apart-thumb.jpg" alt="Two blue trees leaning away from each other against orange and yellow flames" width="720" height="574" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Lovers Growing Apart</span>
-          <span class="art-meta">Watercolor · 16 × 20 in</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
-          <span class="art-id">CV-0018</span>
-        </figcaption>
-      </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0019-there-will-come-soft-rains.jpg" data-art data-title="There Will Come Soft Rains" data-meta="Oil / Acrylic · 12 × 24 in" data-status="Inquire if interested">
-          <img src="assets/images/paintings/cv-0019-there-will-come-soft-rains-thumb.jpg" alt="A snow-covered field with a broken rail fence before a line of bare pink trees under a pale yellow sky" width="720" height="362" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">There Will Come Soft Rains</span>
-          <span class="art-meta">Oil / Acrylic · 12 × 24 in</span>
-          <span class="art-status">Inquire if interested</span>
-          <span class="art-id">CV-0019</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0021-the-lorax-pride.jpg" data-art data-title="The Lorax (Pride)" data-meta="Oil on wood · approx. 28 × 36 in" data-status="Artist's collection · Not for sale">
+        <a class="art-link" href="assets/images/paintings/cv-0021-the-lorax-pride.jpg" data-art data-title="The Lorax (Pride)" data-meta="Oil on wood · approx. 28 × 36 in" data-status="Price on request">
           <img src="assets/images/paintings/cv-0021-the-lorax-pride-thumb.jpg" alt="Tufted trees in rainbow colours on striped trunks against a swirling blue ground, in a gilt frame" width="590" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">The Lorax (Pride)</span>
           <span class="art-meta">Oil on wood · approx. 28 × 36 in</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0021</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0023-tronsail-mobius.jpg" data-art data-title="Tronsail Mobius" data-meta="Oil and acrylic on canvas · 24 × 30 in" data-status="In progress · finishing">
-          <img src="assets/images/paintings/cv-0023-tronsail-mobius-thumb.jpg" alt="A blue solar-sail ship with a round red sail crossing an orange sky above a white temple city and a yellow rising sun" width="483" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Tronsail Mobius</span>
-          <span class="art-meta">Oil and acrylic on canvas · 24 × 30 in</span>
-          <span class="art-status">In progress · finishing</span>
-          <span class="art-id">CV-0023</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C1">
@@ -920,13 +997,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0036-aztec-canyon.jpg" data-art data-title="Aztec Canyon" data-meta="Acrylic · Canvas (black gesso) · 16 × 20 in" data-status="In progress · finishing">
+        <a class="art-link" href="assets/images/paintings/cv-0036-aztec-canyon.jpg" data-art data-title="Aztec Canyon" data-meta="Acrylic · Canvas (black gesso) · 16 × 20 in" data-status="In progress · finishing · Price on request">
           <img src="assets/images/paintings/cv-0036-aztec-canyon-thumb.jpg" alt="White line drawing on black of a feathered warrior with a spear standing above a canyon city" width="546" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Aztec Canyon</span>
           <span class="art-meta">Acrylic · Canvas (black gesso) · 16 × 20 in</span>
-          <span class="art-status">In progress · finishing</span>
+          <span class="art-status art-inq">In progress · finishing · Price on request</span>
           <span class="art-id">CV-0036</span>
         </figcaption>
       </figure>
@@ -942,17 +1019,6 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0039-untitled-tree-red-gold-white-black.jpg" data-art data-title="Weeping Tree Gold / White / Black / Red" data-meta="Acrylic · Canvas · 12 × 12 in" data-status="In progress · needs varnish">
-          <img src="assets/images/paintings/cv-0039-untitled-tree-red-gold-white-black-thumb.jpg" alt="A gold tree with black line bark across a gold ground, two red suns and strokes of white blossom" width="705" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Weeping Tree Gold / White / Black / Red</span>
-          <span class="art-meta">Acrylic · Canvas · 12 × 12 in</span>
-          <span class="art-status">In progress · needs varnish</span>
-          <span class="art-id">CV-0039</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
         <a class="art-link" href="assets/images/paintings/cv-0041-christmas-number-2075-j-c-leyendecker-reproducti.jpg" data-art data-title="Christmas Number 2075 — J.C. Leyendecker reproduction" data-meta="Watercolor pencil / Acrylic ink / Oil · Canvas · 30 × 40 in" data-status="In progress · finishing">
           <img src="assets/images/paintings/cv-0041-christmas-number-2075-j-c-leyendecker-reproducti-thumb.jpg" alt="Light coloured outline drawing of three kneeling figures in red, blue and white robes inside an ornamental border" width="554" height="720" loading="lazy" />
         </a>
@@ -961,17 +1027,6 @@ main.gx figure{margin:0}
           <span class="art-meta">Watercolor pencil / Acrylic ink / Oil · Canvas · 30 × 40 in</span>
           <span class="art-status">In progress · finishing</span>
           <span class="art-id">CV-0041</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0042-bert-and-ernie.jpg" data-art data-title="Bert &amp; Ernie" data-meta="Oil, acrylic and gold leaf on canvas · 18 × 24 in" data-status="In progress · finishing">
-          <img src="assets/images/paintings/cv-0042-bert-and-ernie-thumb.jpg" alt="Two puppet friends in striped sweaters, one with an arm around the other, before a large gold-leaf disc on a purple ground" width="540" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Bert &amp; Ernie</span>
-          <span class="art-meta">Oil, acrylic and gold leaf on canvas · 18 × 24 in</span>
-          <span class="art-status">In progress · finishing</span>
-          <span class="art-id">CV-0042</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -1018,14 +1073,14 @@ main.gx figure{margin:0}
           <span class="art-id">CV-0046</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0047-tetrising.jpg" data-art data-title="Tetrising Green Blocks" data-meta="Oil and acrylic on canvas · 6 × 18 in · 2012" data-status="Artist's collection · Not for sale">
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0047-tetrising.jpg" data-art data-title="Tetrising Green Blocks" data-meta="Oil and acrylic on canvas · 6 × 18 in · 2012" data-status="Price on request">
           <img src="assets/images/paintings/cv-0047-tetrising-thumb.jpg" alt="A tall narrow grid of white squares filling from the bottom with green blocks, with a few yellow and violet squares" width="255" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Tetrising Green Blocks</span>
           <span class="art-meta">Oil and acrylic on canvas · 6 × 18 in · 2012</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0047</span>
         </figcaption>
       </figure>
@@ -1038,17 +1093,6 @@ main.gx figure{margin:0}
           <span class="art-meta">Acrylic / Oil · Wood · 20 1/4 × 28 3/4 (B2?)</span>
           <span class="art-status">In progress · finishing</span>
           <span class="art-id">CV-0048</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C2" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0049-tarzan.jpg" data-art data-title="Tarzan" data-meta="Acrylic and ink on Japanese wood panel · B4 · 2025" data-status="In progress · needs varnish">
-          <img src="assets/images/paintings/cv-0049-tarzan-thumb.jpg" alt="A bearded nude man crouching on a mossy branch before a bright jungle landscape" width="540" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Tarzan</span>
-          <span class="art-meta">Acrylic and ink on Japanese wood panel · B4 · 2025</span>
-          <span class="art-status">In progress · needs varnish</span>
-          <span class="art-id">CV-0049</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -1074,13 +1118,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0052-a-i-mobius-dark-crystal.jpg" data-art data-title="Mobius Landscape Lightsail — Dark Crystal" data-meta="Oil / Acrylic · Canvas · 24 × 36 in" data-status="In progress · finishing">
+        <a class="art-link" href="assets/images/paintings/cv-0052-a-i-mobius-dark-crystal.jpg" data-art data-title="Mobius Landscape Lightsail — Dark Crystal" data-meta="Oil / Acrylic · Canvas · 24 × 36 in" data-status="In progress · finishing · Price on request">
           <img src="assets/images/paintings/cv-0052-a-i-mobius-dark-crystal-thumb.jpg" alt="A domed building on a hill under a huge yellow sun, with autumn trees, a stream and flying craft" width="720" height="480" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Mobius Landscape Lightsail — Dark Crystal</span>
           <span class="art-meta">Oil / Acrylic · Canvas · 24 × 36 in</span>
-          <span class="art-status">In progress · finishing</span>
+          <span class="art-status art-inq">In progress · finishing · Price on request</span>
           <span class="art-id">CV-0052</span>
         </figcaption>
       </figure>
@@ -1129,13 +1173,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0058-demerzel-asimov-robot.jpg" data-art data-title="&quot;Demerzel&quot; — Asimov Robot" data-meta="Oil / Acrylic · Canvas · 24 × 30 in" data-status="In progress · finishing">
+        <a class="art-link" href="assets/images/paintings/cv-0058-demerzel-asimov-robot.jpg" data-art data-title="&quot;Demerzel&quot; — Asimov Robot" data-meta="Oil / Acrylic · Canvas · 24 × 30 in" data-status="In progress">
           <img src="assets/images/paintings/cv-0058-demerzel-asimov-robot-thumb.jpg" alt="A faceless figure in a green gown and feathered green skirt raising one hand among blue-grey towers" width="551" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">&quot;Demerzel&quot; — Asimov Robot</span>
           <span class="art-meta">Oil / Acrylic · Canvas · 24 × 30 in</span>
-          <span class="art-status">In progress · finishing</span>
+          <span class="art-status">In progress</span>
           <span class="art-id">CV-0058</span>
         </figcaption>
       </figure>
@@ -1238,25 +1282,14 @@ main.gx figure{margin:0}
           <span class="art-id">CV-0070</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0071-texas-lilacs.jpg" data-art data-title="Texas Lilacs" data-meta="Oil and acrylic on canvas · 16 × 20 in · 2024" data-status="Private collection · Not for sale">
-          <img src="assets/images/paintings/cv-0071-texas-lilacs-thumb.jpg" alt="Purple lilacs in a square glass vase on a pink table against black" width="579" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Texas Lilacs</span>
-          <span class="art-meta">Oil and acrylic on canvas · 16 × 20 in · 2024</span>
-          <span class="art-status">Private collection · Not for sale</span>
-          <span class="art-id">CV-0071</span>
-        </figcaption>
-      </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0072-untitled-storm-trees.jpg" data-art data-title="Untitled Storm Trees" data-meta="Oil / Acrylic · Canvas · 12 × 16 in" data-status="Inquire if interested">
+        <a class="art-link" href="assets/images/paintings/cv-0072-untitled-storm-trees.jpg" data-art data-title="Untitled Storm Trees" data-meta="Oil / Acrylic · Canvas · 12 × 16 in" data-status="Artist&#x27;s collection · Not for sale">
           <img src="assets/images/paintings/cv-0072-untitled-storm-trees-thumb.jpg" alt="Black fir trees under a jagged band of green against a deep blue sky" width="720" height="540" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Untitled Storm Trees</span>
           <span class="art-meta">Oil / Acrylic · Canvas · 12 × 16 in</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0072</span>
         </figcaption>
       </figure>
@@ -1360,25 +1393,14 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0087-scrap-paint-aboriginal-vibes.jpg" data-art data-title="Aboriginal Vibes" data-meta="Oil and acrylic on canvas · 14 × 14 in" data-status="Inquire if interested">
+        <a class="art-link" href="assets/images/paintings/cv-0087-scrap-paint-aboriginal-vibes.jpg" data-art data-title="Aboriginal Vibes" data-meta="Oil and acrylic on canvas · 14 × 14 in" data-status="Price on request">
           <img src="assets/images/paintings/cv-0087-scrap-paint-aboriginal-vibes-thumb.jpg" alt="Concentric bands of brown, ochre and gold winding around a white spiral, edged with white lines and dots" width="716" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Aboriginal Vibes</span>
           <span class="art-meta">Oil and acrylic on canvas · 14 × 14 in</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0087</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0088-calvin-and-hobbes.jpg" data-art data-title="Calvin &amp; Hobbes" data-meta="Oil, acrylic, gold and copper leaf on canvas · 14 × 14 in · 2024" data-status="In progress · needs varnish">
-          <img src="assets/images/paintings/cv-0088-calvin-and-hobbes-thumb.jpg" alt="A tiger and a small boy running along a fallen log over a stream beneath a canopy of orange autumn leaves" width="701" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Calvin &amp; Hobbes</span>
-          <span class="art-meta">Oil, acrylic, gold and copper leaf on canvas · 14 × 14 in · 2024</span>
-          <span class="art-status">In progress · needs varnish</span>
-          <span class="art-id">CV-0088</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -1393,36 +1415,14 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0090-lovers-steve-and-bucky.jpg" data-art data-title="Lovers — Steve and Bucky" data-meta="Oil, ink and acrylic on canvas · 14 × 18 in" data-status="In progress · finishing">
-          <img src="assets/images/paintings/cv-0090-lovers-steve-and-bucky-thumb.jpg" alt="Two men in uniform kissing on an orange ground inside an Art Nouveau border of irises, with a line of Russian text below" width="566" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Lovers — Steve and Bucky</span>
-          <span class="art-meta">Oil, ink and acrylic on canvas · 14 × 18 in</span>
-          <span class="art-status">In progress · finishing</span>
-          <span class="art-id">CV-0090</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0092-love-bert-and-ernie.jpg" data-art data-title="Love — Bert / Ernie" data-meta="Oil and acrylic on canvas · 12 × 12 in · 2012" data-status="Inquire if interested">
+        <a class="art-link" href="assets/images/paintings/cv-0092-love-bert-and-ernie.jpg" data-art data-title="Love — Bert / Ernie" data-meta="Oil and acrylic on canvas · 12 × 12 in · 2012" data-status="Artist&#x27;s collection · Not for sale">
           <img src="assets/images/paintings/cv-0092-love-bert-and-ernie-thumb.jpg" alt="Two puppet friends, one orange and one yellow, arm in arm inside a green circle on blue, with the word LOVE lettered above and a red heart for the O" width="720" height="718" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Love — Bert / Ernie</span>
           <span class="art-meta">Oil and acrylic on canvas · 12 × 12 in · 2012</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0092</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0093-lego-tile-treasure-map.jpg" data-art data-title="LEGO Tile Treasure Map" data-meta="Oil, ink and acrylic on canvas · 14 × 14 in" data-status="Inquire if interested">
-          <img src="assets/images/paintings/cv-0093-lego-tile-treasure-map-thumb.jpg" alt="A treasure map in the shape of a ragged tile: gold islands on blue sea, a sailing ship, an anchor, a compass mark and a dotted route to an X" width="692" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">LEGO Tile Treasure Map</span>
-          <span class="art-meta">Oil, ink and acrylic on canvas · 14 × 14 in</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0093</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -1448,24 +1448,24 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0097-swole-mr-tumnus-lamp-post-selfie-shot-the-lion-t.jpg" data-art data-title="Swole: Mr. Tumnus Lamp Post Selfie Shot (The Lion the Witch and The Wardrobe)" data-meta="Acrylic · Canvas (black gesso) · 16 × 20 in" data-status="In progress · finishing">
+        <a class="art-link" href="assets/images/paintings/cv-0097-swole-mr-tumnus-lamp-post-selfie-shot-the-lion-t.jpg" data-art data-title="Swole: Mr. Tumnus Lamp Post Selfie Shot (The Lion the Witch and The Wardrobe)" data-meta="Acrylic · Canvas (black gesso) · 16 × 20 in" data-status="In progress · finishing · Price on request">
           <img src="assets/images/paintings/cv-0097-swole-mr-tumnus-lamp-post-selfie-shot-the-lion-t-thumb.jpg" alt="A horned satyr in a red wrap takes a selfie beside a lamp post in a dark, snowy wood" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Swole: Mr. Tumnus Lamp Post Selfie Shot (The Lion the Witch and The Wardrobe)</span>
           <span class="art-meta">Acrylic · Canvas (black gesso) · 16 × 20 in</span>
-          <span class="art-status">In progress · finishing</span>
+          <span class="art-status art-inq">In progress · finishing · Price on request</span>
           <span class="art-id">CV-0097</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0098-joy-of-painting.jpg" data-art data-title="Joy of Painting" data-meta="Oil and acrylic on canvas · 18 × 24 in" data-status="In progress · needs varnish">
+        <a class="art-link" href="assets/images/paintings/cv-0098-joy-of-painting.jpg" data-art data-title="Joy of Painting" data-meta="Oil and acrylic on canvas · 18 × 24 in" data-status="In progress · needs varnish · Price on request">
           <img src="assets/images/paintings/cv-0098-joy-of-painting-thumb.jpg" alt="A landscape with white blossoming trees, a red-trunked tree, a waterfall between rocky banks and snow-capped mountains behind" width="720" height="537" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Joy of Painting</span>
           <span class="art-meta">Oil and acrylic on canvas · 18 × 24 in</span>
-          <span class="art-status">In progress · needs varnish</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
           <span class="art-id">CV-0098</span>
         </figcaption>
       </figure>
@@ -1480,37 +1480,15 @@ main.gx figure{margin:0}
           <span class="art-id">CV-0099</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0103-lazy-autumn.jpg" data-art data-title="Lazy Autumn" data-meta="Oil and acrylic on canvas · 12 × 16 in · 2025" data-status="Artist's collection · Not for sale">
-          <img src="assets/images/paintings/cv-0103-lazy-autumn-thumb.jpg" alt="A tiger asleep on a branch beside a boy in a pale tree under a canopy of yellow leaves, with orange grass below" width="539" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Lazy Autumn</span>
-          <span class="art-meta">Oil and acrylic on canvas · 12 × 16 in · 2025</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
-          <span class="art-id">CV-0103</span>
-        </figcaption>
-      </figure>
       <figure class="art-card" data-level="C2">
-        <a class="art-link" href="assets/images/paintings/cv-0105-we-have-always-been-here.jpg" data-art data-title="&quot;We Have Always Been Here and We Always Will&quot;" data-meta="Oil / Acrylic · Canvas · 11 × 14 in" data-status="In progress · needs varnish">
+        <a class="art-link" href="assets/images/paintings/cv-0105-we-have-always-been-here.jpg" data-art data-title="&quot;We Have Always Been Here and We Always Will&quot;" data-meta="Oil / Acrylic · Canvas · 11 × 14 in" data-status="In progress · needs varnish · Price on request">
           <img src="assets/images/paintings/cv-0105-we-have-always-been-here-thumb.jpg" alt="A line drawing on a blue ground of a bearded nude man standing among white ruined columns, one hand behind his head" width="557" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">&quot;We Have Always Been Here and We Always Will&quot;</span>
           <span class="art-meta">Oil / Acrylic · Canvas · 11 × 14 in</span>
-          <span class="art-status">In progress · needs varnish</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
           <span class="art-id">CV-0105</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0107-gold-birch-forest.jpg" data-art data-title="Gold Birch Forest" data-meta="Gold leaf and acrylic on wood panel · F4 · 2026" data-status="Artist's collection · Not for sale">
-          <img src="assets/images/paintings/cv-0107-gold-birch-forest-thumb.jpg" alt="White birch trunks receding into a gold-leaf forest" width="720" height="529" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Gold Birch Forest</span>
-          <span class="art-meta">Gold leaf and acrylic on wood panel · F4 · 2026</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
-          <span class="art-id">CV-0107</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -1547,13 +1525,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0112-bar-3-monkeys-see-hear-speak-no-evil.jpg" data-art data-title="BAR — 3 Monkeys: See, Hear, Speak No Evil" data-meta="Oil / Acrylic / Ink · Wood panel · 6 1/4 × 9 in" data-status="In progress · needs varnish">
+        <a class="art-link" href="assets/images/paintings/cv-0112-bar-3-monkeys-see-hear-speak-no-evil.jpg" data-art data-title="BAR — 3 Monkeys: See, Hear, Speak No Evil" data-meta="Oil / Acrylic / Ink · Wood panel · 6 1/4 × 9 in" data-status="In progress · needs varnish · Not for sale">
           <img src="assets/images/paintings/cv-0112-bar-3-monkeys-see-hear-speak-no-evil-thumb.jpg" alt="Three stone monkeys covering eyes, ears and mouth above a carved PUB sign on a brick building, in black and white" width="720" height="500" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">BAR — 3 Monkeys: See, Hear, Speak No Evil</span>
           <span class="art-meta">Oil / Acrylic / Ink · Wood panel · 6 1/4 × 9 in</span>
-          <span class="art-status">In progress · needs varnish</span>
+          <span class="art-status">In progress · needs varnish · Not for sale</span>
           <span class="art-id">CV-0112</span>
         </figcaption>
       </figure>
@@ -1599,28 +1577,6 @@ main.gx figure{margin:0}
           <span class="art-meta">Oil / Acrylic · Wood panel (Japanese) · A3 panel</span>
           <span class="art-status">In progress · finishing</span>
           <span class="art-id">CV-0116</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0117-hindu-blue.jpg" data-art data-title="Hindu Blue" data-meta="Oil, acrylic and gold ink on canvas · 16 × 6½ in · 2011" data-status="Inquire if interested">
-          <img src="assets/images/paintings/cv-0117-hindu-blue-thumb.jpg" alt="A close view of two eyes with gold irises under heavy black brows, in a face painted entirely in blues" width="720" height="259" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Hindu Blue</span>
-          <span class="art-meta">Oil, acrylic and gold ink on canvas · 16 × 6½ in · 2011</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0117</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0118-i-am-c3po.jpg" data-art data-title="&quot;I am C3PO, Human Cyborg Relations&quot;" data-meta="Acrylic and oil on canvas over black gesso · 16 × 20 in" data-status="In progress · finishing">
-          <img src="assets/images/paintings/cv-0118-i-am-c3po-thumb.jpg" alt="A black and gold protocol droid shown from the chest up in a pale corridor" width="576" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">&quot;I am C3PO, Human Cyborg Relations&quot;</span>
-          <span class="art-meta">Acrylic and oil on canvas over black gesso · 16 × 20 in</span>
-          <span class="art-status">In progress · finishing</span>
-          <span class="art-id">CV-0118</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -1690,13 +1646,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C1">
-        <a class="art-link" href="assets/images/paintings/cv-0142-entrance-to-the-temple-of-pan-forest-of-legends.jpg" data-art data-title="Entrance to the Temple of Priapus — Forest of Legends" data-meta="Ink / Oil / Acrylic · Canvas · 30 × 40 in" data-status="In progress">
+        <a class="art-link" href="assets/images/paintings/cv-0142-entrance-to-the-temple-of-pan-forest-of-legends.jpg" data-art data-title="Entrance to the Temple of Priapus — Forest of Legends" data-meta="Ink / Oil / Acrylic · Canvas · 30 × 40 in" data-status="In progress · Price on request">
           <img src="assets/images/paintings/cv-0142-entrance-to-the-temple-of-pan-forest-of-legends-thumb.jpg" alt="A small temple doorway among huge snow-covered roots, painted in black and white, with horned guardian statues" width="502" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Entrance to the Temple of Priapus — Forest of Legends</span>
           <span class="art-meta">Ink / Oil / Acrylic · Canvas · 30 × 40 in</span>
-          <span class="art-status">In progress</span>
+          <span class="art-status art-inq">In progress · Price on request</span>
           <span class="art-id">CV-0142</span>
         </figcaption>
       </figure>
@@ -1745,13 +1701,13 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/paintings/cv-0157-the-last-unicorn.jpg" data-art data-title="The Last Unicorn" data-meta="Acrylic on Japanese wood panel · A4 panel" data-status="In progress · needs varnish">
+        <a class="art-link" href="assets/images/paintings/cv-0157-the-last-unicorn.jpg" data-art data-title="The Last Unicorn" data-meta="Acrylic on Japanese wood panel · A4 panel" data-status="In progress · needs varnish · Price on request">
           <img src="assets/images/paintings/cv-0157-the-last-unicorn-thumb.jpg" alt="A white unicorn standing before a red sun on a gold ground, under black branches" width="720" height="496" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">The Last Unicorn</span>
           <span class="art-meta">Acrylic on Japanese wood panel · A4 panel</span>
-          <span class="art-status">In progress · needs varnish</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
           <span class="art-id">CV-0157</span>
         </figcaption>
       </figure>
@@ -1799,17 +1755,6 @@ main.gx figure{margin:0}
           <span class="art-id">CV-0161</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C1" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0163-batman-and-robin-kissing.jpg" data-art data-title="Batman and Robin Kissing" data-meta="Oil on canvas · 12 × 12 in · 2012" data-status="Artist's collection · Not for sale">
-          <img src="assets/images/paintings/cv-0163-batman-and-robin-kissing-thumb.jpg" alt="Two masked comic-book heroes kissing against flat city blocks of colour" width="720" height="701" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Batman and Robin Kissing</span>
-          <span class="art-meta">Oil on canvas · 12 × 12 in · 2012</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
-          <span class="art-id">CV-0163</span>
-        </figcaption>
-      </figure>
       <figure class="art-card" data-level="C0">
         <a class="art-link" href="assets/images/paintings/cv-0164-plum-blossoms-at-shore-utagawa-hiroshige-inspire.jpg" data-art data-title="Plum Blossoms at Shore (Utagawa Hiroshige inspired)" data-meta="Acrylic / Ink · MDF board · 7 × 11 in" data-status="In progress · finishing">
           <img src="assets/images/paintings/cv-0164-plum-blossoms-at-shore-utagawa-hiroshige-inspire-thumb.jpg" alt="A river scene with blossoming trees and violet hills inside a grey patterned border" width="720" height="468" loading="lazy" />
@@ -1854,17 +1799,6 @@ main.gx figure{margin:0}
           <span class="art-id">CV-0168</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0169-piglet.jpg" data-art data-title="Piglet" data-meta="Painting on canvas · 2012" data-status="Private collection · Gift">
-          <img src="assets/images/paintings/cv-0169-piglet-thumb.jpg" alt="A small pink pig in a striped shirt walking a hill path with a stick and knapsack, trees against a yellow sun, and a hand-lettered quotation in the blue sky" width="575" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Piglet</span>
-          <span class="art-meta">Painting on canvas · 2012</span>
-          <span class="art-status">Private collection · Gift</span>
-          <span class="art-id">CV-0169</span>
-        </figcaption>
-      </figure>
       <figure class="art-card" data-level="C1">
         <a class="art-link" href="assets/images/paintings/cv-0172-call-of-duty-pit-lick-soap-and-ghost.jpg" data-art data-title="Call of Duty — Pit Lick, Soap and Ghost" data-meta="Ink (white gesso ground) · Canvas · 12 × 16 in" data-status="In progress">
           <img src="assets/images/paintings/cv-0172-call-of-duty-pit-lick-soap-and-ghost-thumb.jpg" alt="Line drawing of a man in a skull mask lying back while another presses his face to his armpit" width="720" height="526" loading="lazy" />
@@ -1874,17 +1808,6 @@ main.gx figure{margin:0}
           <span class="art-meta">Ink (white gesso ground) · Canvas · 12 × 16 in</span>
           <span class="art-status">In progress</span>
           <span class="art-id">CV-0172</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C1">
-        <a class="art-link" href="assets/images/paintings/cv-0173-cockfighting-soviet-poster.jpg" data-art data-title="Cockfighting (Soviet poster)" data-meta="Ink (white gesso ground) · Canvas · 20 × 24 in" data-status="In progress · finishing">
-          <img src="assets/images/paintings/cv-0173-cockfighting-soviet-poster-thumb.jpg" alt="Ink poster design of two shirtless men facing off over two roosters, with Russian lettering above and below" width="540" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Cockfighting (Soviet poster)</span>
-          <span class="art-meta">Ink (white gesso ground) · Canvas · 20 × 24 in</span>
-          <span class="art-status">In progress · finishing</span>
-          <span class="art-id">CV-0173</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C2">
@@ -1907,17 +1830,6 @@ main.gx figure{margin:0}
           <span class="art-meta">Ink (white gesso ground) · Canvas · 24 × 36 in</span>
           <span class="art-status">In progress</span>
           <span class="art-id">CV-0178</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C1">
-        <a class="art-link" href="assets/images/paintings/cv-0182-strongman-soviet-prop.jpg" data-art data-title="Strongman — Soviet Prop" data-meta="Ink (white gesso ground) · Canvas · 12 × 16 in" data-status="In progress · finishing">
-          <img src="assets/images/paintings/cv-0182-strongman-soviet-prop-thumb.jpg" alt="Ink poster design of a sailor and a helmeted soldier gripping hands, with Russian lettering" width="542" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Strongman — Soviet Prop</span>
-          <span class="art-meta">Ink (white gesso ground) · Canvas · 12 × 16 in</span>
-          <span class="art-status">In progress · finishing</span>
-          <span class="art-id">CV-0182</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -1964,48 +1876,26 @@ main.gx figure{margin:0}
           <span class="art-id">CV-0189</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
+      <figure class="art-card" data-level="C0">
         <a class="art-link" href="assets/images/paintings/cv-0191-triangle-canvas-landscape.jpg" data-art data-title="Triangle Canvas Landscape" data-meta="Watercolor / Acrylic · Triangular canvas · 2009" data-status="Artist&#x27;s collection · Not for sale">
           <img src="assets/images/paintings/cv-0191-triangle-canvas-landscape-thumb.jpg" alt="A triangular canvas hung point down: a mountain valley with a waterfall and a green tree whose roots run into red earth, under a yellow sky" width="720" height="622" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Triangle Canvas Landscape</span>
           <span class="art-meta">Watercolor / Acrylic · Triangular canvas · 2009</span>
-          <span class="art-status">Artist&#x27;s collection · Not for sale</span>
+          <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0191</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0192-koi-in-clear-stream.jpg" data-art data-title="Koi in Clear Stream" data-meta="Watercolor, acrylic and oil on gessoed wood · 14 × 18 cm · 2008" data-status="Artist&#x27;s collection · Not for sale">
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/paintings/cv-0192-koi-in-clear-stream.jpg" data-art data-title="Koi in Clear Stream" data-meta="Watercolor, acrylic and oil on gessoed wood · 14 × 18 cm · 2008" data-status="Price on request">
           <img src="assets/images/paintings/cv-0192-koi-in-clear-stream-thumb.jpg" alt="A red-orange koi with long fins seen from above over a bed of grey river stones" width="559" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Koi in Clear Stream</span>
           <span class="art-meta">Watercolor, acrylic and oil on gessoed wood · 14 × 18 cm · 2008</span>
-          <span class="art-status">Artist&#x27;s collection · Not for sale</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0192</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0194-emerald-city.jpg" data-art data-title="Emerald City" data-meta="Mixed media · Panel · 8 × 10 in · 2025" data-status="Scrapped by the artist">
-          <img src="assets/images/paintings/cv-0194-emerald-city-thumb.jpg" alt="A small panel: a green city of domes and towers under a blue sky with white cloud, beyond a red field split by a yellow road" width="720" height="540" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Emerald City</span>
-          <span class="art-meta">Mixed media · Panel · 8 × 10 in · 2025</span>
-          <span class="art-status">Scrapped by the artist</span>
-          <span class="art-id">CV-0194</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0196-art-nouveau-lily-panel.jpg" data-art data-title="Art Nouveau Lily Panel — after Eugène Grasset" data-meta="Acrylic · Wood panel · 14 × 22 in · 2025" data-status="Artist's collection · Not for sale">
-          <img src="assets/images/paintings/cv-0196-art-nouveau-lily-panel-thumb.jpg" alt="Round green leaves with white veins and yellow-orange flowers on black, in a black frame with a gold edge" width="540" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Art Nouveau Lily Panel — after Eugène Grasset</span>
-          <span class="art-meta">Acrylic · Wood panel · 14 × 22 in · 2025</span>
-          <span class="art-status">Artist's collection · Not for sale</span>
-          <span class="art-id">CV-0196</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C1">
@@ -2041,51 +1931,7 @@ main.gx figure{margin:0}
           <span class="art-id">CV-0200</span>
         </figcaption>
       </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/pf-16-ra.jpg" data-art data-title="Ra" data-meta="Photographed 2008" data-status="Private collection">
-          <img src="assets/images/paintings/pf-16-ra-thumb.jpg" alt="A sun with a calm painted face inside a ring of blue and yellow triangles, orange and yellow rays filling the square canvas" width="705" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Ra</span>
-          <span class="art-meta">Photographed 2008</span>
-          <span class="art-status">Private collection</span>
-          <span class="art-id">CV-0217</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/ph-01-la-padrona-di-casa.jpg" data-art data-title="La Padrona di Casa" data-meta="Photographed 2012" data-status="Private collection · Gift">
-          <img src="assets/images/paintings/ph-01-la-padrona-di-casa-thumb.jpg" alt="A portrait of a woman with auburn hair, sunglasses and a white necklace, smiling under a blue sky with white clouds over green fields" width="540" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">La Padrona di Casa</span>
-          <span class="art-meta">Photographed 2012</span>
-          <span class="art-status">Private collection · Gift</span>
-          <span class="art-id">CV-0218</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/ph-04-my-little-brony.jpg" data-art data-title="My Little Brony" data-meta="Oil over watercolor · photographed 2014 to 2015" data-status="Whereabouts unknown · presumed a gift">
-          <img src="assets/images/paintings/ph-04-my-little-brony-thumb.jpg" alt="A purple pony with a pale blue mane and tail rearing beside a bare brown tree under orange foliage and a grey-blue sky" width="720" height="543" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">My Little Brony</span>
-          <span class="art-meta">Oil over watercolor · photographed 2014 to 2015</span>
-          <span class="art-status">Whereabouts unknown · presumed a gift</span>
-          <span class="art-id">CV-0220</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/ph-05-freebird.jpg" data-art data-title="Freebird" data-meta="Photographed 2013" data-status="Private collection · Gift">
-          <img src="assets/images/paintings/ph-05-freebird-thumb.jpg" alt="Steep dark blue waves in bold outlined strokes under a yellow sky, with one thin bare branch rising from the water" width="720" height="540" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Freebird</span>
-          <span class="art-meta">Photographed 2013</span>
-          <span class="art-status">Private collection · Gift</span>
-          <span class="art-id">CV-0221</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
+      <figure class="art-card" data-level="C0">
         <a class="art-link" href="assets/images/paintings/ph-06-treetops.jpg" data-art data-title="Treetops" data-meta="Photographed 2012 · since reworked by the artist" data-status="In progress · finishing">
           <img src="assets/images/paintings/ph-06-treetops-thumb.jpg" alt="A dark line of fir trees under bright green treetops against a deep blue sky" width="720" height="547" loading="lazy" />
         </a>
@@ -2094,94 +1940,6 @@ main.gx figure{margin:0}
           <span class="art-meta">Photographed 2012 · since reworked by the artist</span>
           <span class="art-status">In progress · finishing</span>
           <span class="art-id">CV-0222</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/ph-12-wilma-and-betty.jpg" data-art data-title="Wilma and Betty" data-meta="Photographed 2014" data-status="Private collection · Gift">
-          <img src="assets/images/paintings/ph-12-wilma-and-betty-thumb.jpg" alt="Two cartoon women, one black-haired in blue and one red-haired in white, sitting close and holding hands on a stone sofa in a cave living room" width="720" height="542" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Wilma and Betty</span>
-          <span class="art-meta">Photographed 2014</span>
-          <span class="art-status">Private collection · Gift</span>
-          <span class="art-id">CV-0223</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/ph-14-untitled-landscape.jpg" data-art data-title="Untitled Landscape" data-meta="Photographed 2012" data-status="Private collection · Gift">
-          <img src="assets/images/paintings/ph-14-untitled-landscape-thumb.jpg" alt="Rounded green hills and a red-branched tree above an ochre shore and bright blue water, under a blue sky with white clouds" width="710" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Untitled Landscape</span>
-          <span class="art-meta">Photographed 2012</span>
-          <span class="art-status">Private collection · Gift</span>
-          <span class="art-id">CV-0224</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/abstract-swirls.jpg" data-art data-title="Abstract Swirls" data-meta="Oil · photographed 2012" data-status="Private collection · Gift">
-          <img src="assets/images/paintings/abstract-swirls-thumb.jpg" alt="Interlocking teardrop swirls in pink, crimson, violet, navy and pale blue" width="720" height="541" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Abstract Swirls</span>
-          <span class="art-meta">Oil · photographed 2012</span>
-          <span class="art-status">Private collection · Gift</span>
-          <span class="art-id">CV-0225</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/chinese-universe-tarot.jpg" data-art data-title="Chinese Universe Tarot" data-meta="Photographed 2008" data-status="Private collection">
-          <img src="assets/images/paintings/chinese-universe-tarot-thumb.jpg" alt="A square canvas hung as a diamond: a white-robed figure with a halo pouring water from a vase among blue waves and lotus flowers" width="717" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Chinese Universe Tarot</span>
-          <span class="art-meta">Photographed 2008</span>
-          <span class="art-status">Private collection</span>
-          <span class="art-id">CV-0226</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/oil-trees.jpg" data-art data-title="Oil Trees" data-meta="Oil · photographed 2008" data-status="Private collection">
-          <img src="assets/images/paintings/oil-trees-thumb.jpg" alt="A row of slender trees in green, orange and brown against a glowing yellow and orange sky" width="720" height="375" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Oil Trees</span>
-          <span class="art-meta">Oil · photographed 2008</span>
-          <span class="art-status">Private collection</span>
-          <span class="art-id">CV-0227</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/white-dragon.jpg" data-art data-title="White Dragon" data-meta="Painting on wood panel · photographed 2018" data-status="Private collection">
-          <img src="assets/images/paintings/white-dragon-thumb.jpg" alt="A white dragon with folded wings perched on a dark rock above the sea, against billowing orange clouds" width="720" height="510" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">White Dragon</span>
-          <span class="art-meta">Painting on wood panel · photographed 2018</span>
-          <span class="art-status">Private collection</span>
-          <span class="art-id">CV-0228</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/mushroom-tower.jpg" data-art data-title="Mushroom Tower" data-meta="Unfinished · photographed 2019" data-status="Lost · discarded by the artist">
-          <img src="assets/images/paintings/mushroom-tower-thumb.jpg" alt="An unfinished canvas of pale blue and yellow washes over a pink ground, with a thin tower sketched at the right" width="720" height="464" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Mushroom Tower</span>
-          <span class="art-meta">Unfinished · photographed 2019</span>
-          <span class="art-status">Lost · discarded by the artist</span>
-          <span class="art-id">CV-0229</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0" data-archive>
-        <a class="art-link" href="assets/images/paintings/cv-0264-the-jetsons-with-rosie-the-robot.jpg" data-art data-title="The Jetsons with Rosie the Robot" data-meta="Oil / Acrylic · Canvas · 24 × 48 in · 2025" data-status="Lost · discarded by the artist">
-          <img src="assets/images/paintings/cv-0264-the-jetsons-with-rosie-the-robot-thumb.jpg" alt="A wide canvas of a future city under a domed sky in blues, oranges and purples, with Rosie the Robot small at the lower right" width="720" height="365" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">The Jetsons with Rosie the Robot</span>
-          <span class="art-meta">Oil / Acrylic · Canvas · 24 × 48 in · 2025</span>
-          <span class="art-status">Lost · discarded by the artist</span>
-          <span class="art-id">CV-0264</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -2278,140 +2036,52 @@ main.gx figure{margin:0}
 
 <section class="gallery objects-gallery" aria-labelledby="objects-heading">
   <div class="below-wrap">
-    <div class="eyebrow" id="objects-gallery">Curiosities · Objects and Boxes</div>
-    <h2 id="objects-heading" class="sr-only">Curiosities: objects and boxes</h2>
-    <p class="gallery-intro">Painted boxes, containers and objects made by Karl S. Crismond, with one piece still on the bench.</p>
-    <div class="art-grid">
+    <div class="eyebrow" id="decorative-gallery">8000 · Decorative Arts</div>
+    <h2 id="objects-heading" class="sr-only">Decorative Arts: boxes, containers, a panel and ornaments</h2>
+    <p class="gallery-intro">Boxes, containers, a cabinet panel and ornaments painted, lined and finished by Karl S. Crismond, with one piece still on the bench.</p>
+    <div class="art-grid" data-room="DECO">
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/alice-caterpillar-box.jpg" data-art data-title="Alice in Wonderland Caterpillar Box" data-meta="Painted wooden chest with brass clasp, gold and black interior" data-status="Inquire if interested" data-more="assets/images/objects/alice-caterpillar-box-2.jpg|assets/images/objects/alice-caterpillar-box-3.jpg">
-          <img src="assets/images/objects/alice-caterpillar-box-thumb.jpg" alt="A small domed wooden chest painted with a blue caterpillar smoking a hookah on a mushroom, under a pale sky" width="540" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Alice in Wonderland Caterpillar Box</span>
-          <span class="art-meta">Painted wooden chest with brass clasp, gold and black interior · 3 views</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0201</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/white-ming-supernova-event.jpg" data-art data-title="White Ming — Supernova Event" data-meta="Painted wooden container, blue on white, with a painted interior and knotted blue cord" data-status="Inquire if interested" data-more="assets/images/objects/white-ming-supernova-event-2.jpg|assets/images/objects/white-ming-supernova-event-3.jpg|assets/images/objects/white-ming-supernova-event-4.jpg|assets/images/objects/white-ming-supernova-event-5.jpg">
-          <img src="assets/images/objects/white-ming-supernova-event-thumb.jpg" alt="A cylindrical white slatted container painted in blue with pines, rocks and a pavilion on a dock, with a knotted navy cord" width="720" height="586" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">White Ming — Supernova Event</span>
-          <span class="art-meta">Painted wooden container, blue on white, with a painted interior and knotted blue cord · 3 views</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0207</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/scroll-container-gold-text.jpg" data-art data-title="Scroll Container with Gold Text" data-meta="Black wooden container lettered in gold, with a Japanese coin and a knotted red cord" data-status="Inquire if interested" data-more="assets/images/objects/scroll-container-gold-text-2.jpg|assets/images/objects/scroll-container-gold-text-3.jpg|assets/images/objects/scroll-container-gold-text-4.jpg|assets/images/objects/scroll-container-gold-text-5.jpg">
+        <a class="art-link" href="assets/images/objects/scroll-container-gold-text.jpg" data-art data-title="Scroll Container with Gold Text" data-meta="Black wooden container lettered in gold, with a Japanese coin and a knotted red cord" data-status="Price on request" data-more="assets/images/objects/scroll-container-gold-text-2.jpg|assets/images/objects/scroll-container-gold-text-3.jpg|assets/images/objects/scroll-container-gold-text-4.jpg|assets/images/objects/scroll-container-gold-text-5.jpg">
           <img src="assets/images/objects/scroll-container-gold-text-thumb.jpg" alt="A black cylindrical wooden container covered in lines of gold handwriting, hung from a knotted red cord" width="399" height="416" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Scroll Container with Gold Text</span>
           <span class="art-meta">Black wooden container lettered in gold, with a Japanese coin and a knotted red cord · 3 views</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0202</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/aztec-teal-skull.jpg" data-art data-title="Aztec Teal Skull" data-meta="Painted skull: Aztec glyphs, a stepped pyramid and map figures on teal" data-status="In progress · needs varnish" data-more="assets/images/objects/aztec-teal-skull-2.jpg|assets/images/objects/aztec-teal-skull-3.jpg|assets/images/objects/aztec-teal-skull-4.jpg|assets/images/objects/aztec-teal-skull-5.jpg|assets/images/objects/aztec-teal-skull-6.jpg|assets/images/objects/aztec-teal-skull-7.jpg">
-          <img src="assets/images/objects/aztec-teal-skull-thumb.jpg" alt="A teal skull painted in white, red and green with Aztec glyphs and a feathered serpent head, photographed on black" width="540" height="720" loading="lazy" />
+        <a class="art-link" href="assets/images/objects/cv-0195-manual-of-the-planes.jpg" data-art data-title="Manual of the Planes" data-meta="Black book box drawn with circles and planar diagrams in gold line · MDF and paper · 3 × 9.5 × 13 in" data-status="In progress · needs varnish · Price on request">
+          <img src="assets/images/objects/cv-0195-manual-of-the-planes-thumb.jpg" alt="A black book-shaped box drawn all over with circles and planar diagrams in fine gold line" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
-          <span class="art-title">Aztec Teal Skull</span>
-          <span class="art-meta">Painted skull: Aztec glyphs, a stepped pyramid and map figures on teal · 5 views</span>
-          <span class="art-status">In progress · needs varnish</span>
-          <span class="art-id">CV-0206</span>
+          <span class="art-title">Manual of the Planes</span>
+          <span class="art-meta">Black book box drawn with circles and planar diagrams in gold line · MDF and paper · 3 × 9.5 × 13 in</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
+          <span class="art-id">CV-0195</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/skull-island-map.jpg" data-art data-title="Skull Island Map" data-meta="Painted skull" data-status="Private collection · Gift" data-more="assets/images/objects/skull-island-map-2.jpg|assets/images/objects/skull-island-map-3.jpg">
-          <img src="assets/images/objects/skull-island-map-thumb.jpg" alt="A skull painted as an island map in red, blue and green, with a stepped tower on the forehead" width="720" height="576" loading="lazy" />
+        <a class="art-link" href="assets/images/paintings/cv-0196-art-nouveau-lily-panel.jpg" data-art data-title="Art Nouveau Lily Panel — after Eugène Grasset" data-meta="Acrylic · Wood panel · 14 × 22 in · 2025" data-status="Artist&#x27;s collection · Not for sale">
+          <img src="assets/images/paintings/cv-0196-art-nouveau-lily-panel-thumb.jpg" alt="Round green leaves with white veins and yellow-orange flowers on black, in a black frame with a gold edge" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
-          <span class="art-title">Skull Island Map</span>
-          <span class="art-meta">Painted skull · 3 views</span>
-          <span class="art-status">Private collection · Gift</span>
-          <span class="art-id">CV-0205</span>
+          <span class="art-title">Art Nouveau Lily Panel — after Eugène Grasset</span>
+          <span class="art-meta">Acrylic · Wood panel · 14 × 22 in · 2025</span>
+          <span class="art-status">Artist's collection · Not for sale</span>
+          <span class="art-id">CV-0196</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/displacer-beast-appendage.jpg" data-art data-title="Displacer Beast Appendage and Plaque" data-meta="Black appendage set with rows of pale claws, with an engraved and inked wooden plaque" data-status="In progress · needs varnish" data-more="assets/images/objects/displacer-beast-appendage-2.jpg|assets/images/objects/displacer-beast-appendage-3.jpg|assets/images/objects/displacer-beast-appendage-4.jpg">
-          <img src="assets/images/objects/displacer-beast-appendage-thumb.jpg" alt="A black tentacle-like appendage lined with pale claws lying before a wooden plaque engraved with a six-legged beast and runes" width="650" height="720" loading="lazy" />
+        <a class="art-link" href="assets/images/objects/alice-caterpillar-box.jpg" data-art data-title="Alice in Wonderland Caterpillar Box" data-meta="Painted wooden chest with brass clasp, gold and black interior" data-status="Price on request" data-more="assets/images/objects/alice-caterpillar-box-2.jpg|assets/images/objects/alice-caterpillar-box-3.jpg">
+          <img src="assets/images/objects/alice-caterpillar-box-thumb.jpg" alt="A small domed wooden chest painted with a blue caterpillar smoking a hookah on a mushroom, under a pale sky" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
-          <span class="art-title">Displacer Beast Appendage and Plaque</span>
-          <span class="art-meta">Black appendage set with rows of pale claws, with an engraved and inked wooden plaque · 3 views</span>
-          <span class="art-status">In progress · needs varnish</span>
-          <span class="art-id">CV-0209</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/yule-ornament-blue.jpg" data-art data-title="Yule Ornament — Royal Blue" data-meta="Blue satin ball with pearls, glass and crystal beads and gilt filigree" data-status="Inquire if interested">
-          <img src="assets/images/objects/yule-ornament-blue-thumb.jpg" alt="A deep blue ornament wrapped in gilt filigree, hung with swags and drops of pearls and blue crystal beads" width="605" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Yule Ornament — Royal Blue</span>
-          <span class="art-meta">Blue satin ball with pearls, glass and crystal beads and gilt filigree</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0208</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/yule-ornament-peacock.jpg" data-art data-title="Yule Ornament — Peacock Blue" data-meta="Teal thread-wrapped ball with gilt leaves and braid, pearls, glass bugle beads and a tassel" data-status="Inquire if interested">
-          <img src="assets/images/objects/yule-ornament-peacock-thumb.jpg" alt="A teal ornament banded in gilt braid and scattered with small gilt leaves and pearls, ringed with beaded pins and ending in a dark pearl and a blue tassel" width="414" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Yule Ornament — Peacock Blue</span>
-          <span class="art-meta">Teal thread-wrapped ball with gilt leaves and braid, pearls, glass bugle beads and a tassel</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0208</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/yule-ornament-violet.jpg" data-art data-title="Yule Ornament — Violet" data-meta="Violet thread-wrapped ball with pink pearls, crystal beads, gilt braid and a tassel" data-status="Inquire if interested">
-          <img src="assets/images/objects/yule-ornament-violet-thumb.jpg" alt="A violet ornament crowned and ringed with pink pearl pins, a line of crystal beads down its side, a faceted bead and a violet tassel below" width="403" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Yule Ornament — Violet</span>
-          <span class="art-meta">Violet thread-wrapped ball with pink pearls, crystal beads, gilt braid and a tassel</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0208</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/yule-ornament-emerald.jpg" data-art data-title="Yule Ornament — Emerald" data-meta="Green thread-wrapped ball with gilt braid, pearls, green glass drops and three tassels" data-status="Inquire if interested">
-          <img src="assets/images/objects/yule-ornament-emerald-thumb.jpg" alt="A deep green ornament belted in gilt braid and pearls, hung with swags of pearls and green glass and three green tassels" width="437" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Yule Ornament — Emerald</span>
-          <span class="art-meta">Green thread-wrapped ball with gilt braid, pearls, green glass drops and three tassels</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0208</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/yule-ornament-green-gold.jpg" data-art data-title="Yule Ornament — Green and Gold" data-meta="Green thread-wrapped ball with gilt filigree, green pearls, seed-bead swags and a tassel" data-status="Inquire if interested">
-          <img src="assets/images/objects/yule-ornament-green-gold-thumb.jpg" alt="A green ornament with gilt filigree medallions, draped in loops of green seed beads and pearls, with a single green tassel" width="507" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Yule Ornament — Green and Gold</span>
-          <span class="art-meta">Green thread-wrapped ball with gilt filigree, green pearls, seed-bead swags and a tassel</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0208</span>
-        </figcaption>
-      </figure>
-      <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/yule-ornament-amethyst.jpg" data-art data-title="Yule Ornament — Amethyst and Gold" data-meta="Purple thread-wrapped ball with gold braid, purple pearls and crystal drops" data-status="Inquire if interested">
-          <img src="assets/images/objects/yule-ornament-amethyst-thumb.jpg" alt="A purple ornament striped with scalloped gold braid and studded with purple pearls, fringed below with beaded drops" width="570" height="720" loading="lazy" />
-        </a>
-        <figcaption>
-          <span class="art-title">Yule Ornament — Amethyst and Gold</span>
-          <span class="art-meta">Purple thread-wrapped ball with gold braid, purple pearls and crystal drops</span>
-          <span class="art-status art-inq">Inquire if interested</span>
-          <span class="art-id">CV-0208</span>
+          <span class="art-title">Alice in Wonderland Caterpillar Box</span>
+          <span class="art-meta">Painted wooden chest with brass clasp, gold and black interior · 3 views</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0201</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
@@ -2426,14 +2096,112 @@ main.gx figure{margin:0}
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/objects/cv-0195-manual-of-the-planes.jpg" data-art data-title="Manual of the Planes" data-meta="Black book box drawn with circles and planar diagrams in gold line · MDF and paper · 3 × 9.5 × 13 in" data-status="In progress · needs varnish">
-          <img src="assets/images/objects/cv-0195-manual-of-the-planes-thumb.jpg" alt="A black book-shaped box drawn all over with circles and planar diagrams in fine gold line" width="540" height="720" loading="lazy" />
+        <a class="art-link" href="assets/images/objects/white-ming-supernova-event.jpg" data-art data-title="White Ming — Supernova Event" data-meta="Painted wooden container, blue on white, with a painted interior and knotted blue cord" data-status="Price on request" data-more="assets/images/objects/white-ming-supernova-event-2.jpg|assets/images/objects/white-ming-supernova-event-3.jpg|assets/images/objects/white-ming-supernova-event-4.jpg|assets/images/objects/white-ming-supernova-event-5.jpg">
+          <img src="assets/images/objects/white-ming-supernova-event-thumb.jpg" alt="A cylindrical white slatted container painted in blue with pines, rocks and a pavilion on a dock, with a knotted navy cord" width="720" height="586" loading="lazy" />
         </a>
         <figcaption>
-          <span class="art-title">Manual of the Planes</span>
-          <span class="art-meta">Black book box drawn with circles and planar diagrams in gold line · MDF and paper · 3 × 9.5 × 13 in</span>
-          <span class="art-status">In progress · needs varnish</span>
-          <span class="art-id">CV-0195</span>
+          <span class="art-title">White Ming — Supernova Event</span>
+          <span class="art-meta">Painted wooden container, blue on white, with a painted interior and knotted blue cord · 3 views</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0207</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/yule-ornament-blue.jpg" data-art data-title="Yule Ornament — Royal Blue" data-meta="Blue satin ball with pearls, glass and crystal beads and gilt filigree" data-status="Price on request">
+          <img src="assets/images/objects/yule-ornament-blue-thumb.jpg" alt="A deep blue ornament wrapped in gilt filigree, hung with swags and drops of pearls and blue crystal beads" width="605" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yule Ornament — Royal Blue</span>
+          <span class="art-meta">Blue satin ball with pearls, glass and crystal beads and gilt filigree</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0208</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/yule-ornament-peacock.jpg" data-art data-title="Yule Ornament — Peacock Blue" data-meta="Teal thread-wrapped ball with gilt leaves and braid, pearls, glass bugle beads and a tassel" data-status="Price on request">
+          <img src="assets/images/objects/yule-ornament-peacock-thumb.jpg" alt="A teal ornament banded in gilt braid and scattered with small gilt leaves and pearls, ringed with beaded pins and ending in a dark pearl and a blue tassel" width="414" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yule Ornament — Peacock Blue</span>
+          <span class="art-meta">Teal thread-wrapped ball with gilt leaves and braid, pearls, glass bugle beads and a tassel</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0208</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/yule-ornament-violet.jpg" data-art data-title="Yule Ornament — Violet" data-meta="Violet thread-wrapped ball with pink pearls, crystal beads, gilt braid and a tassel" data-status="Price on request">
+          <img src="assets/images/objects/yule-ornament-violet-thumb.jpg" alt="A violet ornament crowned and ringed with pink pearl pins, a line of crystal beads down its side, a faceted bead and a violet tassel below" width="403" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yule Ornament — Violet</span>
+          <span class="art-meta">Violet thread-wrapped ball with pink pearls, crystal beads, gilt braid and a tassel</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0208</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/yule-ornament-emerald.jpg" data-art data-title="Yule Ornament — Emerald" data-meta="Green thread-wrapped ball with gilt braid, pearls, green glass drops and three tassels" data-status="Price on request">
+          <img src="assets/images/objects/yule-ornament-emerald-thumb.jpg" alt="A deep green ornament belted in gilt braid and pearls, hung with swags of pearls and green glass and three green tassels" width="437" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yule Ornament — Emerald</span>
+          <span class="art-meta">Green thread-wrapped ball with gilt braid, pearls, green glass drops and three tassels</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0208</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/yule-ornament-green-gold.jpg" data-art data-title="Yule Ornament — Green and Gold" data-meta="Green thread-wrapped ball with gilt filigree, green pearls, seed-bead swags and a tassel" data-status="Price on request">
+          <img src="assets/images/objects/yule-ornament-green-gold-thumb.jpg" alt="A green ornament with gilt filigree medallions, draped in loops of green seed beads and pearls, with a single green tassel" width="507" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yule Ornament — Green and Gold</span>
+          <span class="art-meta">Green thread-wrapped ball with gilt filigree, green pearls, seed-bead swags and a tassel</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0208</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/yule-ornament-amethyst.jpg" data-art data-title="Yule Ornament — Amethyst and Gold" data-meta="Purple thread-wrapped ball with gold braid, purple pearls and crystal drops" data-status="Price on request">
+          <img src="assets/images/objects/yule-ornament-amethyst-thumb.jpg" alt="A purple ornament striped with scalloped gold braid and studded with purple pearls, fringed below with beaded drops" width="570" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yule Ornament — Amethyst and Gold</span>
+          <span class="art-meta">Purple thread-wrapped ball with gold braid, purple pearls and crystal drops</span>
+          <span class="art-status art-inq">Price on request</span>
+          <span class="art-id">CV-0208</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="gallery room-gallery" aria-labelledby="curio-heading">
+  <div class="below-wrap">
+    <div class="eyebrow" id="curiosities-gallery">10,000 · Curiosities</div>
+    <h2 id="curio-heading" class="sr-only">Curiosities: painted skulls and specimens</h2>
+    <p class="gallery-intro">Odd objects made by Karl S. Crismond, kept for wonder.</p>
+    <div class="art-grid" data-room="CURIO">
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/displacer-beast-appendage.jpg" data-art data-title="Displacer Beast Appendage and Plaque" data-meta="Black appendage set with rows of pale claws, with an engraved and inked wooden plaque" data-status="In progress · needs varnish · Price on request" data-more="assets/images/objects/displacer-beast-appendage-2.jpg|assets/images/objects/displacer-beast-appendage-3.jpg|assets/images/objects/displacer-beast-appendage-4.jpg">
+          <img src="assets/images/objects/displacer-beast-appendage-thumb.jpg" alt="A black tentacle-like appendage lined with pale claws lying before a wooden plaque engraved with a six-legged beast and runes" width="650" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Displacer Beast Appendage and Plaque</span>
+          <span class="art-meta">Black appendage set with rows of pale claws, with an engraved and inked wooden plaque · 3 views</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
+          <span class="art-id">CV-0209</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0">
+        <a class="art-link" href="assets/images/objects/aztec-teal-skull.jpg" data-art data-title="Aztec Teal Skull" data-meta="Painted skull: Aztec glyphs, a stepped pyramid and map figures on teal" data-status="In progress · needs varnish · Price on request" data-more="assets/images/objects/aztec-teal-skull-2.jpg|assets/images/objects/aztec-teal-skull-3.jpg|assets/images/objects/aztec-teal-skull-4.jpg|assets/images/objects/aztec-teal-skull-5.jpg|assets/images/objects/aztec-teal-skull-6.jpg|assets/images/objects/aztec-teal-skull-7.jpg">
+          <img src="assets/images/objects/aztec-teal-skull-thumb.jpg" alt="A teal skull painted in white, red and green with Aztec glyphs and a feathered serpent head, photographed on black" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Aztec Teal Skull</span>
+          <span class="art-meta">Painted skull: Aztec glyphs, a stepped pyramid and map figures on teal · 5 views</span>
+          <span class="art-status art-inq">In progress · needs varnish · Price on request</span>
+          <span class="art-id">CV-0206</span>
         </figcaption>
       </figure>
     </div>
@@ -2442,34 +2210,34 @@ main.gx figure{margin:0}
 
 <section class="gallery jewel-gallery" aria-labelledby="jewel-heading">
   <div class="below-wrap">
-    <div class="eyebrow" id="jewelry-gallery">Jewelry · Designs and Loose Gemstones</div>
-    <h2 id="jewel-heading" class="sr-only">Jewelry: designs and loose gemstones</h2>
+    <div class="eyebrow" id="jewelry-gallery">9000 · Jewelry &amp; Gemstones</div>
+    <h2 id="jewel-heading" class="sr-only">Jewelry &amp; Gemstones: designs and loose gemstones</h2>
     <div class="gallery-tabs" role="group" aria-label="Show">
       <button type="button" class="g-tab on" data-jewel="designs" aria-pressed="true">Designs</button>
       <button type="button" class="g-tab" data-jewel="stones" aria-pressed="false">Loose Gemstones</button>
     </div>
     <div class="jewel-panel" id="jewel-designs">
     <p class="gallery-intro">Pendants, keys and a brooch designed by Karl S. Crismond, in sterling silver and 18K gold. Where coins appear in a photograph, they are US coins laid beside the piece for scale.</p>
-    <div class="art-grid">
+    <div class="art-grid" data-room="JEWEL">
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/jewelry/eye-of-horus-brooch.jpg" data-art data-title="Eye of Horus Brooch" data-meta="Lapis lazuli, Afghan ruby, aquamarine and peridot · inspired by Dalí · 2016" data-status="Inquire if interested" data-more="assets/images/jewelry/eye-of-horus-brooch-scale.jpg">
+        <a class="art-link" href="assets/images/jewelry/eye-of-horus-brooch.jpg" data-art data-title="Eye of Horus Brooch" data-meta="Lapis lazuli, Afghan ruby, aquamarine and peridot · inspired by Dalí · 2016" data-status="Price on request" data-more="assets/images/jewelry/eye-of-horus-brooch-scale.jpg">
           <img src="assets/images/jewelry/eye-of-horus-brooch-thumb.jpg" alt="A brooch shaped as the Eye of Horus: a lapis lazuli brow, a round peridot for the pupil between two rubies, and an aquamarine teardrop hanging below" width="720" height="540" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Eye of Horus Brooch</span>
           <span class="art-meta">Lapis lazuli, Afghan ruby, aquamarine and peridot · inspired by Dalí · 2016 · 2 views</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0210</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/jewelry/tree-key-pendant.jpg" data-art data-title="Tree of Life Key" data-meta="Sterling silver · 2016" data-status="Inquire if interested" data-more="assets/images/jewelry/tree-key-pendant-scale.jpg">
+        <a class="art-link" href="assets/images/jewelry/tree-key-pendant.jpg" data-art data-title="Tree of Life Key" data-meta="Sterling silver · 2016" data-status="Price on request" data-more="assets/images/jewelry/tree-key-pendant-scale.jpg">
           <img src="assets/images/jewelry/tree-key-pendant-thumb.jpg" alt="A sterling silver key pendant whose bow is a ring holding a tree, the canopy built of tiny beads and the roots cut as openwork, with a Greek-key bit" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Tree of Life Key</span>
           <span class="art-meta">Sterling silver · 2016 · 2 views</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0211</span>
         </figcaption>
       </figure>
@@ -2480,51 +2248,51 @@ main.gx figure{margin:0}
         <figcaption>
           <span class="art-title">2×2 LEGO Plate in 18K Gold</span>
           <span class="art-meta">18K gold · 2016 · a sterling silver twin was given as a gift · 2 views</span>
-          <span class="art-status">Artist&#x27;s collection · Not for sale</span>
+          <span class="art-status">Artist's collection · Not for sale</span>
           <span class="art-id">CV-0212</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/jewelry/honeycomb-key-pendant.jpg" data-art data-title="Honeycomb Pendant" data-meta="18K gold, citrine, aquamarine, onyx and diamond · 2017" data-status="Inquire if interested" data-more="assets/images/jewelry/honeycomb-key-pendant-scale.jpg">
+        <a class="art-link" href="assets/images/jewelry/honeycomb-key-pendant.jpg" data-art data-title="Honeycomb Pendant" data-meta="18K gold, citrine, aquamarine, onyx and diamond · 2017" data-status="Price on request" data-more="assets/images/jewelry/honeycomb-key-pendant-scale.jpg">
           <img src="assets/images/jewelry/honeycomb-key-pendant-thumb.jpg" alt="An 18K gold pendant with a round honeycomb head set with small diamonds, a cluster of leaf-shaped stones on the stem and a citrine teardrop at the tip" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Honeycomb Pendant</span>
           <span class="art-meta">18K gold, citrine, aquamarine, onyx and diamond · 2017 · 2 views</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0213</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/jewelry/lattice-key-pendant.jpg" data-art data-title="Silver Key with Tanzanite and Ruby" data-meta="Sterling silver, tanzanite and Afghan rubies · after a Tiffany key · 2017 · US coins for scale" data-status="Private collection · Gifted">
+        <a class="art-link" href="assets/images/jewelry/lattice-key-pendant.jpg" data-art data-title="Silver Key with Tanzanite and Ruby" data-meta="Sterling silver, tanzanite and Afghan rubies · after a Tiffany key · 2017 · US coins for scale" data-status="Price on request">
           <img src="assets/images/jewelry/lattice-key-pendant-thumb.jpg" alt="A sterling silver key pendant with a square openwork bow set on its corner, holding tanzanites around a square centre stone and four small rubies, with a tanzanite at the tip; a nickel and a dime lie beside it" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Silver Key with Tanzanite and Ruby</span>
           <span class="art-meta">Sterling silver, tanzanite and Afghan rubies · after a Tiffany key · 2017 · US coins for scale</span>
-          <span class="art-status">Private collection · Gifted</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0214</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/jewelry/star-key-pendant.jpg" data-art data-title="Eight-Pointed Star Key with Drop" data-meta="Sterling silver and London topaz · 2017 · US coins for scale" data-status="Inquire if interested">
+        <a class="art-link" href="assets/images/jewelry/star-key-pendant.jpg" data-art data-title="Eight-Pointed Star Key with Drop" data-meta="Sterling silver and London topaz · 2017 · US coins for scale" data-status="Price on request">
           <img src="assets/images/jewelry/star-key-pendant-thumb.jpg" alt="A sterling silver key pendant whose bow is two interlaced squares forming an eight-pointed star around a square London topaz, with a topaz teardrop at the tip; a nickel and a dime lie beside it" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Eight-Pointed Star Key with Drop</span>
           <span class="art-meta">Sterling silver and London topaz · 2017 · US coins for scale</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0215</span>
         </figcaption>
       </figure>
       <figure class="art-card" data-level="C0">
-        <a class="art-link" href="assets/images/jewelry/rosette-key-pendant.jpg" data-art data-title="Twelve-Pointed Geometric Star with Fan" data-meta="Sterling silver, blue sapphire and ‘orange sapphire’ from Afghanistan · 2017 · US coins for scale" data-status="Inquire if interested">
+        <a class="art-link" href="assets/images/jewelry/rosette-key-pendant.jpg" data-art data-title="Twelve-Pointed Geometric Star with Fan" data-meta="Sterling silver, blue sapphire and ‘orange sapphire’ from Afghanistan · 2017 · US coins for scale" data-status="Price on request">
           <img src="assets/images/jewelry/rosette-key-pendant-thumb.jpg" alt="A sterling silver pendant whose head is a pierced twelve-pointed geometric star, on a long stem ending in a fan set with orange stones and one blue; a dime and two nickels lie beside it" width="540" height="720" loading="lazy" />
         </a>
         <figcaption>
           <span class="art-title">Twelve-Pointed Geometric Star with Fan</span>
           <span class="art-meta">Sterling silver, blue sapphire and ‘orange sapphire’ from Afghanistan · 2017 · US coins for scale</span>
-          <span class="art-status art-inq">Inquire if interested</span>
+          <span class="art-status art-inq">Price on request</span>
           <span class="art-id">CV-0216</span>
         </figcaption>
       </figure>
@@ -2728,6 +2496,192 @@ main.gx figure{margin:0}
   </div>
 </section>
 
+<section class="gallery room-gallery" aria-labelledby="archive-heading">
+  <div class="below-wrap">
+    <div class="eyebrow" id="archive-gallery">11,000 · Archive</div>
+    <h2 id="archive-heading" class="sr-only">Archive: works no longer with the artist</h2>
+    <p class="gallery-intro">Works no longer with the artist: given, sold, lost or scrapped, shown here for the record. The early works of the 1990s to 2015 are on <a href="early-works.html" style="color:inherit">a page of their own</a>.</p>
+    <div class="art-grid" data-room="ARCHIVE">
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/cv-0071-texas-lilacs.jpg" data-art data-title="Texas Lilacs" data-meta="Oil and acrylic on canvas · 16 × 20 in · 2024" data-status="Private collection · Not for sale">
+          <img src="assets/images/paintings/cv-0071-texas-lilacs-thumb.jpg" alt="Purple lilacs in a square glass vase on a pink table against black" width="579" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Texas Lilacs</span>
+          <span class="art-meta">Oil and acrylic on canvas · 16 × 20 in · 2024</span>
+          <span class="art-status">Private collection · Not for sale</span>
+          <span class="art-id">CV-0071</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/cv-0169-piglet.jpg" data-art data-title="Piglet" data-meta="Painting on canvas · 2012" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/cv-0169-piglet-thumb.jpg" alt="A small pink pig in a striped shirt walking a hill path with a stick and knapsack, trees against a yellow sun, and a hand-lettered quotation in the blue sky" width="575" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Piglet</span>
+          <span class="art-meta">Painting on canvas · 2012</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">CV-0169</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/cv-0194-emerald-city.jpg" data-art data-title="Emerald City" data-meta="Mixed media · Panel · 8 × 10 in · 2025" data-status="Scrapped by the artist">
+          <img src="assets/images/paintings/cv-0194-emerald-city-thumb.jpg" alt="A small panel: a green city of domes and towers under a blue sky with white cloud, beyond a red field split by a yellow road" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Emerald City</span>
+          <span class="art-meta">Mixed media · Panel · 8 × 10 in · 2025</span>
+          <span class="art-status">Scrapped by the artist</span>
+          <span class="art-id">CV-0194</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/objects/skull-island-map.jpg" data-art data-title="Skull Island Map" data-meta="Painted skull" data-status="Private collection · Gift" data-more="assets/images/objects/skull-island-map-2.jpg|assets/images/objects/skull-island-map-3.jpg">
+          <img src="assets/images/objects/skull-island-map-thumb.jpg" alt="A skull painted as an island map in red, blue and green, with a stepped tower on the forehead" width="720" height="576" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Skull Island Map</span>
+          <span class="art-meta">Painted skull · 3 views</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">CV-0205</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/pf-16-ra.jpg" data-art data-title="Ra" data-meta="Photographed 2008" data-status="Private collection">
+          <img src="assets/images/paintings/pf-16-ra-thumb.jpg" alt="A sun with a calm painted face inside a ring of blue and yellow triangles, orange and yellow rays filling the square canvas" width="705" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Ra</span>
+          <span class="art-meta">Photographed 2008</span>
+          <span class="art-status">Private collection</span>
+          <span class="art-id">CV-0217</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-01-la-padrona-di-casa.jpg" data-art data-title="La Padrona di Casa" data-meta="Photographed 2012" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-01-la-padrona-di-casa-thumb.jpg" alt="A portrait of a woman with auburn hair, sunglasses and a white necklace, smiling under a blue sky with white clouds over green fields" width="540" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">La Padrona di Casa</span>
+          <span class="art-meta">Photographed 2012</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">CV-0218</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-04-my-little-brony.jpg" data-art data-title="My Little Brony" data-meta="Oil over watercolor · photographed 2014 to 2015" data-status="Whereabouts unknown · presumed a gift">
+          <img src="assets/images/paintings/ph-04-my-little-brony-thumb.jpg" alt="A purple pony with a pale blue mane and tail rearing beside a bare brown tree under orange foliage and a grey-blue sky" width="720" height="543" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">My Little Brony</span>
+          <span class="art-meta">Oil over watercolor · photographed 2014 to 2015</span>
+          <span class="art-status">Whereabouts unknown · presumed a gift</span>
+          <span class="art-id">CV-0220</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-05-freebird.jpg" data-art data-title="Freebird" data-meta="Photographed 2013" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-05-freebird-thumb.jpg" alt="Steep dark blue waves in bold outlined strokes under a yellow sky, with one thin bare branch rising from the water" width="720" height="540" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Freebird</span>
+          <span class="art-meta">Photographed 2013</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">CV-0221</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-12-wilma-and-betty.jpg" data-art data-title="Wilma and Betty" data-meta="Photographed 2014" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-12-wilma-and-betty-thumb.jpg" alt="Two cartoon women, one black-haired in blue and one red-haired in white, sitting close and holding hands on a stone sofa in a cave living room" width="720" height="542" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Wilma and Betty</span>
+          <span class="art-meta">Photographed 2014</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">CV-0223</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/ph-14-untitled-landscape.jpg" data-art data-title="Untitled Landscape" data-meta="Photographed 2012" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/ph-14-untitled-landscape-thumb.jpg" alt="Rounded green hills and a red-branched tree above an ochre shore and bright blue water, under a blue sky with white clouds" width="710" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Untitled Landscape</span>
+          <span class="art-meta">Photographed 2012</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">CV-0224</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/abstract-swirls.jpg" data-art data-title="Abstract Swirls" data-meta="Oil · photographed 2012" data-status="Private collection · Gift">
+          <img src="assets/images/paintings/abstract-swirls-thumb.jpg" alt="Interlocking teardrop swirls in pink, crimson, violet, navy and pale blue" width="720" height="541" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Abstract Swirls</span>
+          <span class="art-meta">Oil · photographed 2012</span>
+          <span class="art-status">Private collection · Gift</span>
+          <span class="art-id">CV-0225</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/chinese-universe-tarot.jpg" data-art data-title="Chinese Universe Tarot" data-meta="Photographed 2008" data-status="Private collection">
+          <img src="assets/images/paintings/chinese-universe-tarot-thumb.jpg" alt="A square canvas hung as a diamond: a white-robed figure with a halo pouring water from a vase among blue waves and lotus flowers" width="717" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Chinese Universe Tarot</span>
+          <span class="art-meta">Photographed 2008</span>
+          <span class="art-status">Private collection</span>
+          <span class="art-id">CV-0226</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/oil-trees.jpg" data-art data-title="Oil Trees" data-meta="Oil · photographed 2008" data-status="Private collection">
+          <img src="assets/images/paintings/oil-trees-thumb.jpg" alt="A row of slender trees in green, orange and brown against a glowing yellow and orange sky" width="720" height="375" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Oil Trees</span>
+          <span class="art-meta">Oil · photographed 2008</span>
+          <span class="art-status">Private collection</span>
+          <span class="art-id">CV-0227</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/white-dragon.jpg" data-art data-title="White Dragon" data-meta="Painting on wood panel · photographed 2018" data-status="Private collection">
+          <img src="assets/images/paintings/white-dragon-thumb.jpg" alt="A white dragon with folded wings perched on a dark rock above the sea, against billowing orange clouds" width="720" height="510" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">White Dragon</span>
+          <span class="art-meta">Painting on wood panel · photographed 2018</span>
+          <span class="art-status">Private collection</span>
+          <span class="art-id">CV-0228</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/mushroom-tower.jpg" data-art data-title="Mushroom Tower" data-meta="Unfinished · photographed 2019" data-status="Lost · discarded by the artist">
+          <img src="assets/images/paintings/mushroom-tower-thumb.jpg" alt="An unfinished canvas of pale blue and yellow washes over a pink ground, with a thin tower sketched at the right" width="720" height="464" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Mushroom Tower</span>
+          <span class="art-meta">Unfinished · photographed 2019</span>
+          <span class="art-status">Lost · discarded by the artist</span>
+          <span class="art-id">CV-0229</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card" data-level="C0" data-archive>
+        <a class="art-link" href="assets/images/paintings/cv-0264-the-jetsons-with-rosie-the-robot.jpg" data-art data-title="The Jetsons with Rosie the Robot" data-meta="Oil / Acrylic · Canvas · 24 × 48 in · 2025" data-status="Lost · discarded by the artist">
+          <img src="assets/images/paintings/cv-0264-the-jetsons-with-rosie-the-robot-thumb.jpg" alt="A wide canvas of a future city under a domed sky in blues, oranges and purples, with Rosie the Robot small at the lower right" width="720" height="365" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">The Jetsons with Rosie the Robot</span>
+          <span class="art-meta">Oil / Acrylic · Canvas · 24 × 48 in · 2025</span>
+          <span class="art-status">Lost · discarded by the artist</span>
+          <span class="art-id">CV-0264</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="contact-block" id="contact" aria-labelledby="contact-heading">
   <div class="below-wrap">
     <div class="eyebrow">Correspondence</div>
@@ -2766,25 +2720,22 @@ main.gx figure{margin:0}
   </div>
 </div>
 
-<script src="assets/data/vault-works.js?v=console1"></script>
+<script src="assets/data/vault-works.js?v=sort1"></script>
 <script src="assets/js/chrysanthemum-bloom.js?v=console1"></script>
-<script src="assets/js/vault.js?v=console1"></script>
-<script src="assets/js/vault-system.js?v=hologram1"></script>
-<script src="assets/js/vault-console.js?v=console1"></script>
-<script src="assets/js/vault-galaxy.js?v=chart2"></script>
+<script src="assets/js/vault.js?v=sort1"></script>
+<script src="assets/js/vault-system.js?v=sort1"></script>
+<script src="assets/js/vault-console.js?v=sort1"></script>
+<script src="assets/js/vault-galaxy.js?v=sort1"></script>
 <script>
 /* ── MODAL CONTENT ── */
 const C={
   vision:{t:'THE VISION',b:'<p>Chrysanthemum Vault is where one artist keeps everything he makes: paintings, boxes, jewelry and odd objects. Come in, wander, and stay as long as you like. Nothing here is in a hurry.</p>'},
   alchemy:{t:'THE ALCHEMY',b:'<p>Most of it starts as something borrowed: a cartoon, a poster, a myth, a photograph, a pile of scrap paint. It gets traced, argued with, repainted by hand and turned into something of his own. Some of it is funny, some is tender, and a fair amount is naked.</p>'},
-  collection:{t:'THE COLLECTION',b:'<p>Paintings. Marquetry. Curiosities. Jewels. An archive. Everything in the Vault is the work of one artist, Karl S. Crismond, made from 2007 to the present in Japan, Italy and Texas.</p>'},
+  collection:{t:'THE COLLECTION',b:'<p>Paintings. Decorative arts. Jewelry and gemstones. Curiosities. An archive. Everything in the Vault is the work of one artist, Karl S. Crismond, made from 2007 to the present in Japan, Italy and Texas.</p>'},
   atelier:{t:'THE ATELIER',b:'<p>The studio is a house in Texas full of canvases, wood panels, gold leaf, veneer and LEGO. Well over a hundred paintings are in progress at any time, and the finished ones end up here.</p>'},
   inquire:{t:'INQUIRE',b:'<p>For acquisition enquiries, commission discussions, or private viewings, we welcome your correspondence.</p><p style="margin-top:22px;font-family:Barlow Semi Condensed,Arial Narrow,Arial,sans-serif;font-size:13px;letter-spacing:.22em;color:rgba(201,161,51,.8)">EMAIL</p><p style="font-size:18px;letter-spacing:.06em"><a href="mailto:contact@chrysanthemumvault.com">contact@chrysanthemumvault.com</a></p>'},
   paintings:{t:'PAINTINGS',b:'<p>Paintings by Karl S. Crismond in oil, acrylic, ink and gold leaf, on canvas and on Japanese wood panels, from 2008 to the present. Finished works are shown here beside a few still in progress; many more are under way in the studio.</p>'},
-  marquetry:{t:'MARQUETRY',b:'<p>Wood veneer work by Karl S. Crismond. The pieces now on the bench, a pair of satyr book covers and a plum-blossom panel after Hiroshige, will be shown here when they are finished.</p>'},
-  curiosities:{t:'CURIOSITIES',b:'<p>Painted boxes, containers and objects by Karl S. Crismond: a caterpillar box, a blue-and-white container, two painted skulls, a displacer beast appendage, six Yule ornaments and a gemstone reliquary still in progress.</p>'},
   jewelry:{t:'JEWELRY',b:'<p>Pendants, keys and a brooch designed by Karl S. Crismond, shown beside the loose cut gemstones from his collection.</p>'},
-  archive:{t:'ARCHIVE',b:'<p>Works not for sale: paintings kept by the artist, paintings given or sold into private collections, works since lost, and the early works of 1990s to 2015, shown for the record.</p>'},
   commissions:{t:'COMMISSIONS',b:'<p>Commissions are welcome: a painting, a painted box, a piece of jewelry. Write with what you have in mind and we can talk it through.</p>'}
 };
 
@@ -2812,7 +2763,9 @@ function openArt(a){
   const more=(a.dataset.more||'').split('|').filter(Boolean).map((u,i)=>{const x=new Image();x.src=u;x.alt=a.dataset.title+', view '+(i+2);return x;});
   const meta=document.createElement('p');meta.textContent=a.dataset.meta;
   const st=document.createElement('span');st.className='art-status';st.textContent=a.dataset.status;
-  body.append(img,...more,meta,st);
+  const extra=[];
+  if(!a.closest('[data-archive]')){const id=(a.parentNode.querySelector('.art-id')||{}).textContent||'';const ask=document.createElement('a');ask.className='art-ask';ask.href='mailto:contact@chrysanthemumvault.com?subject='+encodeURIComponent('Inquiry: '+(id?id+' ':'')+a.dataset.title);ask.textContent='Inquire about this work';extra.push(ask);}
+  body.append(img,...more,meta,st,...extra);
   modalEl.classList.add('art');
   lastFocus=a;
   modalBg.classList.add('open');
@@ -2820,18 +2773,11 @@ function openArt(a){
 }
 /* the sections below belong to the galaxy's first page; a sector or a work is left before going to one */
 function toGalaxy(){if(window.VaultGalaxy)VaultGalaxy.home();}
-/* Gallery views: Paintings shows every piece; Archive shows the not-for-sale and private-collection pieces */
-const galleryEl=document.querySelector('.gallery');
-const galleryIntro=document.getElementById('gallery-intro');
-function setGallery(v){
-  galleryEl.classList.toggle('archive-only',v==='archive');
-  galleryIntro.textContent=galleryIntro.dataset[v==='archive'?'archive':'all'];
-  galleryEl.querySelectorAll('.g-tab').forEach(b=>{const on=b.dataset.gallery===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-}
-document.querySelectorAll('[data-gallery]').forEach(el=>{
+/* the banner's tabs and the links between rooms: leave a sector or a work, then go to the room */
+document.querySelectorAll('[data-goto]').forEach(el=>{
   el.addEventListener('click',e=>{
-    setGallery(el.dataset.gallery);
-    if(el.tagName==='A'){e.preventDefault();toGalaxy();document.getElementById('gallery').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+    e.preventDefault();toGalaxy();closeMobileMenu();
+    document.getElementById(el.dataset.goto).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   });
 });
 /* Jewelry views: Designs or Loose Gemstones (both stay visible without JS) */

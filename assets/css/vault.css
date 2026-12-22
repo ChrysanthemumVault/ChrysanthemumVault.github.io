@@ -195,9 +195,10 @@ details.fwrap.arrow[open] summary::after{content:'  ↓'}
 .grid .heart{fill:var(--gold-bright)}
 .field .grid{animation:gridin .9s ease backwards}
 @keyframes gridin{from{opacity:0}to{opacity:1}}
-/* a stalk from each star's place on the disc: solid above the plane, dotted below it */
+/* a stalk from each star's place on the disc: solid for a finished work, dotted for one in progress, above or below the plane */
 .stalk{fill:none;stroke:rgba(232,201,122,.62);stroke-width:1;transform-box:fill-box;transform-origin:50% 100%;transition:stroke .2s,opacity .3s;animation:rise .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*16ms + 80ms)}
-.stalk.below{stroke-dasharray:1.6 4.4;stroke-linecap:round;stroke-width:1.5;transform-origin:50% 0}
+.stalk.below{transform-origin:50% 0}
+.stalk.wipline{stroke-dasharray:1.6 4.4;stroke-linecap:round;stroke-width:1.5}
 .stalk.on,.stalk.hov{stroke:#fff3cf}
 @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .foot{fill:var(--bg);stroke:rgba(232,201,122,.75);stroke-width:1;transition:opacity .3s;animation:labin .4s ease backwards;animation-delay:calc(var(--i)*16ms + 80ms)}
