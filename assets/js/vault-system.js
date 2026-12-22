@@ -123,7 +123,7 @@ function mount(host,opt){
     cBR.textContent='1 star · '+plural(orbits,'orbit')+' · '+plural(bodies.length-1,'body').replace('bodys','bodies');
     const parts=w.label.split(' · ').map(s=>s.trim()).filter(Boolean),isSize=s=>/\d\s*[×x]\s*\d/.test(s)||/^[ABF]\d\b/.test(s);
     const rows=[['Materials',parts.filter(s=>!isSize(s)).join(' · ')],['Size',parts.filter(isSize).join(' · ')],['Date',w.date||(w.wip?'In progress':'Undated')],
-      ['Status',w.status],['Kind',[V.CLS[w.cls],V.GEN[w.gen]].filter(Boolean).join(' · ')],['Themes',V.themeNames(w).join(', ').replace(/ /g,' ')]];
+      ['Status',w.status],['Kind',[V.CLS[w.cls],V.GEN[w.gen]].filter(Boolean).join(' · ')],['Series',(w.series||[]).join(', ')],['Sector',V.themeNames(w).join(', ').replace(/ /g,' ')]];
     stats.textContent='';rows.forEach(x=>{if(x[1])stats.appendChild(el('div',{},[el('dt',{},x[0]),el('dd',{},x[1])]));});
     prev.disabled=next.disabled=walk.length<2;
     fit();readout();

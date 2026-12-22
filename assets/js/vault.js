@@ -5,20 +5,22 @@
 (function(root){
 'use strict';
 
-/* theme code, its number in the 1000 series, its name, and a line that says what the arm holds */
+/* The twelve sectors. Each work has one home among them. 1000 to 7000 are the painting sectors, sorted by
+   what the picture shows; 8000 to 10,000 are the other rooms; 11,000 is the archive of works no longer
+   with the artist; 12,000, Classified, stands behind the door and is added further down.
+   sector key, its number, its name, and a line that says what it holds */
 const THEME_LIST=[
-  ['WEST',1000,'Western','Cowboys, horses and the open country of the West.'],
-  ['PROP',2000,'Propaganda','The language of posters and advertising, turned to other ends.'],
-  ['MYTH',3000,'Myth &\u00a0Religion','Gods, saints, temples and sacred signs from many traditions.'],
-  ['HIST',4000,'History','People and things out of the past, the court of Alexander among them.'],
-  ['FAN',5000,'Fantasy','Invented worlds: their cities, creatures, maps and towers.'],
-  ['SCI',6000,'Science Fiction','Robots, space stations and cities of the future.'],
-  ['POP',7000,'Pop Culture','Characters from cartoons, comics, games and advertisements, in settings of their own.'],
-  ['LIT',8000,'Literature','Works that begin in a book.'],
-  ['LIFE',9000,'Contemporary Life','Life as it is lived now: work, sport and the home.'],
-  ['NAT',10000,'Nature','Trees, landscapes, flowers and animals.'],
-  ['SYM',11000,'Symbol &\u00a0Allegory','Signs that stand for something else: keys, stars, tarot and vanitas.'],
-  ['OTHER',0,'Other','Portraits and pieces that belong to no single theme.']];
+  ['FLORA',1000,'Flora &\u00a0Fauna','Trees, flowers and creatures, and the land they live in.'],
+  ['TERRA',2000,'Terra Incognita','Lands on no map: invented cities, worlds and skies.'],
+  ['ARCH',3000,'Archetypes','Gods, saints, tarot and vanitas: the old patterns under the stories.'],
+  ['POP',4000,'Pop Culture','Characters a stranger could name, from cartoons, comics, film, games and advertising.'],
+  ['FORM',5000,'The Male Form','Cowboys, working men, athletes, fathers and half-orcs.'],
+  ['PROP',6000,'Propaganda','Posters with a slogan, the Soviet ones first among them.'],
+  ['PORT',7000,'Portraits','The artist and his sitters.'],
+  ['DECO',8000,'Decorative Arts','Boxes, containers, a cabinet panel and ornaments: painted, lined and finished by hand.'],
+  ['JEWEL',9000,'Jewelry &\u00a0Gemstones','Pendants, keys and a brooch in gold, silver and stones.'],
+  ['CURIO',10000,'Curiosities','Painted skulls and specimens.'],
+  ['ARCHIVE',11000,'Archive','Works no longer with the artist: given, sold, lost or scrapped, kept here for the record.']];
 const SUB={'PROP.SOV':'Soviet','PROP.US':'American','MYTH.CLAS':'Classical','MYTH.EGY':'Egyptian','MYTH.SACRED':'Saints, devils and rites',
   'HIST.ANT':'Antiquity','POP.TOON':'Cartoons and strips','POP.COMIC':'Superhero comics','POP.GAME':'Games','POP.FILM':'Film and television',
   'POP.AD':'Advertising characters','LIFE.WORK':'Work','LIFE.SPORT':'Sport','LIFE.MIL':'Military','LIFE.HOME':'Home',
@@ -35,7 +37,8 @@ const code=n=>n>=10000?n.toLocaleString('en-US'):String(n);
 
 function ready(w,i){
   w.n=i;
-  if(!w.arms||!w.arms.length)w.arms=['OTHER'];
+  if(!w.arms||!w.arms.length)w.arms=['ARCHIVE'];
+  w.also=w.also||[];w.series=w.series||[];w.show=w.show||0;w.subs=w.subs||[];
   w.gen=w.genre?w.genre.split('.')[0]:'';
   w.stage=w.archive?'arc':(w.wip?'wip':'fin');
   w.process=w.process||[];w.refs=w.refs||[];w.details=w.details||[];
@@ -46,9 +49,9 @@ const byKey={};works.forEach(w=>{byKey[w.key]=w;});
 /* more works joining the list after the page has begun: the ones from behind the door */
 function add(list){(list||[]).forEach(w=>{if(byKey[w.key])return;ready(w,works.length);works.push(w);byKey[w.key]=w;});}
 
-/* inside an arm: finished first, then in progress, then the archive; newest first within each */
+/* inside a sector: the showcase pieces in the order the artist set, then finished, in progress and archive; newest first within each */
 const rank={fin:0,wip:1,arc:2};
-const order=(a,b)=>rank[a.stage]-rank[b.stage]||(b.year||0)-(a.year||0)||a.n-b.n;
+const order=(a,b)=>(a.show||1e9)-(b.show||1e9)||rank[a.stage]-rank[b.stage]||(b.year||0)-(a.year||0)||a.n-b.n;
 const inArm=k=>works.filter(w=>w.arms.includes(k)).sort(order);
 const themes=THEME_LIST.map(t=>T[t[0]]).filter(t=>works.some(w=>w.arms.includes(t.key)));
 
@@ -73,7 +76,9 @@ function svg(tag,attrs,kids){
 const plural=(n,s)=>n+' '+s+(n===1?'':'s');
 const dateShort=w=>w.year?String(w.year):(w.wip?'In progress':'Undated');
 const themeNames=w=>w.arms.map(a=>T[a].name);
-function subName(s){const top=s.split('.')[0];return SUB[s]?T[top].name+': '+SUB[s]:(T[s]?T[s].name:s);}
+function subName(s){return SUB[s]||'';}
+/* an inquiry by email that names the piece */
+const inquire=w=>'mailto:contact@chrysanthemumvault.com?subject='+encodeURIComponent('Inquiry: '+w.id+' '+w.title);
 
 /* the parts of a work that have something in them: a petal, or a section, for each */
 function sections(w){
@@ -131,16 +136,15 @@ function tomb(w,noTitle){
   rows.forEach(r=>{if(r[1]){dl.appendChild(el('dt',{},r[0]));dl.appendChild(el('dd',{},r[1]));}});
   return dl;
 }
-/* themeHref(key) says where a theme leads on the page that is showing the work */
+/* themeHref(key) says where a sector leads on the page that is showing the work */
 function filed(w,themeHref){
   const ul=el('ul',{class:'filed'});
-  const seen={};
-  w.subs.concat(w.arms).forEach(s=>{
-    const top=s.split('.')[0];if(seen[s]||(!SUB[s]&&seen['_'+top]))return;seen[s]=1;
-    if(SUB[s])seen['_'+top]=1;
-    if(!SUB[s]&&w.subs.some(x=>x!==s&&x.split('.')[0]===top&&SUB[x]))return;   // the narrower name already says it
-    ul.appendChild(el('li',{},[el('span',{class:'k'},'Theme'),el('a',{href:themeHref(top)},subName(s))]));
-  });
+  const link=k=>el('a',{href:themeHref(k)},code(T[k].num)+'\u00a0'+T[k].name);
+  w.arms.forEach(k=>{if(T[k])ul.appendChild(el('li',{},[el('span',{class:'k'},'Sector'),link(k)]));});
+  w.also.forEach(k=>{if(T[k])ul.appendChild(el('li',{},[el('span',{class:'k'},'Also relates to'),link(k)]));});
+  w.series.forEach(s=>ul.appendChild(el('li',{},[el('span',{class:'k'},'Series'),s])));
+  const subj=w.subs.map(s=>SUB[s]).filter(Boolean);
+  if(subj.length)ul.appendChild(el('li',{},[el('span',{class:'k'},'Subject'),subj.join(', ')]));
   if(CLS[w.cls])ul.appendChild(el('li',{},[el('span',{class:'k'},'Kind'),CLS[w.cls]]));
   if(GEN[w.gen])ul.appendChild(el('li',{},[el('span',{class:'k'},'Image'),GEN[w.gen]]));
   ul.appendChild(el('li',{},[el('span',{class:'k'},'Stage'),STAGE[w.stage]]));
@@ -151,10 +155,10 @@ function section(w,id,themeHref){
   if(id==='making')return el('div',{},[el('p',{class:'hint'},'How the piece came about, from the first marks to where it stands.'),thumbs(w.process)]);
   if(id==='details')return el('div',{},[el('p',{class:'hint'},'Parts of the piece seen close.'),thumbs(w.details)]);
   if(id==='refs')return el('div',{},[el('p',{class:'hint'},'Images the artist worked from or was moved by. They are sources and are not his work.'),thumbs(w.refs)]);
-  if(id==='label')return el('div',{},[tomb(w),el('p',{class:'row',style:'margin-top:26px'},el('a',{class:'btn',href:'index.html#contact'},'Inquire about this work'))]);
+  if(id==='label')return el('div',{},[tomb(w),w.stage==='arc'?null:el('p',{class:'row',style:'margin-top:26px'},el('a',{class:'btn',href:inquire(w)},'Inquire about this work'))]);
   if(id==='worlds')return filed(w,themeHref);
   return el('div');
 }
 
-root.Vault={works,byKey,themes,T,add,code,SUB,CLS,GEN,STAGE,inArm,order,el,svg,jump,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
+root.Vault={works,byKey,themes,T,add,code,inquire,SUB,CLS,GEN,STAGE,inArm,order,el,svg,jump,plural,dateShort,themeNames,subName,sections,section,zoom,plate,thumbs,tomb,filed};
 })(window);

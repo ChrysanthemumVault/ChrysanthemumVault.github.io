@@ -19,11 +19,11 @@ const SORTS={
 };
 function fill(id,first,opts){const s=$(id);s.appendChild(el('option',{value:''},first));opts.forEach(o=>s.appendChild(el('option',{value:o[0]},o[1])));}
 const present=fn=>Array.from(new Set(V.works.map(fn).filter(Boolean)));
-fill('f-theme','All themes',V.themes.map(t=>[t.key,t.name+' ('+V.inArm(t.key).length+')']));
+fill('f-theme','All sectors',V.themes.map(t=>[t.key,V.code(t.num)+' '+t.name.replace('\u00a0',' ')+' ('+V.inArm(t.key).length+')']));
 fill('f-kind','All kinds',present(w=>w.cls).map(c=>[c,V.CLS[c]||c]));
 fill('f-image','All images',present(w=>w.gen).map(g=>[g,V.GEN[g]||g]));
 fill('f-stage','All stages',['fin','wip','arc'].map(s=>[s,V.STAGE[s]]));
-[['arranged','Finished first'],['new','Newest first'],['old','Oldest first'],['title','Title, A to Z'],['number','Catalogue number']]
+[['arranged','Showcase first'],['new','Newest first'],['old','Oldest first'],['title','Title, A to Z'],['number','Catalogue number']]
   .forEach(o=>$('f-sort').appendChild(el('option',{value:o[0]},o[1])));
 
 const CTL={q:'f-q',theme:'f-theme',kind:'f-kind',image:'f-image',stage:'f-stage',sort:'f-sort'};
@@ -38,6 +38,7 @@ function text(w){
 function search(){
   const terms=F.q.toLowerCase().split(/\s+/).filter(Boolean);
   results=V.works.filter(w=>{
+    if(w.stage==='arc'&&!F.theme&&!F.stage&&!terms.length)return false;   // the archive is not hung with the rest unless it is asked for
     if(F.theme&&w.arms.indexOf(F.theme)<0)return false;
     if(F.kind&&w.cls!==F.kind)return false;
     if(F.image&&w.gen!==F.image)return false;
@@ -49,7 +50,7 @@ function search(){
 function drawList(){
   search();
   const n=V.works.length,m=results.length,any=Object.keys(DEF).some(k=>k!=='sort'&&F[k]!==DEF[k]);
-  $('g-count').textContent=m===n?plural(n,'work'):'Showing '+m+' of '+plural(n,'work');
+  $('g-count').textContent=any?'Showing '+m+' of '+plural(n,'work'):plural(m,'work')+(n>m?', and '+(n-m)+' more under Sector: Archive':'');
   $('g-clear').hidden=!any;
   const grid=$('g-grid');grid.textContent='';
   $('g-empty').hidden=!!m;
@@ -86,7 +87,7 @@ function showObject(key){
     el('h1',{class:'w-title',tabindex:'-1'},w.title),
     el('p',{class:'w-sub'},[w.date||(w.wip?'In progress':'Undated'),V.CLS[w.cls]].filter(Boolean).join(' · ')),
     V.tomb(w,true),
-    el('p',{class:'row',style:'margin-top:26px'},[el('a',{class:'btn',href:'index.html#contact'},'Inquire about this work'),el('a',{class:'btn',href:'index.html#/star/'+w.key},'See it in the galaxy')])
+    el('p',{class:'row',style:'margin-top:26px'},[w.stage==='arc'?null:el('a',{class:'btn',href:V.inquire(w)},'Inquire about this work'),el('a',{class:'btn',href:'index.html#/star/'+w.key},'See it in the galaxy')])
   ]);
   host.appendChild(el('div',{class:'object'},[el('div',{},V.plate(w)),side]));
   V.sections(w).forEach(s=>{

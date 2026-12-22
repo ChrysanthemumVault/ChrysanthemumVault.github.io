@@ -262,7 +262,7 @@ function mount(o){
       if(ev.detail===0||locked===t.key)enter(t.key,null);            // the keyboard, or a second press: straight in
       else press(t.key);
     });
-    o.banks[n<Math.ceil(o.sectors.length/2)?0:1].appendChild(a);
+    o.banks[(t.num&&t.num<=7000)?0:1].appendChild(a);
     return it;
   });
   function shuffle(){

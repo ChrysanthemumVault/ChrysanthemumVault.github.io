@@ -62,7 +62,7 @@ function buildHome(){
   if(!window.ChrysanthemumBloom||!window.VaultConsole){
     /* without the flower the sectors are still a list of plain links */
     stage.hidden=true;$('readout').hidden=true;
-    sectors.forEach((t,n)=>banks[n<Math.ceil(sectors.length/2)?0:1].appendChild(el('a',{class:'bk lit'+(t.red?' classified':''),href:t.href},[el('span',{class:'bn'},t.name+' ['+t.count+']'),el('span',{class:'bs'},t.num?V.code(t.num):'·')])));
+    sectors.forEach((t,n)=>banks[(t.num&&t.num<=7000)?0:1].appendChild(el('a',{class:'bk lit'+(t.red?' classified':''),href:t.href},[el('span',{class:'bn'},t.name+' ['+t.count+']'),el('span',{class:'bs'},t.num?V.code(t.num):'·')])));
     return;
   }
   /* Where the page asks for it (the home page), the opening plays in full the first time the
@@ -101,6 +101,9 @@ function showHome(){
 const GOLDEN=Math.PI*(3-Math.sqrt(5));
 function rng(seed){let s=0;for(let i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;s=s||7;
   return function(){s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
+/* stars alternate above and below the plane, so a sector fills evenly whatever share of it is finished;
+   a work in progress keeps its ring and its dotted line */
+const SIDE=(w,i)=>i%2===0;
 let arm=null;     // the sector now shown: its key, works, filters, stars and where the page was scrolled
 function showArm(key){
   if(!T[key]||!V.inArm(key).length){location.hash='';return;}
@@ -116,7 +119,7 @@ function showArm(key){
   if(!keep){
     const filters=$('arm-filters');filters.textContent='';
     const uniq=fn=>Array.from(new Set([].concat.apply([],ws.map(fn)).filter(Boolean)));
-    const rows=[['sub','Within',uniq(w=>w.subs.filter(s=>s.indexOf(key+'.')===0)).map(s=>[s,V.SUB[s]||s])],
+    const rows=[['sub','Series',uniq(w=>w.series).map(s=>[s,s])],
       ['cls','Kind',uniq(w=>[w.cls]).map(c=>[c,V.CLS[c]||c])],['gen','Image',uniq(w=>[w.gen]).map(g=>[g,V.GEN[g]||g])],
       ['stage','Stage',['fin','wip','arc'].filter(s=>ws.some(w=>w.stage===s)).map(s=>[s,V.STAGE[s]])]];
     rows.forEach(row=>{
@@ -140,7 +143,7 @@ function showArm(key){
    written under the chart, and every work is listed below. */
 function buildField(){
   const host=$('armfield'),ws=arm.ws,n=ws.length,W=host.clientWidth,key=arm.key;
-  const up=ws.filter(w=>w.stage!=='wip').length,down=n-up;
+  const up=ws.filter((w,i)=>SIDE(w,i)).length,down=n-up;
   let plan=chartPlan(W,up,down,false),labs=[],size=[],lay=null;
   arm.width=W;arm.stars=[];arm.lit=null;
   host.textContent='';host.classList.remove('leaving','still');host.classList.toggle('classified',key==='CLASSIFIED');
@@ -160,7 +163,7 @@ function buildField(){
     /* each name's width, the height of its title over the line, and of its number under it */
     size=labs.map(a=>[a.offsetWidth+2,a.firstChild.offsetHeight,a.offsetHeight-a.firstChild.offsetHeight]);
     /* the room each side of the plane begins with: enough for its names to lie a little under half full */
-    const room=side=>{let a=0;ws.forEach((w,i)=>{if((w.stage!=='wip')===side)a+=(size[i][0]+12)*(size[i][1]+size[i][2]+12);});return a?Math.max(150,a/(W*.47)):34;};
+    const room=side=>{let a=0;ws.forEach((w,i)=>{if(SIDE(w,i)===side)a+=(size[i][0]+12)*(size[i][1]+size[i][2]+12);});return a?Math.max(150,a/(W*.47)):34;};
     let zone=[room(true),room(false)];
     /* more room is given only to the side of the plane where names still collide. The weighing
        a chart may take is limited, so one that cannot be settled never holds the page. */
@@ -211,7 +214,7 @@ function buildField(){
   [gStalk,gStar,gHit].forEach(g=>s.appendChild(g));
   ws.forEach((w,i)=>{
     const t=lay.st[i],d=Math.min(i,26),L=t.lab,a=small?null:labs[i];
-    const stalk=svg('path',{class:'stalk'+(t.up?'':' below'),style:'--i:'+d}),foot=svg('path',{class:'foot',style:'--i:'+d});
+    const stalk=svg('path',{class:'stalk'+(t.up?'':' below')+(w.stage==='wip'?' wipline':''),style:'--i:'+d}),foot=svg('path',{class:'foot',style:'--i:'+d});
     const rad=w.stage==='arc'?2.1:2.9,ray=w.stage==='arc'?7:11;
     const g=svg('g',{class:'pt '+w.stage,style:'--i:'+d+';--tw:'+f(hash01(w.key,3)*4)+'s'},[
       svg('circle',{class:'halo',r:w.stage==='arc'?11:17,fill:'url(#pt-halo)'}),
@@ -415,7 +418,7 @@ function layoutChart(W,ws,size,plan,key,zone){
   const cy=pad+zone[0]+Ry,H=Math.round(cy+Ry+zone[1]+pad),th0=hash01(key,5)*6.283;
   const st=ws.map((w,i)=>{
     const rr=.95*Math.sqrt((i+.55)/(n+.1)),a=th0+i*GOLDEN;
-    return {i:i,up:w.stage!=='wip',fx:cx+Rx*rr*Math.cos(a),fy:cy+Ry*rr*Math.sin(a),hy:0,lab:null,sc:0,want:hash01(w.key,9),turn:0};
+    return {i:i,up:SIDE(w,i),fx:cx+Rx*rr*Math.cos(a),fy:cy+Ry*rr*Math.sin(a),hy:0,lab:null,sc:0,want:hash01(w.key,9),turn:0};
   });
   /* two stalks on the same side of the plane never stand in one line: their feet are eased apart */
   [true,false].forEach(side=>{
@@ -538,7 +541,7 @@ function travel(star){
 function applyFilters(){
   const st=arm.state;arm.order=[];
   arm.stars.forEach((s,i)=>{
-    const w=s.w;s.ok=(!st.sub||w.subs.indexOf(st.sub)>=0)&&(!st.cls||w.cls===st.cls)&&(!st.gen||w.gen===st.gen)&&(!st.stage||w.stage===st.stage);
+    const w=s.w;s.ok=(!st.sub||w.series.indexOf(st.sub)>=0)&&(!st.cls||w.cls===st.cls)&&(!st.gen||w.gen===st.gen)&&(!st.stage||w.stage===st.stage);
     [s.g,s.stalk,s.foot,s.lead,s.a,s.hit,s.li].forEach(x=>{if(x)x.classList.toggle('dim',!s.ok);});
     if(s.a)s.a.setAttribute('tabindex',s.ok?'0':'-1');
     if(s.ok)arm.order.push(i);
@@ -599,6 +602,7 @@ function showStar(key,q){
   const sg=$('star-gallery');
   if(armKey==='CLASSIFIED'){sg.href='eighteen-plus.html';sg.textContent='See it in the 18+ room';}
   else{sg.href='gallery.html#/object/'+w.key;sg.textContent='See it in the gallery';}
+  {const iq=$('star-inquire');if(iq){iq.href=V.inquire(w);iq.hidden=w.stage==='arc'||armKey==='CLASSIFIED'&&false;}}
   /* neighbours in this sector, in the order the sector is walked */
   const list=(arm&&arm.key===armKey&&arm.order.length)?arm.order.map(i=>arm.stars[i].w):V.inArm(armKey);
   const at=list.indexOf(w);
