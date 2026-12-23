@@ -24,6 +24,12 @@
      far(i)        how far along floret i its outermost point lies, 0 to 1 (the end curls back past it)
      flat(i,s)     the same place seen face-on and at rest, in units of the flower's size: for laying
                    things out on the flower once, whatever the screen
+     fold(on,done,now) fold the open flower back into its seed head (the sphere and its lattice), or let it open
+                   again: the bloom run backward, then forward, in a second or two. done() is called when it
+                   has arrived; now=true makes the change at once. While folded, unfurled() says so too, and
+                   anything riding the florets rides them in
+     folded()      how far it is folded, 0 (open) to 1 (the seed head)
+     pause(on)     stop drawing while the flower is out of sight, and start again
      centre(), size(), time(), settled(), count */
 (function(root){
 'use strict';
@@ -65,6 +71,7 @@ var W=0,H=0,S=0,cx=0,cy=0,dpr=1,maxDpr=2,cache=[];
 var kDust=1,lw=1;                          // this screen's share of the dust, and its line weight
 var cs=1,sn=0,cT=1,sT=0,persp=1;          // this frame's view: spin, tilt, eye distance
 var hooks=[],spinOff=0,holdVel=1,holdTo=1,leanNow=0,tDrawn=0,fast=1,burst=1;   // for pages that hang labels on the flower
+var fold=0,foldFrom=0,foldTo=0,foldT0=0,foldMs=1,foldDone=null,paused=false,tEff=0;   // folding back into the seed head, and the moment of the bloom now being drawn
 
 /* ---------- helpers ---------- */
 function clamp(x){return x<0?0:x>1?1:x}
@@ -334,6 +341,7 @@ var OPEN=0,OUTER_OPEN=0;(function(){for(var i=0;i<N;i++){var e=petalStart(i)+dur
    starts until the first share of florets is open, and those first ones begin together. */
 var GATE=T.unfold+.8*T.dur+T.gate*T.stagger, FILL_END=OPEN+1.3;   // a floret's foot has settled when it is four fifths out; the dust follows the settling up to the tip
 function fillStart(i){return Math.max(petalStart(i)+.8*durOf(i),GATE)}
+var FOLD_FROM=Math.max(T.tilt[1],FILL_END+2);      // from here on the bloom has settled: folding starts from this moment
 
 /* ---------- one frame ---------- */
 function draw(t){
@@ -342,16 +350,22 @@ function draw(t){
   if(standalone){ctx.fillStyle='#07080b';ctx.fillRect(0,0,W,H);drawStars(t);}
   else ctx.clearRect(0,0,W,H);                        // the page's own sky shows through
 
+  /* Folding: the bloom is drawn as it was at an earlier moment, back to the instant before the
+     first floret opened, with the sphere and its lattice whole. The turning keeps the clock's own time. */
+  var tr=t, fe=fold>0?ease(fold):0;
+  if(fold>0)t=lerp(Math.min(t,FOLD_FROM),T.unfold,fe);
+  tEff=t;
+
   var Rs=S*.1, Rmax=S*.4;
-  var pSphere=easeOut(seg(t,T.sphere[0],T.sphere[1]));   // quick out of the flash, then settling
-  var pLat=seg(t,T.lattice[0],T.lattice[1]);
+  var pSphere=Math.max(fe,easeOut(seg(t,T.sphere[0],T.sphere[1])));   // quick out of the flash, then settling
+  var pLat=Math.max(fe,seg(t,T.lattice[0],T.lattice[1]));
   var unfoldAll=seg(t,T.unfold,OPEN);
   var pFill=seg(t,GATE,FILL_END);
   var front=pFill*Rmax*1.55;                          // the dust arms behind spread at the same pace
   var done=seg(t,FILL_END-1,FILL_END+2);
   var pTilt=ease(seg(t,T.tilt[0],T.tilt[1]));
-  var spin=spinAt(t)+spinOff, tilt=TILT*pTilt;
-  leanNow=LEAN*pTilt;tDrawn=t;
+  var spin=spinAt(tr)+spinOff, tilt=TILT*pTilt;
+  leanNow=LEAN*pTilt;tDrawn=tr;
   cs=Math.cos(spin);sn=Math.sin(spin);cT=Math.cos(tilt);sT=Math.sin(tilt);persp=S*1.5;
 
   ctx.save();ctx.translate(cx,cy);
@@ -544,13 +558,21 @@ function frame(now){
   }else tNow+=dt;
   if(holdVel!==holdTo){holdVel+=(holdTo-holdVel)*Math.min(1,dt*3.2);if(Math.abs(holdTo-holdVel)<.004)holdVel=holdTo;}
   if(holdVel<1)spinOff-=spinRate(tNow)*dt*(1-holdVel);     // a held flower loses exactly the turn it would have made
+  var arrived=null;
+  if(fold!==foldTo){                                   // folding or opening again, over foldMs
+    if(!foldT0)foldT0=now;
+    var fu=Math.min(1,(now-foldT0)/foldMs);
+    fold=foldFrom+(foldTo-foldFrom)*fu;
+    if(fu>=1){fold=foldTo;arrived=foldDone;foldDone=null;}
+  }
   draw(tNow);
+  if(arrived)arrived();
   if(btn&&tNow>T.end+1)btn.classList.add('show');
-  if(coarse&&tNow>REST_AT+REST_OVER){running=false;rested=true;return;}
+  if(coarse&&tNow>REST_AT+REST_OVER&&fold===foldTo){running=false;rested=true;return;}
   raf=root.requestAnimationFrame(frame);
 }
 function wake(){
-  if(still!==false||rested)return;
+  if(still!==false||rested||paused)return;
   var should=tabVisible&&onScreen&&W>0&&H>0;
   if(should&&!running){running=true;last=0;if(!raf)raf=root.requestAnimationFrame(frame);}
   else if(!should)running=false;
@@ -584,10 +606,23 @@ var api={
   length:T.end, count:N,
   onFrame:function(fn){hooks.push(fn)},
   hold:function(on){holdTo=on?0:1},
+  fold:function(on,done,now){
+    foldTo=on?1:0;foldDone=done||null;
+    if(now||still!==false||!W||!H||fold===foldTo){        // at once: asked for, or a still flower, or nothing to do
+      fold=foldTo;foldDone=null;
+      if(still!==false)draw(still);else if(!running)draw(tNow);
+      if(done)done();
+      return;
+    }
+    foldFrom=fold;foldT0=0;foldMs=Math.max(1,(on?1250:1900)*Math.abs(foldTo-foldFrom));
+    paused=false;rested=false;wake();
+  },
+  folded:function(){return fold},
+  pause:function(on){paused=!!on;if(paused)running=false;else{rested=false;wake();}},
   time:function(){return tDrawn},
-  settled:function(){return tDrawn>=T.tilt[1]},
-  unfurled:function(i){return Math.max(0,Math.min(1,(tDrawn-petalStart(i))/durOf(i)))},   // how far floret i has grown out, 0 to 1
-  opened:function(){return tDrawn>=OUTER_OPEN},            // the outer florets are fully out, though the flower may still be leaning over
+  settled:function(){return tEff>=T.tilt[1]},
+  unfurled:function(i){return Math.max(0,Math.min(1,(tEff-petalStart(i))/durOf(i)))},   // how far floret i has grown out, 0 to 1
+  opened:function(){return tEff>=OUTER_OPEN},              // the outer florets are fully out, though the flower may still be leaning over
 
   centre:function(){return [cx,cy]},
   size:function(){return S},

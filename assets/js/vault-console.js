@@ -232,6 +232,7 @@ function mount(o){
   let going=false,lockAt=0;                 // a sector being entered, and since when its star was locked
   let live=false,watch=!!o.watched&&!reduce,bootAt=0,lastT=-1,lastAct=0,inside=false;
   let last=0,hooked=0,raf=0,dim=0,nudged=-1e9;
+  let away=false;                           // the page is showing the series instead: the sectors' console keeps quiet until it is back
 
   function fit(){W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(root.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(W*dpr));cv.height=Math.max(1,Math.round(H*dpr));}
   fit();if(root.ResizeObserver)new ResizeObserver(()=>{fit();kick();}).observe(cv);else addEventListener('resize',()=>{fit();kick();});
@@ -303,6 +304,7 @@ function mount(o){
     say();kick();
   }
   function say(){
+    if(away)return;
     let a,b;
     if(!live){a='Vault console';b='Coming online';}
     else if(going&&by[locked]){const t=by[locked];a='Entering '+(t.num?'sector '+V.code(t.num):t.plain);b=t.num?t.plain:'';}
@@ -343,10 +345,10 @@ function mount(o){
 
   /* ── the pointer over the flower ── */
   const spot=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
-  stage.addEventListener('pointermove',ev=>{if(ev.pointerType==='touch')return;ptr=spot(ev);if(cur){lastAct=performance.now();kick();}});
+  stage.addEventListener('pointermove',ev=>{if(ev.pointerType==='touch'||away)return;ptr=spot(ev);if(cur){lastAct=performance.now();kick();}});
   stage.addEventListener('pointerleave',()=>{ptr=null;if(target&&!going){target=null;say();}kick();});
   stage.addEventListener('click',ev=>{
-    if(going||!stars||!live||(ev.target.closest&&ev.target.closest('button,a')))return;
+    if(away||going||!stars||!live||(ev.target.closest&&ev.target.closest('button,a')))return;
     touch();
     if(!cur){nudged=performance.now();say();setTimeout(say,2700);return;}
     const p=spot(ev),st=nearest(p[0],p[1]);
@@ -355,7 +357,7 @@ function mount(o){
   rootEl.addEventListener('pointerenter',()=>{inside=true;clearTimeout(dropT);});
   rootEl.addEventListener('pointerleave',ev=>{inside=false;if(ev.pointerType!=='touch'&&soft)drop(260);});
   o.release.addEventListener('click',release);
-  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&cur&&!going&&!gateOpen&&!document.querySelector('#modal-bg.open,dialog[open]'))release();});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&cur&&!away&&!going&&!gateOpen&&!document.querySelector('#modal-bg.open,dialog[open]'))release();});
 
   /* ── one frame of the stars ── */
   function frame(now){
@@ -444,6 +446,14 @@ function mount(o){
   return {
     /* back on the galaxy's first page: nothing lit, and the flower turning */
     reset:function(){going=false;soft=null;locked=null;target=null;ptr=null;apply();kick();},
+    /* the page turns to the series (the Constellation view, the Map) and back: while away nothing is lit, nothing on
+       the flower answers the pointer, and the readout is left to whoever is using it */
+    away:function(yes){
+      yes=!!yes;if(yes===away)return;
+      if(yes){going=false;soft=null;locked=null;target=null;ptr=null;apply();away=true;}
+      else{away=false;apply();}
+      kick();
+    },
     stars:function(){return stars;},
     state:function(){return {cur:cur,locked:locked,soft:soft,live:live,going:going,target:target&&target.key};},
     enter:enter,press:press,rest:rest,release:release,kick:kick

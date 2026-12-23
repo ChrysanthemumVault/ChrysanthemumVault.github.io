@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Barlow+Semi+Condensed:wght@400;500&display=swap" rel="stylesheet"/>
-<link href="assets/css/vault.css?v=sort1" rel="stylesheet"/>
+<link href="assets/css/vault.css?v=series1" rel="stylesheet"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Chrysanthemum Vault","url":"https://chrysanthemumvault.com/","email":"contact@chrysanthemumvault.com","foundingDate":"2025","description":"A private gallery of paintings, decorative arts, jewelry, curiosities and archival works, with bespoke commissions undertaken by appointment."}
 </script>
@@ -336,9 +336,13 @@ main.gx figure{margin:0}
 /* The flower takes the height the window can give it, and the two banks stand close on either
    side of it: on a wide screen the console is let out past the page's column so the flower is
    not made small to fit between them. */
-#v-home{overflow-x:visible;overflow-y:clip}
+/* The section itself runs the full width of the window, so that the console let out past the column is still inside
+   it: a part left outside a box that clips in one direction does not answer the pointer, and on a wide screen that
+   was the outer half of each bank. Its padding keeps everything else in the page's column. */
+#v-home{overflow-x:visible;overflow-y:clip;width:100vw;margin-left:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}
 #v-home .console{--sh:clamp(440px,calc(100vh - 292px),820px);--gap:clamp(8px,1.6vw,26px);
   width:min(calc(100vw - 2*clamp(16px,4vw,48px)),calc(var(--sh)*1.08 + 500px + 2*var(--gap)));position:relative;left:50%;transform:translateX(-50%);column-gap:var(--gap)}
+#v-home .console.series{--sh:clamp(440px,calc(100vh - 322px),820px)}      /* the series' readout is a line taller */
 #v-home .stage{height:var(--sh)}
 #below[hidden]{display:none}
 
@@ -365,8 +369,7 @@ main.gx figure{margin:0}
   .nav-right{margin-left:auto}
   .cats{order:5;flex:0 0 100%;justify-content:space-between;border-top:1px solid rgba(201,161,51,0.2);gap:0}
   .cat{padding:8px 8px 8px}
-  #v-home .console{width:auto;left:auto;transform:none;column-gap:16px}
-  #v-home .stage{height:clamp(300px,min(50vh,88vw),560px)}
+  #v-home .console,#v-home .console.series{--sh:clamp(300px,min(50vh,88vw),560px);width:auto;left:auto;transform:none;column-gap:16px}
 }
 @media(max-width:700px){
   .navbar{position:relative}
@@ -432,22 +435,38 @@ main.gx figure{margin:0}
 <!-- THE GALAXY: the bloom with a star on it for every work, and the sectors in two banks beside it (assets/js/vault-console.js) -->
 <section id="v-home" class="view">
   <div class="gx-head">
-    <h1 tabindex="-1">The Chrysanthemum Galaxy</h1>
-    <p class="lede">The works of Karl S. Crismond. Every work is a star on the flower, and each has one home among the twelve sectors beside it. Choose a sector to light its stars; any lit star leads in.</p>
+    <div class="gx-title">
+      <h1 tabindex="-1">The Chrysanthemum Galaxy</h1>
+      <!-- three ways to see it: the flower and its twelve sectors; the series drawn as constellations; all twelve sectors from above (assets/js/vault-series.js) -->
+      <nav class="modes" aria-label="Three ways to see the galaxy">
+        <a class="mode" id="mode-g" href="#/" aria-current="page">Galaxy</a><a class="mode" id="mode-c" href="#/constellations">Constellations</a><a class="mode" id="mode-m" href="#/map">Map</a>
+      </nav>
+    </div>
+    <p class="lede" id="home-lede">The works of Karl S. Crismond. Every work is a star on the flower, and each has one home among the twelve sectors beside it. Choose a sector to light its stars; any lit star leads in.</p>
   </div>
 
   <div class="console booting" id="console">
     <div class="readout" id="readout">
-      <p class="rd" aria-live="polite"><span class="r1" id="read-1">Vault console</span><span class="r2" id="read-2">Coming online</span></p>
+      <p class="rd" aria-live="polite"><span class="r1" id="read-1">Vault console</span><span class="r2" id="read-2">Coming online</span><span class="r3" id="read-3"></span></p>
     </div>
     <nav class="bank left" id="bank-l" aria-label="Sectors 1000 to 7000: painting"></nav>
+    <nav class="bank left sbank" id="sbank-l" aria-label="The series, the larger half"></nav>
     <div class="stage" id="stage" data-opening="play">
       <canvas id="bloom" aria-hidden="true"></canvas>
       <canvas id="stars" aria-hidden="true"></canvas>
+      <!-- the series' chart, drawn over the folded flower: the Constellation view and the Map -->
+      <div class="cstage" id="cstage" hidden></div>
       <button class="btn release" id="read-release" type="button" hidden>Release</button>
+      <button class="btn release" id="c-release" type="button" hidden>Release</button>
       <button class="btn replay" id="replay" type="button">Replay the opening</button>
     </div>
     <nav class="bank right" id="bank-r" aria-label="Sectors 8000 to 12,000: the other rooms, the archive and Classified"></nav>
+    <nav class="bank right sbank" id="sbank-r" aria-label="The series, the smaller half"></nav>
+  </div>
+  <!-- under the series' chart: the key to its marks, and the held series' works written out as links -->
+  <div id="series-below" hidden>
+    <div id="series-key"></div>
+    <div class="serlist" id="series-list" hidden></div>
   </div>
 
   <p class="hint">Each sector opens on a chart of its works, and every star on that chart opens into a solar system of its own. To see the same works hung plainly, take <a href="gallery.html">the gallery</a>.</p>
@@ -467,6 +486,7 @@ main.gx figure{margin:0}
     <div class="armname"><p class="eyebrow code" id="arm-num"></p><h1 id="arm-name" tabindex="-1"></h1></div>
     <p class="lede" id="arm-lede"></p>
     <p class="count" id="arm-count" aria-live="polite"></p>
+    <div class="seg" id="arm-views" role="group" aria-label="Two views of this sector"><button type="button" id="arm-v-chart" aria-pressed="true">Chart</button><button type="button" id="arm-v-plan" aria-pressed="false">Plan</button></div>
     <details class="fwrap arrow" id="arm-fwrap"><summary>Filter</summary><div class="filters" id="arm-filters"></div></details>
   </header>
   <div class="field chart" id="armfield"></div>
@@ -483,6 +503,23 @@ main.gx figure{margin:0}
   </div>
   <p class="legend"><span><i class="f"></i>Finished: a solid star on a solid line</span><span><i class="w"></i>In progress: a ring on a dotted line</span><span><i class="a"></i>Archive: given, sold, lost or scrapped</span></p>
   <ul class="armlist" id="arm-list" hidden></ul>
+  <!-- THE SECTOR'S PLAN: the same works from above, the sector ruled into a cell for each series that lives in it (assets/js/vault-series.js) -->
+  <div id="armplan">
+    <div class="console plan" id="pconsole">
+      <div class="readout">
+        <p class="rd" aria-live="polite"><span class="r1" id="pread-1"></span><span class="r2" id="pread-2"></span><span class="r3" id="pread-3"></span></p>
+      </div>
+      <nav class="bank left sbank" id="pbank-l" aria-label="Series that keep a cell in this sector"></nav>
+      <div class="stage">
+        <div class="cstage" id="pstage"></div>
+        <button class="btn release" id="p-release" type="button" hidden>Release</button>
+      </div>
+      <nav class="bank right sbank" id="pbank-r" aria-label="Series that pass through this sector"></nav>
+    </div>
+    <p class="hint">The sector seen from above, as a slice of the galaxy with the core at its point. Each series that lives here keeps a cell, and a work stands in the cell of the first series it carries. Rest on a name to draw that series through every cell it crosses, and on toward the sectors that hold the rest of it. A star opens its work.</p>
+    <div id="plan-key"></div>
+    <div class="serlist" id="plan-list"></div>
+  </div>
 </section>
 
 <!-- ONE WORK: the catalogue entry, charted as a planetary system and shown as a hologram (assets/js/vault-system.js): the first reference its star, the other pictures on orbits of their own, the work the largest body on the outermost -->
@@ -2797,12 +2834,13 @@ main.gx figure{margin:0}
   </div>
 </div>
 
-<script src="assets/data/vault-works.js?v=sort1"></script>
-<script src="assets/js/chrysanthemum-bloom.js?v=console1"></script>
+<script src="assets/data/vault-works.js?v=series1"></script>
+<script src="assets/js/chrysanthemum-bloom.js?v=series1"></script>
 <script src="assets/js/vault.js?v=sort1"></script>
 <script src="assets/js/vault-system.js?v=sort1"></script>
-<script src="assets/js/vault-console.js?v=sort1"></script>
-<script src="assets/js/vault-galaxy.js?v=sort1"></script>
+<script src="assets/js/vault-console.js?v=series1"></script>
+<script src="assets/js/vault-series.js?v=series1"></script>
+<script src="assets/js/vault-galaxy.js?v=series1"></script>
 <script>
 /* ── MODAL CONTENT ── */
 const C={

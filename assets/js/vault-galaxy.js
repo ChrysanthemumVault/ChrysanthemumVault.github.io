@@ -6,7 +6,11 @@
    an elbow line; the chart can be taken hold of and tilted. Choosing a star closes a reticle
    on it and opens its catalogue entry, where the work is charted as a planetary system and
    shown as a hologram: its first reference the star, its other pictures on orbits of their
-   own, the work the largest body. */
+   own, the work the largest body.
+   The first page can also be turned to the series (assets/js/vault-series.js): the flower folds
+   into its seed head and the works are drawn as constellations, or all twelve sectors are seen
+   from above as one map. A sector has a second view too, its plan: the sector from above, ruled
+   into a cell for each series that lives in it. */
 (function(){
 'use strict';
 const V=window.Vault,el=V.el,svg=V.svg,jump=V.jump,plural=V.plural,T=V.T;
@@ -44,7 +48,7 @@ function loadClassified(done){
   if(fetching){fetching.push(done);return;}
   fetching=[done];
   const s=document.createElement('script'),end=ok=>{const q=fetching;fetching=null;if(ok)V.add(window.VAULT_CLASSIFIED_WORKS);q.forEach(fn=>fn(ok&&have()));};
-  s.src='assets/data/vault-classified.js?v=console1';
+  s.src='assets/data/vault-classified.js?v=series1';
   s.onload=()=>end(!!window.VAULT_CLASSIFIED_WORKS);s.onerror=()=>{s.remove();end(false);};
   document.head.appendChild(s);
 }
@@ -69,7 +73,7 @@ function buildHome(){
      galaxy is seen in a visit; after that, and on a page that opens on a sector or a work, the
      flower is found already open. Replay shows it again. */
   let seen=true;
-  if(stage.dataset.opening==='play'&&!/^#\/(arm|star)\//.test(location.hash)){
+  if(stage.dataset.opening==='play'&&!/^#\/(arm|star|constellations|map)\b/.test(location.hash)){
     try{seen=!!sessionStorage.getItem('vault-opened');sessionStorage.setItem('vault-opened','1');}catch(e){seen=false;}
   }
   const bloom=ChrysanthemumBloom.mount($('bloom'),seen?{startAt:29,replay:$('replay')}:{replay:$('replay')});
@@ -82,10 +86,76 @@ function buildHome(){
     read:[$('read-1'),$('read-2')],release:$('read-release'),watched:!seen,
     enter:key=>{location.hash='#/arm/'+key;}});
   window.vaultConsole=con;
+  /* the series' chart, seated over the flower when the page is turned to the constellations or the map */
+  if(window.VaultSeries){
+    ser=VaultSeries.chart({root:$('console'),host:$('cstage'),banks:[$('sbank-l'),$('sbank-r')],read:[$('read-1'),$('read-2'),$('read-3')],
+      release:$('c-release'),list:$('series-list'),
+      heart:()=>{const r=$('bloom').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];},
+      address:seriesAddress,
+      /* a star opens its work; a nameless mark leads to the door, and beyond it to Classified with the series still chosen */
+      open:(s,pin)=>{location.hash=s.anon?'#/arm/CLASSIFIED'+(pin?'?series='+encodeURIComponent(pin):''):'#/star/'+s.key+'?arm='+s.home;},
+      sector:planAddress});
+    $('series-key').appendChild(VaultSeries.key());
+    window.vaultSeries=ser;
+  }
 }
-function showHome(){
-  show('home');document.title=homeTitle;
-  if(con)con.reset();
+/* ───────── THREE WAYS TO SEE THE GALAXY ─────────
+   Galaxy: the flower and its twelve sectors. Constellations: the series, each drawn as a
+   figure. Map: all twelve sectors from above. Turning from the galaxy to either of the others,
+   the flower folds back into its seed head and the chart opens out of it; turning back, the
+   chart draws in and the flower opens again. Between the constellations and the map the stars
+   only change places. Each has its own address: #/, #/constellations and #/map, with the held
+   series after it (#/constellations/Smoking?x=Half-orcs). */
+const LEDE={g:$('home-lede').textContent,
+  c:'A series is drawn as a constellation. Every work stands in one sector, and a series finds its works wherever they stand. Choose a series to gather its stars; hold it and choose a second to see which works carry both names.',
+  m:'All twelve sectors seen from above, each ruled into a cell for every series that lives in it. A work stands in the cell of the first series it carries. Choose a series to follow its line from cell to cell, and from sector to sector.'};
+const MODE_TITLE={c:'Constellations · Chrysanthemum Vault',m:'Map of the constellations · Chrysanthemum Vault'};
+let ser=null,homeMode='g',turnNo=0;
+const planAddress=(key,pin)=>{location.hash='#/arm/'+key+'?view=plan'+(pin?'&series='+encodeURIComponent(pin):'');};
+/* the address follows what is held, without adding a step to the way back */
+function seriesAddress(mode,pin,cross){
+  const h='#/'+(mode==='m'?'map':'constellations')+(pin?'/'+encodeURIComponent(pin):'')+(cross?'?x='+encodeURIComponent(cross):'');
+  if(location.hash!==h)try{history.replaceState(null,'',h);}catch(e){}
+  carry(pin);
+}
+/* the held series goes along from the constellations to the map and back */
+function carry(pin){
+  const tail=pin?'/'+encodeURIComponent(pin):'';
+  $('mode-c').setAttribute('href','#/constellations'+tail);$('mode-m').setAttribute('href','#/map'+tail);
+}
+function setMode(mode,pin,cross,atOnce){
+  if(!ser||!con)mode='g';
+  ['g','c','m'].forEach(k=>{const a=$('mode-'+k);if(k===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  $('home-lede').textContent=LEDE[mode];
+  document.title=MODE_TITLE[mode]||homeTitle;
+  carry(mode==='g'?null:pin);
+  if(!ser||!con)return;
+  const box=$('console'),bloom=window.vaultBloom,turn=++turnNo,now=atOnce||reduce;
+  if(mode==='g'){
+    if(homeMode==='g'){con.reset();return;}
+    homeMode='g';
+    ser.hide(()=>{
+      if(turn!==turnNo)return;
+      box.classList.remove('series','many');$('series-below').hidden=true;stage.classList.remove('folded');$('read-3').textContent='';
+      bloom.pause(false);bloom.fold(false,null,now);con.away(false);
+    },now);
+    return;
+  }
+  const opt={pin:pin,cross:cross,instant:now};
+  if(homeMode!=='g'&&box.classList.contains('series')){homeMode=mode;ser.show(mode,opt);return;}     // from one chart to the other: the stars only change places
+  homeMode=mode;con.away(true);
+  bloom.pause(false);
+  bloom.fold(true,()=>{
+    if(turn!==turnNo)return;
+    stage.classList.add('folded');box.classList.add('series');$('series-below').hidden=false;
+    ser.show(mode,opt);
+    setTimeout(()=>{if(turn===turnNo)bloom.pause(true);},600);
+  },now);
+}
+function showHome(mode,pin,cross){
+  const was=current;
+  show('home');
+  setMode(mode||'g',pin||null,cross||null,was!=='home');
   requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('zoom')));
 }
 
@@ -105,12 +175,13 @@ function rng(seed){let s=0;for(let i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt
    a work in progress keeps its ring and its dotted line */
 const SIDE=(w,i)=>i%2===0;
 let arm=null;     // the sector now shown: its key, works, filters, stars and where the page was scrolled
-function showArm(key){
+function showArm(key,q){
   if(!T[key]||!V.inArm(key).length){location.hash='';return;}
   show('arm');
   views.arm.classList.toggle('classified',key==='CLASSIFIED');
+  views.arm.classList.remove('planning');                                  // the chart is measured while it can be seen
   const t=T[key];document.title=t.name.replace(' ',' ')+' · Chrysanthemum Vault';
-  if(arm&&arm.key===key&&arm.width===$('armfield').clientWidth){applyFilters();return;}   // coming back: nothing is rebuilt
+  if(arm&&arm.key===key&&arm.width===$('armfield').clientWidth){armView(q);return;}   // coming back: nothing is rebuilt
   const ws=V.inArm(key),keep=(arm&&arm.key===key)?arm.state:null;
   arm={key:key,ws:ws,state:keep||{sub:'',cls:'',gen:'',stage:''},stars:[],lit:null,order:[],scrollY:0,width:0,left:null,small:false};
   $('arm-num').textContent=t.num?V.code(t.num):'A sector of its own';
@@ -126,7 +197,7 @@ function showArm(key){
       if(row[2].length<2)return;
       const r=el('div',{class:'frow',role:'group','aria-label':row[1]},el('span',{class:'fl'},row[1]));
       [['','All']].concat(row[2]).forEach(o=>{
-        const b=el('button',{type:'button',class:'chip','aria-pressed':String(o[0]==='')},o[1]);
+        const b=el('button',{type:'button',class:'chip','aria-pressed':String(o[0]===''),'data-k':row[0],'data-v':o[0]},o[1]);
         b.addEventListener('click',()=>{arm.state[row[0]]=o[0];r.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');applyFilters();});
         r.appendChild(b);
       });
@@ -135,8 +206,48 @@ function showArm(key){
     $('arm-fwrap').hidden=!filters.children.length;$('arm-fwrap').open=false;
   }
   buildField();
-  applyFilters();
+  armView(q);
 }
+/* A sector has two views. The chart: the disc at a slant, each work a star on a stalk, every
+   name written out. The plan: the same works from above, the sector ruled into a cell for each
+   series that lives in it (assets/js/vault-series.js). The address says which (?view=plan) and
+   may name a series (&series=Smoking): on the plan that series is held; on the chart it is the
+   Series filter. */
+let planApi=null,planMade='';
+function armView(q){
+  q=q||new URLSearchParams('');
+  const plan=q.get('view')==='plan'&&!!window.VaultSeries,name=q.get('series');
+  views.arm.classList.toggle('planning',plan);
+  if(!plan&&arm.width!==$('armfield').clientWidth)buildField();          // the window changed size while the plan was showing
+  if(!plan&&name!=null)pressChip('sub',name);
+  $('arm-v-chart').setAttribute('aria-pressed',String(!plan));$('arm-v-plan').setAttribute('aria-pressed',String(plan));
+  applyFilters();
+  if(!plan)return;
+  $('arm-count').textContent=plural(arm.ws.length,'work')+' · From above';
+  const key=arm.key,host=$('pstage'),made=key+'|'+V.works.length+'|'+host.clientWidth;
+  if(planApi&&planMade===made){planApi.set(name);return;}
+  planMade=made;
+  planApi=VaultSeries.plan({host:host,banks:[$('pbank-l'),$('pbank-r')],read:[$('pread-1'),$('pread-2'),$('pread-3')],release:$('p-release'),list:$('plan-list'),
+    sector:key,pin:name,
+    address:pin=>{try{history.replaceState(null,'',armAddress(key,true,pin));}catch(e){}},
+    open:s=>{arm.scrollY=window.scrollY;arm.left=null;location.hash='#/star/'+s.key+'?arm='+key;},
+    go:planAddress});
+  if(!$('plan-key').firstChild)$('plan-key').appendChild(VaultSeries.key());
+}
+const armAddress=(key,plan,series)=>{const p=[];if(plan)p.push('view=plan');if(series)p.push('series='+encodeURIComponent(series));return '#/arm/'+key+(p.length?'?'+p.join('&'):'');};
+function pressChip(k,v){
+  const chips=[].slice.call($('arm-filters').querySelectorAll('.chip[data-k="'+k+'"]')),hit=chips.filter(c=>c.getAttribute('data-v')===v)[0];
+  if(!hit)return;
+  arm.state[k]=v;chips.forEach(c=>c.setAttribute('aria-pressed',String(c===hit)));
+  if(v)$('arm-fwrap').open=true;
+}
+/* the two buttons that turn the sector from one view to the other; the series in hand goes along */
+[['arm-v-chart',false],['arm-v-plan',true]].forEach(b=>$(b[0]).addEventListener('click',()=>{
+  if(!arm)return;
+  const held=views.arm.classList.contains('planning')?(planApi&&planApi.state().pin):arm.state.sub;
+  try{history.replaceState(null,'',armAddress(arm.key,b[1],held||null));}catch(e){}
+  armView(new URLSearchParams(location.hash.split('?')[1]||''));
+}));
 /* The chart. A wide screen carries every name on the chart, each beside its star. A phone has
    no room for that, and neither has a sector with more stars on one side of the plane than can
    be named side by side: there the chart shows the stars alone, the chosen star's name is
@@ -646,16 +757,19 @@ function route(){
   const behind=(path[0]==='arm'&&path[1]==='CLASSIFIED')||(path[0]==='star'&&path[1]&&!V.byKey[path[1]]&&q.get('arm')==='CLASSIFIED');
   if(behind&&!V.inArm('CLASSIFIED').length&&(window.VAULT_CLASSIFIED||0)){
     if(!current)showHome();
-    const home=()=>{if(location.hash.replace(/^#\/?/,''))location.hash='#/';else route();};
+    /* turning back at the door: to wherever the visitor was on this page (a constellation, the map, a plan), or to the galaxy if the door was the first thing reached */
+    const home=()=>{if(was)history.back();else if(location.hash.replace(/^#\/?/,''))location.hash='#/';else route();};
     if(doorPassed())loadClassified(ok=>{if(ok)route();else home();});
     else if(window.VaultConsole)VaultConsole.gate({red:true,door:true,ready:loadClassified,through:route,back:home,
       lines:['Sector 12,000','Classified',plural(window.VAULT_CLASSIFIED,'work')+' \u00b7 Adults only']});
     else location.href='eighteen-plus.html';
     return;
   }
-  if(path[0]==='arm'&&path[1])showArm(path[1]);
+  if(path[0]==='arm'&&path[1])showArm(path[1],q);
   else if(path[0]==='star'&&path[1])showStar(path[1],q);
-  else showHome();
+  else if(path[0]==='constellations')showHome('c',path[1],q.get('x'));
+  else if(path[0]==='map')showHome('m',path[1]);
+  else showHome('g');
   if(was&&was!==current){
     /* back from a work to the sector it came from: the same place, and the same star lit */
     if(current==='arm'&&was==='star'&&arm===wasArm&&arm.left){
@@ -674,7 +788,11 @@ function route(){
 $('walk-prev').addEventListener('click',()=>step(-1));
 $('walk-next').addEventListener('click',()=>step(1));
 let rz=0;
-addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(current==='arm'&&arm&&arm.width!==$('armfield').clientWidth){buildField();applyFilters();}},220);});
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{
+  if(current!=='arm'||!arm)return;
+  if(views.arm.classList.contains('planning')){armView(new URLSearchParams(location.hash.split('?')[1]||''));return;}   // the plan is drawn again at its new size; the chart waits until it is shown
+  if(arm.width!==$('armfield').clientWidth){buildField();applyFilters();}
+},220);});
 buildHome();
 /* for the home page's own links: leave a sector or a work and stand on the galaxy's first page */
 window.VaultGalaxy={home:function(){if(current&&current!=='home'){history.pushState(null,'','#/');route();}}};
