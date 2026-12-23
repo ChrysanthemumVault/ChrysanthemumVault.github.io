@@ -1548,5 +1548,23 @@
 "Faux Taxidermy"
 ],
 "avail":"keep"
+},
+"CV-0279":{
+"room":"PAINT",
+"home":"FLORA",
+"series":[
+"Chrysanthemums"
+]
+},
+"CV-0280":{
+"room":"PAINT",
+"home":"PROP",
+"also":[
+"FORM"
+],
+"series":[
+"Soviet posters",
+"Smoking"
+]
 }
 }

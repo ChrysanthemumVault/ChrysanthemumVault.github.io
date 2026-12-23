@@ -843,5 +843,15 @@
   "class": "CUR",
   "genre": "",
   "theme": "NAT"
+ },
+ "CV-0279": {
+  "class": "PTG",
+  "genre": "STL.FLOR",
+  "theme": "NAT.FLORA"
+ },
+ "CV-0280": {
+  "class": "PTG",
+  "genre": "FIG.GROUP",
+  "theme": "PROP.SOV"
  }
 }
