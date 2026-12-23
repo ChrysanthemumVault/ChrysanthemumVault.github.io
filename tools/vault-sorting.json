@@ -66,7 +66,13 @@
 },
 "CV-0010":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"also":[
+"FORM"
+],
+"series":[
+"Smoking"
+]
 },
 "CV-0011":{
 "room":"PAINT",
@@ -76,6 +82,13 @@
 ],
 "show":20
 },
+"CV-0012":{
+"room":"PAINT",
+"home":"POP",
+"also":[
+"FORM"
+]
+},
 "CV-0015":{
 "room":"PAINT",
 "home":"TERRA",
@@ -84,6 +97,13 @@
 "FLORA"
 ],
 "avail":"ask"
+},
+"CV-0016":{
+"room":"PAINT",
+"home":"ARCH",
+"also":[
+"POP"
+]
 },
 "CV-0017":{
 "room":"PAINT",
@@ -116,6 +136,16 @@
 ],
 "avail":"ask"
 },
+"CV-0022":{
+"room":"PAINT",
+"home":"ARCH",
+"also":[
+"FORM"
+],
+"series":[
+"Smoking"
+]
+},
 "CV-0023":{
 "room":"PAINT",
 "home":"TERRA",
@@ -143,6 +173,9 @@
 "CV-0028":{
 "room":"PAINT",
 "home":"FORM",
+"also":[
+"PORT"
+],
 "series":[
 "Cowboys"
 ]
@@ -151,6 +184,13 @@
 "room":"PAINT",
 "home":"POP"
 },
+"CV-0030":{
+"room":"PAINT",
+"home":"FORM",
+"also":[
+"TERRA"
+]
+},
 "CV-0031":{
 "room":"PAINT",
 "home":"FORM",
@@ -158,7 +198,8 @@
 "POP"
 ],
 "series":[
-"Frank of Dry Mercy"
+"Frank of Dry Mercy",
+"Cowboys"
 ]
 },
 "CV-0034":{
@@ -166,6 +207,16 @@
 "home":"FORM",
 "series":[
 "Coaches and wrestlers"
+]
+},
+"CV-0035":{
+"room":"PAINT",
+"home":"POP",
+"also":[
+"FORM"
+],
+"series":[
+"Half-orcs"
 ]
 },
 "CV-0036":{
@@ -324,7 +375,8 @@
 "room":"PAINT",
 "home":"FORM",
 "series":[
-"Cowboys"
+"Cowboys",
+"Smoking"
 ]
 },
 "CV-0060":{
@@ -335,7 +387,8 @@
 ],
 "series":[
 "Half-orcs",
-"Cowboys"
+"Cowboys",
+"Smoking"
 ]
 },
 "CV-0061":{
@@ -345,7 +398,8 @@
 "POP"
 ],
 "series":[
-"The Dads"
+"The Dads",
+"Smoking"
 ]
 },
 "CV-0062":{
@@ -355,7 +409,8 @@
 "POP"
 ],
 "series":[
-"The Dads"
+"The Dads",
+"Smoking"
 ]
 },
 "CV-0063":{
@@ -372,7 +427,9 @@
 "POP"
 ],
 "series":[
-"The Dads"
+"The Dads",
+"Smoking",
+"Tarzan"
 ]
 },
 "CV-0066":{
@@ -382,7 +439,15 @@
 "POP"
 ],
 "series":[
-"The Dads"
+"The Dads",
+"Smoking"
+]
+},
+"CV-0067":{
+"room":"PAINT",
+"home":"FORM",
+"series":[
+"Half-orcs"
 ]
 },
 "CV-0068":{
@@ -392,7 +457,16 @@
 "POP"
 ],
 "series":[
-"The Dads"
+"The Dads",
+"Smoking"
+]
+},
+"CV-0069":{
+"room":"PAINT",
+"home":"POP",
+"series":[
+"The Dads",
+"Smoking"
 ]
 },
 "CV-0070":{
@@ -402,7 +476,8 @@
 "POP"
 ],
 "series":[
-"The Dads"
+"The Dads",
+"Smoking"
 ]
 },
 "CV-0071":{
@@ -424,7 +499,8 @@
 "ARCH"
 ],
 "series":[
-"Frank of Dry Mercy"
+"Frank of Dry Mercy",
+"Cowboys"
 ]
 },
 "CV-0075":{
@@ -445,6 +521,17 @@
 "Joe Camel"
 ]
 },
+"CV-0078":{
+"room":"PAINT",
+"home":"POP",
+"also":[
+"FORM"
+],
+"series":[
+"Cowboys",
+"Smoking"
+]
+},
 "CV-0079":{
 "room":"PAINT",
 "home":"POP",
@@ -452,7 +539,9 @@
 "FORM"
 ],
 "series":[
-"Joe Camel"
+"Joe Camel",
+"Cowboys",
+"Smoking"
 ]
 },
 "CV-0080":{
@@ -479,7 +568,27 @@
 "POP"
 ],
 "series":[
-"Half-orcs"
+"Half-orcs",
+"Smoking"
+]
+},
+"CV-0084":{
+"room":"PAINT",
+"home":"POP",
+"also":[
+"FORM"
+],
+"series":[
+"Half-orcs",
+"Cowboys",
+"Smoking"
+]
+},
+"CV-0085":{
+"room":"PAINT",
+"home":"ARCH",
+"series":[
+"Tarot"
 ]
 },
 "CV-0086":{
@@ -576,6 +685,21 @@
 "FLORA"
 ]
 },
+"CV-0100":{
+"room":"PAINT",
+"home":"ARCH",
+"also":[
+"POP"
+]
+},
+"CV-0102":{
+"room":"PAINT",
+"home":"FORM",
+"series":[
+"Coaches and wrestlers",
+"The Dads"
+]
+},
 "CV-0103":{
 "room":"PAINT",
 "home":"POP",
@@ -635,6 +759,13 @@
 "Self-portraits"
 ]
 },
+"CV-0111":{
+"room":"PAINT",
+"home":"ARCH",
+"also":[
+"TERRA"
+]
+},
 "CV-0112":{
 "room":"PAINT",
 "home":"ARCH",
@@ -649,6 +780,9 @@
 "home":"FORM",
 "also":[
 "POP"
+],
+"series":[
+"Smoking"
 ]
 },
 "CV-0114":{
@@ -699,11 +833,19 @@
 "Self-portraits"
 ]
 },
+"CV-0123":{
+"room":"PAINT",
+"home":"FORM",
+"also":[
+"POP"
+]
+},
 "CV-0125":{
 "room":"PAINT",
 "home":"FORM",
 "series":[
-"The Dads"
+"The Dads",
+"Smoking"
 ]
 },
 "CV-0127":{
@@ -711,6 +853,36 @@
 "home":"ARCH",
 "series":[
 "Tarot"
+]
+},
+"CV-0129":{
+"room":"PAINT",
+"home":"PROP",
+"also":[
+"POP"
+],
+"series":[
+"Soviet posters",
+"Winter Soldier",
+"Smoking"
+]
+},
+"CV-0130":{
+"room":"PAINT",
+"home":"FORM",
+"series":[
+"The Dads"
+]
+},
+"CV-0131":{
+"room":"PAINT",
+"home":"FORM",
+"also":[
+"POP"
+],
+"series":[
+"Smoking",
+"The Dads"
 ]
 },
 "CV-0133":{
@@ -727,12 +899,51 @@
 "room":"PAINT",
 "home":"FORM",
 "also":[
-"TERRA"
+"TERRA",
+"POP"
+]
+},
+"CV-0135":{
+"room":"PAINT",
+"home":"FORM",
+"series":[
+"Coaches and wrestlers"
+]
+},
+"CV-0136":{
+"room":"PAINT",
+"home":"POP",
+"series":[
+"Tarzan"
+]
+},
+"CV-0137":{
+"room":"PAINT",
+"home":"ARCH",
+"also":[
+"FORM",
+"POP"
+],
+"series":[
+"Tarzan"
 ]
 },
 "CV-0138":{
 "room":"PAINT",
 "home":"FORM"
+},
+"CV-0139":{
+"room":"PAINT",
+"home":"FLORA"
+},
+"CV-0141":{
+"room":"PAINT",
+"home":"FORM",
+"series":[
+"Coaches and wrestlers",
+"Smoking",
+"The Dads"
+]
 },
 "CV-0142":{
 "room":"PAINT",
@@ -753,7 +964,18 @@
 },
 "CV-0150":{
 "room":"PAINT",
-"home":"FORM"
+"home":"FORM",
+"series":[
+"The Dads"
+]
+},
+"CV-0151":{
+"room":"PAINT",
+"home":"POP",
+"also":[
+"FORM",
+"ARCH"
+]
 },
 "CV-0155":{
 "room":"PAINT",
@@ -819,10 +1041,13 @@
 "room":"PAINT",
 "home":"PROP",
 "also":[
-"POP"
+"POP",
+"FORM"
 ],
 "series":[
-"Soviet posters"
+"Soviet posters",
+"Smoking",
+"The Dads"
 ]
 },
 "CV-0168":{
@@ -850,7 +1075,22 @@
 },
 "CV-0174":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"also":[
+"FORM",
+"TERRA"
+],
+"series":[
+"Conan",
+"Tarzan"
+]
+},
+"CV-0176":{
+"room":"PAINT",
+"home":"ARCH",
+"also":[
+"FORM"
+]
 },
 "CV-0178":{
 "room":"PAINT",
@@ -861,6 +1101,29 @@
 "series":[
 "Tarot",
 "Self-portraits"
+]
+},
+"CV-0180":{
+"room":"PAINT",
+"home":"PROP",
+"also":[
+"FORM"
+],
+"series":[
+"Soviet posters",
+"The Dads",
+"Smoking"
+]
+},
+"CV-0181":{
+"room":"PAINT",
+"home":"PROP",
+"also":[
+"FORM"
+],
+"series":[
+"Soviet posters",
+"Smoking"
 ]
 },
 "CV-0182":{
@@ -880,7 +1143,13 @@
 },
 "CV-0187":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"also":[
+"FORM"
+],
+"series":[
+"The Dads"
+]
 },
 "CV-0188":{
 "room":"PAINT",
@@ -894,6 +1163,13 @@
 ],
 "series":[
 "Trees"
+]
+},
+"CV-0190":{
+"room":"PAINT",
+"home":"POP",
+"series":[
+"Half-orcs"
 ]
 },
 "CV-0191":{
@@ -937,6 +1213,10 @@
 "home":"POP",
 "also":[
 "FORM"
+],
+"series":[
+"Cowboys",
+"Smoking"
 ]
 },
 "CV-0199":{
@@ -1148,11 +1428,25 @@
 "The Jetsons"
 ]
 },
+"CV-0265":{
+"room":"PAINT",
+"home":"FORM",
+"also":[
+"POP"
+],
+"series":[
+"Tarzan",
+"Smoking"
+]
+},
 "CV-0266":{
 "room":"PAINT",
-"home":"PORT",
+"home":"FORM",
 "also":[
-"FORM"
+"PORT"
+],
+"series":[
+"The Dads"
 ]
 },
 "CV-0267":{
@@ -1161,14 +1455,23 @@
 },
 "CV-0268":{
 "room":"PAINT",
-"home":"PORT",
+"home":"FORM",
 "also":[
-"FORM"
+"PORT"
+],
+"series":[
+"Cowboys",
+"The Dads",
+"Smoking"
 ]
 },
 "CV-0269":{
 "room":"PAINT",
-"home":"FORM"
+"home":"FORM",
+"series":[
+"The Dads",
+"Smoking"
+]
 },
 "CV-0270":{
 "room":"PAINT",
@@ -1178,7 +1481,8 @@
 "room":"PAINT",
 "home":"FORM",
 "series":[
-"The Dads"
+"The Dads",
+"Smoking"
 ]
 },
 "CV-0272":{
@@ -1194,5 +1498,55 @@
 "series":[
 "Chrysanthemums"
 ]
+},
+"CV-0274":{
+"room":"PAINT",
+"home":"PROP",
+"also":[
+"FORM"
+],
+"series":[
+"Soviet posters",
+"Smoking"
+]
+},
+"CV-0275":{
+"room":"DECO",
+"home":"DECO",
+"also":[
+"FORM"
+],
+"avail":"keep"
+},
+"CV-0276":{
+"room":"DECO",
+"home":"DECO",
+"also":[
+"FORM",
+"FLORA"
+],
+"avail":"keep"
+},
+"CV-0277":{
+"room":"CURIO",
+"home":"CURIO",
+"also":[
+"FLORA"
+],
+"series":[
+"Faux Taxidermy"
+],
+"avail":"keep"
+},
+"CV-0278":{
+"room":"CURIO",
+"home":"CURIO",
+"also":[
+"FLORA"
+],
+"series":[
+"Faux Taxidermy"
+],
+"avail":"keep"
 }
 }

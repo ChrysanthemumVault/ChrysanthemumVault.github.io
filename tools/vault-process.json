@@ -2831,5 +2831,16 @@
     "alt": "The Jetsons with Rosie the Robot in progress, 13 Mar 2025"
    }
   ]
+ },
+ "CV-0274": {
+  "refs": [
+   {
+    "src": "assets/images/process/cv-0274/reference-01.jpg",
+    "thumb": "assets/images/process/cv-0274/reference-01-thumb.jpg",
+    "tag": "Generated study",
+    "cap": "The poster study the drawing follows, made with an image generator from the artist's prompt.",
+    "alt": "A poster study of a large long-haired man with a mechanical arm seated on red drapery in a prison cell, a smaller man leaning back between his knees, under a line of Cyrillic lettering"
+   }
+  ]
  }
 }

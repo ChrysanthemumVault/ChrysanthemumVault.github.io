@@ -7,7 +7,8 @@ It reads
   index.html                 the cards of every work shown on the home page (title, label, status, images)
   tools/vault-codes.json     each shown work's catalogue codes: class, genre and theme only
   tools/vault-sorting.json   each shown work's room, home sector, cross-references, series, showcase place and
-                             for-sale choice (run tools/apply_sorting.py first: it puts the cards in their rooms)
+                             for-sale choice (run tools/apply_sorting.py first: it puts the cards in their rooms);
+                             the works behind the door take their cross-references and series from it too
   tools/vault-more.json      a short description (alt text) for an extra view named in a card's data-more
   tools/vault-process.json   the pictures chosen for a work, each with a two- or three-word descriptor (tag), a caption
                              and a description: its stages in the making (wip), its references (refs), and close
@@ -145,7 +146,8 @@ for m in re.finditer(r'<figure class="art-card"([^>]*)>(.*?)</figure>', room, re
                        wip=bool(re.search(r'in progress', status, re.I)), archive='data-archive' in attrs,
                        full=full, thumb=thumb, alt=html.unescape(g(r'alt="([^"]*)"')),
                        w=int(g(r'width="(\d+)"') or 0), h=int(g(r'height="(\d+)"') or 0), fw=fw, fh=fh,
-                       cls='PTG', genre='', subs=[], arms=['CLASSIFIED'], process=stages, refs=[], details=views))
+                       cls='PTG', genre='', subs=[], arms=['CLASSIFIED'], also=sorting.get(cv, {}).get('also', []),
+                       series=sorting.get(cv, {}).get('series', []), process=stages, refs=[], details=views))
 js = json.dumps(behind, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 with open(path('assets', 'data', 'vault-classified.js'), 'w', encoding='utf-8') as f:
     f.write("/* Chrysanthemum Vault: the works behind the door (Classified, 12,000).\n"

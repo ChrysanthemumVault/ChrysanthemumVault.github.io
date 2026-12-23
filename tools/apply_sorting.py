@@ -13,7 +13,7 @@ It reads tools/vault-sorting.json, which holds for each catalogue number shown o
   avail    ask (price on request), keep (not for sale) or sale, with price in dollars
 and rewrites index.html so that
   every card says its status as chosen in the catalogue,
-  a card carries data-archive only when the work is no longer with the artist (given, sold, lost or scrapped),
+  a card carries data-archive only when the work is no longer with the artist (given, sold, lost, scrapped or destroyed),
   each grid marked data-room holds that room's cards, showcase pieces first, and the Archive grid holds the rest.
 It can be run again at any time; a second run changes nothing.
 Nothing private belongs in vault-sorting.json: no owners' names and no notes.
@@ -25,7 +25,7 @@ def path(*p): return os.path.join(ROOT, *p)
 sorting = json.load(open(path('tools', 'vault-sorting.json'), encoding='utf-8'))
 page = open(path('index.html'), encoding='utf-8').read()
 
-GONE = re.compile(r'private collection|whereabouts unknown|\blost\b|scrapped|\bsold\b', re.I)
+GONE = re.compile(r'private collection|whereabouts unknown|\blost\b|scrapped|\bsold\b|destroyed', re.I)
 CARD = re.compile(r'[ \t]*<figure class="art-card"[^>]*>.*?</figure>\n', re.S)
 GRID = re.compile(r'(<div class="art-grid" data-room="(\w+)">\n)((?:[ \t]*<figure class="art-card"[^>]*>.*?</figure>\n)*)', re.S)
 
