@@ -19,7 +19,7 @@ const THEME_LIST=[
   ['PORT',7000,'Portraits','The artist and his sitters.'],
   ['DECO',8000,'Decorative Arts','Boxes, containers, a cabinet panel and ornaments: painted, lined and finished by hand.'],
   ['JEWEL',9000,'Jewelry &\u00a0Gemstones','Pendants, keys and a brooch in gold, silver and stones.'],
-  ['CURIO',10000,'Curiosities','Painted skulls and specimens.'],
+  ['CURIO',10000,'Curiosities','Painted skulls, faux taxidermy and specimens in resin.'],
   ['ARCHIVE',11000,'Archive','Works no longer with the artist: given, sold, lost or scrapped, kept here for the record.']];
 const SUB={'PROP.SOV':'Soviet','PROP.US':'American','MYTH.CLAS':'Classical','MYTH.EGY':'Egyptian','MYTH.SACRED':'Saints, devils and rites',
   'HIST.ANT':'Antiquity','POP.TOON':'Cartoons and strips','POP.COMIC':'Superhero comics','POP.GAME':'Games','POP.FILM':'Film and television',

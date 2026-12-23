@@ -818,5 +818,30 @@
   "class": "BOX",
   "genre": "DES",
   "theme": "POP.GAME"
+ },
+ "CV-0274": {
+  "class": "PTG",
+  "genre": "FIG.PAIR",
+  "theme": "PROP.SOV"
+ },
+ "CV-0275": {
+  "class": "BOX",
+  "genre": "DES",
+  "theme": "HIST.ANT"
+ },
+ "CV-0276": {
+  "class": "BOX",
+  "genre": "FIG.GROUP",
+  "theme": "NAT"
+ },
+ "CV-0277": {
+  "class": "CUR",
+  "genre": "",
+  "theme": "POP.GAME + FAN"
+ },
+ "CV-0278": {
+  "class": "CUR",
+  "genre": "",
+  "theme": "NAT"
  }
 }

@@ -322,6 +322,8 @@ html,body{
 .modal.art h2{font-size:15px;letter-spacing:0.2em;padding-bottom:14px;margin-bottom:16px}
 .modal.art img{display:block;max-width:100%;max-height:68vh;margin:0 auto 14px;height:auto;width:auto}
 .modal.art p{font-size:15.5px;line-height:1.6;margin-bottom:4px;text-align:center}
+/* a line under one picture saying what it is, when it is not the painting itself */
+.modal.art p.m-note{font-size:15px;color:var(--gold-bright);max-width:62ch;margin:-4px auto 26px}
 .modal.art .art-status{display:block;text-align:center}
 
 /* ════ BELOW-FOLD CONTENT ════
@@ -439,9 +441,19 @@ html,body{height:auto;min-height:100%}
     <div class="early-head">
       <div class="eyebrow">Painting Archive · Early Works</div>
       <h1 id="early-heading">EARLY WORKS, 1990s TO 2015</h1>
-      <p class="gallery-intro">Paintings made in Louisville, Jacksonville, Japan and Italy between the 1990s and 2015, kept here as a record and apart from the main collection. Dates are taken from when each piece was photographed unless a year is given alone. Where a painting was never photographed, the sketch made for it stands in its place. The present whereabouts of most of these works are unconfirmed.</p>
+      <p class="gallery-intro">Paintings made in Louisville, Jacksonville, Japan and Italy between the 1990s and 2015, kept here as a record and apart from the main collection. Dates are taken from when each piece was photographed unless a year is given alone. Where a painting was never photographed, the sketch made for it stands in its place, or a sketch the artist has since drawn from memory; a colour impression made with an image generator from such a sketch is marked as one. The present whereabouts of most of these works are unconfirmed.</p>
     </div>
     <div class="art-grid">
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/early/cv-0230-blue-beethoven-source-portrait.jpg" data-art data-title="Blue Beethoven" data-meta="The portrait it followed, for an oil on canvas board in cobalt blue alone, 18 × 24 in · Louisville, c. 1996 · the painting was given away and never photographed" data-status="Early work" data-notes="The nineteenth-century portrait the painting was transferred from, in the public domain. The painting rendered it in cobalt blue.">
+          <img src="assets/images/early/cv-0230-blue-beethoven-source-portrait-thumb.jpg" alt="A nineteenth-century portrait of Beethoven in black and white: wild hair, a set brow, a high white collar and a dark coat" width="443" height="640" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Blue Beethoven</span>
+          <span class="art-meta">The portrait it followed, for an oil on canvas board in cobalt blue alone, 18 × 24 in · Louisville, c. 1996 · the painting was given away and never photographed</span>
+          <span class="art-id">CV-0230</span>
+        </figcaption>
+      </figure>
       <figure class="art-card">
         <a class="art-link" href="assets/images/early/cv-0231-blue-alien-whale-sketch.jpg" data-art data-title="Blue Alien Whale" data-meta="Sketch for an oil on canvas, 12 × 24 in · Louisville, 1990s · the painting was sold and never photographed" data-status="Early work">
           <img src="assets/images/early/cv-0231-blue-alien-whale-sketch-thumb.jpg" alt="A sketchbook page in ink: a long whale-like form with a blunt head and forked flukes, with handwritten notes above and below" width="720" height="670" loading="lazy" />
@@ -450,6 +462,26 @@ html,body{height:auto;min-height:100%}
           <span class="art-title">Blue Alien Whale</span>
           <span class="art-meta">Sketch for an oil on canvas, 12 × 24 in · Louisville, 1990s · the painting was sold and never photographed</span>
           <span class="art-id">CV-0231</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/early/cv-0232-vase-of-flowers-with-a-large-peony-memory-sketch.jpg" data-art data-title="Vase of Flowers with a Large Peony" data-meta="Sketch from memory of a watercolor and oil on canvas, 16 × 20 in · Louisville, c. 1999 · the painting was given away and never photographed" data-status="Early work" data-more="assets/images/early/cv-0232-vase-of-flowers-with-a-large-peony-ai-colour-impression.jpg" data-notes="Sketch from memory by the artist, 2026.|Colour impression made with an image generator from that sketch. It is not a photograph of the painting.">
+          <img src="assets/images/early/cv-0232-vase-of-flowers-with-a-large-peony-memory-sketch-thumb.jpg" alt="A marker sketch of a tall vase on a round patio table holding an orange tiger lily, a purple iris and a large pink peony, labelled in the artist&#x27;s hand" width="544" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Vase of Flowers with a Large Peony</span>
+          <span class="art-meta">Sketch from memory of a watercolor and oil on canvas, 16 × 20 in · Louisville, c. 1999 · the painting was given away and never photographed · 2 views</span>
+          <span class="art-id">CV-0232</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/early/cv-0233-meditating-man-with-fairy-memory-sketch.jpg" data-art data-title="Meditating Man with Fairy" data-meta="Sketch from memory of an oil on canvas board, 18 × 24 in · Louisville, c. 1996 · the painting is believed lost" data-status="Early work" data-more="assets/images/early/cv-0233-meditating-man-with-fairy-ai-colour-impression.jpg" data-notes="Sketch from memory by the artist, 2026.|Colour impression made with an image generator from that sketch. It is not a photograph of the painting.">
+          <img src="assets/images/early/cv-0233-meditating-man-with-fairy-memory-sketch-thumb.jpg" alt="An ink sketch of a seated figure in silhouette with a winged figure rising from its head, the wings spread across the panel, a line of mountains below and a tower in the border" width="720" height="515" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Meditating Man with Fairy</span>
+          <span class="art-meta">Sketch from memory of an oil on canvas board, 18 × 24 in · Louisville, c. 1996 · the painting is believed lost · 2 views</span>
+          <span class="art-id">CV-0233</span>
         </figcaption>
       </figure>
       <figure class="art-card">
@@ -463,6 +495,36 @@ html,body{height:auto;min-height:100%}
         </figcaption>
       </figure>
       <figure class="art-card">
+        <a class="art-link" href="assets/images/early/cv-0235-yggdrasil-tree-of-life-memory-sketch.jpg" data-art data-title="Yggdrasil, Tree of Life" data-meta="Sketch from memory of an oil on canvas board, 18 × 24 in · 1999 · private collection; the painting was never photographed" data-status="Early work" data-more="assets/images/early/cv-0235-yggdrasil-tree-of-life-ai-colour-impression.jpg" data-notes="Sketch from memory by the artist, 2026.|Colour impression made with an image generator from that sketch. It is not a photograph of the painting.">
+          <img src="assets/images/early/cv-0235-yggdrasil-tree-of-life-memory-sketch-thumb.jpg" alt="An ink sketch of a tall tree and its roots inside a bordered panel, the corners marked for a knot, a moon and other emblems, with colour notes written in" width="496" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Yggdrasil, Tree of Life</span>
+          <span class="art-meta">Sketch from memory of an oil on canvas board, 18 × 24 in · 1999 · private collection; the painting was never photographed · 2 views</span>
+          <span class="art-id">CV-0235</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/early/cv-0239-black-unicorn-waiting-on-the-storm-memory-sketch.jpg" data-art data-title="Black Unicorn Waiting on the Storm" data-meta="Sketch from memory of an oil on canvas, 30 × 40 in · c. 2000 to 2005 · private collection; the painting was never photographed" data-status="Early work" data-more="assets/images/early/cv-0239-black-unicorn-waiting-on-the-storm-ai-colour-impression.jpg" data-notes="Sketch from memory by the artist, 2026.|Colour impression made with an image generator from that sketch. It is not a photograph of the painting.">
+          <img src="assets/images/early/cv-0239-black-unicorn-waiting-on-the-storm-memory-sketch-thumb.jpg" alt="A marker sketch of a twisting orange tree with blue leaves blown sideways, a small unicorn beneath it and strokes of grey cloud" width="720" height="520" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Black Unicorn Waiting on the Storm</span>
+          <span class="art-meta">Sketch from memory of an oil on canvas, 30 × 40 in · c. 2000 to 2005 · private collection; the painting was never photographed · 2 views</span>
+          <span class="art-id">CV-0239</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/early/cv-0240-red-swirl-memory-sketch.jpg" data-art data-title="Red Swirl" data-meta="Sketch from memory of an oil on canvas, 16 × 20 in · c. 2000 to 2005 · private collection; the painting was never photographed" data-status="Early work" data-more="assets/images/early/cv-0240-red-swirl-ai-colour-impression.jpg" data-notes="Sketch from memory by the artist, 2026.|Colour impression made with an image generator from that sketch. It is not a photograph of the painting.">
+          <img src="assets/images/early/cv-0240-red-swirl-memory-sketch-thumb.jpg" alt="A marker sketch of overlapping loops in red, black and brown filling the page" width="720" height="509" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Red Swirl</span>
+          <span class="art-meta">Sketch from memory of an oil on canvas, 16 × 20 in · c. 2000 to 2005 · private collection; the painting was never photographed · 2 views</span>
+          <span class="art-id">CV-0240</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
         <a class="art-link" href="assets/images/early/cv-0237-view-from-bernheim-forest.jpg" data-art data-title="View from Bernheim Forest" data-meta="Oil, finger painting · Canvas · 16 × 20 in" data-status="Early work">
           <img src="assets/images/early/cv-0237-view-from-bernheim-forest-thumb.jpg" alt="A finger painting of a green hillside under a blue sky of grey and white cloud" width="720" height="578" loading="lazy" />
         </a>
@@ -470,6 +532,16 @@ html,body{height:auto;min-height:100%}
           <span class="art-title">View from Bernheim Forest</span>
           <span class="art-meta">Oil, finger painting · Canvas · 16 × 20 in</span>
           <span class="art-id">CV-0237</span>
+        </figcaption>
+      </figure>
+      <figure class="art-card">
+        <a class="art-link" href="assets/images/early/cv-0236-nainaru-tower-cities-memory-sketch.jpg" data-art data-title="Nainaru Tower Cities" data-meta="Sketch from memory of a watercolor pencil drawing on a small canvas board · Jacksonville, 2007 · the drawing was given away and never photographed" data-status="Early work" data-more="assets/images/early/cv-0236-nainaru-tower-cities-ai-colour-impression.jpg" data-notes="Sketch from memory by the artist, 2026.|Colour impression made with an image generator from that sketch. It is not a photograph of the painting.">
+          <img src="assets/images/early/cv-0236-nainaru-tower-cities-memory-sketch-thumb.jpg" alt="A marker sketch in yellow and green of curving trunks and arches rising like towers, with strokes of foliage" width="720" height="519" loading="lazy" />
+        </a>
+        <figcaption>
+          <span class="art-title">Nainaru Tower Cities</span>
+          <span class="art-meta">Sketch from memory of a watercolor pencil drawing on a small canvas board · Jacksonville, 2007 · the drawing was given away and never photographed · 2 views</span>
+          <span class="art-id">CV-0236</span>
         </figcaption>
       </figure>
       <figure class="art-card">
@@ -737,9 +809,12 @@ function openArt(a){
   document.getElementById('m-title').textContent=a.dataset.title.toUpperCase();
   body.textContent='';
   const urls=[a.getAttribute('href')].concat((a.dataset.more||'').split('|').filter(Boolean));
-  const imgs=urls.map((u,i)=>{const x=new Image();x.src=u;x.alt=i?a.dataset.title+', view '+(i+1):a.querySelector('img').alt;return x;});
+  /* a picture can carry a line of its own (data-notes, in the same order as the pictures): what it is, when it is not the painting */
+  const notes=(a.dataset.notes||'').split('|'),parts=[];
+  urls.forEach((u,i)=>{const x=new Image();x.src=u;x.alt=i?a.dataset.title+(notes[i]?': '+notes[i]:', view '+(i+1)):a.querySelector('img').alt;parts.push(x);
+    if(notes[i]){const c=document.createElement('p');c.className='m-note';c.textContent=notes[i];parts.push(c);}});
   const meta=document.createElement('p');meta.textContent=a.dataset.meta;
-  body.append(...imgs,meta);
+  body.append(...parts,meta);
   lastFocus=a;modalBg.classList.add('open');closeBtn.focus();
 }
 function closeModal(){modalBg.classList.remove('open');if(lastFocus)lastFocus.focus();}
