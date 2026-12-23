@@ -14,6 +14,10 @@
 "also":[
 "FLORA"
 ],
+"series":[
+"Cartography",
+"Environments"
+],
 "show":3,
 "avail":"ask"
 },
@@ -30,8 +34,11 @@
 "home":"TERRA",
 "also":[
 "FLORA",
-"FORM",
 "ARCH"
+],
+"series":[
+"Trees",
+"Environments"
 ],
 "show":2,
 "avail":"keep"
@@ -40,27 +47,49 @@
 "room":"PAINT",
 "home":"POP",
 "series":[
-"Calvin and Hobbes"
+"Calvin and Hobbes",
+"Comics",
+"Saturday Morning Cartoons & TV"
 ]
 },
 "CV-0006":{
 "room":"PAINT",
-"home":"TERRA"
+"home":"TERRA",
+"also":[
+"POP"
+],
+"series":[
+"D&D",
+"Cartography",
+"Environments"
+]
 },
 "CV-0007":{
 "room":"PAINT",
 "home":"FLORA",
+"series":[
+"Creatures"
+],
 "avail":"ask"
 },
 "CV-0008":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"ARCH",
+"also":[
+"TERRA"
+],
+"series":[
+"Environments"
+]
 },
 "CV-0009":{
 "room":"PAINT",
-"home":"TERRA",
+"home":"FLORA",
 "also":[
-"FLORA"
+"TERRA"
+],
+"series":[
+"Environments"
 ],
 "avail":"ask"
 },
@@ -71,6 +100,7 @@
 "FORM"
 ],
 "series":[
+"Saturday Morning Cartoons & TV",
 "Smoking"
 ]
 },
@@ -87,6 +117,9 @@
 "home":"POP",
 "also":[
 "FORM"
+],
+"series":[
+"The Dads"
 ]
 },
 "CV-0015":{
@@ -96,13 +129,22 @@
 "ARCH",
 "FLORA"
 ],
+"series":[
+"Environments",
+"D&D"
+],
 "avail":"ask"
 },
 "CV-0016":{
 "room":"PAINT",
 "home":"ARCH",
 "also":[
-"POP"
+"POP",
+"FORM"
+],
+"series":[
+"The Dads",
+"Nudes"
 ]
 },
 "CV-0017":{
@@ -110,6 +152,9 @@
 "home":"POP",
 "also":[
 "FLORA"
+],
+"series":[
+"Saturday Morning Cartoons & TV"
 ],
 "avail":"ask"
 },
@@ -119,12 +164,19 @@
 "also":[
 "TERRA"
 ],
+"series":[
+"Trees"
+],
 "show":4,
 "avail":"ask"
 },
 "CV-0019":{
 "room":"PAINT",
 "home":"FLORA",
+"series":[
+"Trees",
+"Environments"
+],
 "show":5,
 "avail":"ask"
 },
@@ -149,15 +201,31 @@
 "CV-0023":{
 "room":"PAINT",
 "home":"TERRA",
+"also":[
+"POP"
+],
+"series":[
+"Comics",
+"Environments"
+],
 "show":19
 },
 "CV-0024":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"also":[
+"FLORA"
+],
+"series":[
+"Saturday Morning Cartoons & TV"
+]
 },
 "CV-0025":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"ARCH",
+"series":[
+"Tarot"
+]
 },
 "CV-0026":{
 "room":"PAINT",
@@ -168,7 +236,13 @@
 },
 "CV-0027":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"also":[
+"TERRA"
+],
+"series":[
+"Saturday Morning Cartoons & TV"
+]
 },
 "CV-0028":{
 "room":"PAINT",
@@ -182,13 +256,20 @@
 },
 "CV-0029":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"series":[
+"Comics"
+]
 },
 "CV-0030":{
 "room":"PAINT",
 "home":"FORM",
 "also":[
-"TERRA"
+"POP"
+],
+"series":[
+"Cowboys",
+"Nudes"
 ]
 },
 "CV-0031":{
@@ -199,7 +280,8 @@
 ],
 "series":[
 "Frank of Dry Mercy",
-"Cowboys"
+"Cowboys",
+"Smoking"
 ]
 },
 "CV-0034":{
@@ -225,6 +307,11 @@
 "also":[
 "FORM",
 "TERRA"
+],
+"series":[
+"Cowboys",
+"Environments",
+"Comics"
 ],
 "avail":"ask"
 },
@@ -253,22 +340,35 @@
 },
 "CV-0041":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"ARCH",
+"series":[
+"Reproductions",
+"Tarot"
+]
 },
 "CV-0042":{
 "room":"PAINT",
 "home":"POP",
+"series":[
+"Saturday Morning Cartoons & TV"
+],
 "show":21
 },
 "CV-0043":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"FORM",
+"also":[
+"PORT"
+],
+"series":[
+"Tarot"
+]
 },
 "CV-0044":{
 "room":"PAINT",
 "home":"FLORA",
 "series":[
-"Chrysanthemums"
+"Flowers"
 ]
 },
 "CV-0045":{
@@ -294,9 +394,12 @@
 },
 "CV-0047":{
 "room":"PAINT",
-"home":"ARCH",
+"home":"POP",
 "also":[
-"POP"
+"TERRA"
+],
+"series":[
+"Video Games"
 ],
 "avail":"ask"
 },
@@ -314,7 +417,8 @@
 "FORM"
 ],
 "series":[
-"Tarzan"
+"Tarzan",
+"Comics"
 ],
 "show":24,
 "avail":"ask"
@@ -328,7 +432,13 @@
 },
 "CV-0051":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"also":[
+"TERRA"
+],
+"series":[
+"Saturday Morning Cartoons & TV"
+]
 },
 "CV-0052":{
 "room":"PAINT",
@@ -337,21 +447,36 @@
 "FLORA",
 "POP"
 ],
+"series":[
+"Trees",
+"D&D",
+"Environments"
+],
 "avail":"ask"
 },
 "CV-0053":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"series":[
+"Saturday Morning Cartoons & TV"
+]
 },
 "CV-0055":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"ARCH",
+"also":[
+"FORM"
+],
+"series":[
+"D&D",
+"Tarot"
+]
 },
 "CV-0056":{
 "room":"PAINT",
 "home":"TERRA",
 "series":[
-"Chrysanthemums"
+"Flowers"
 ]
 },
 "CV-0057":{
@@ -369,6 +494,9 @@
 "home":"POP",
 "also":[
 "TERRA"
+],
+"series":[
+"Tarot"
 ]
 },
 "CV-0059":{
@@ -464,6 +592,9 @@
 "CV-0069":{
 "room":"PAINT",
 "home":"POP",
+"also":[
+"FORM"
+],
 "series":[
 "The Dads",
 "Smoking"
@@ -496,7 +627,8 @@
 "room":"PAINT",
 "home":"FORM",
 "also":[
-"ARCH"
+"TERRA",
+"POP"
 ],
 "series":[
 "Frank of Dry Mercy",
@@ -505,11 +637,18 @@
 },
 "CV-0075":{
 "room":"PAINT",
-"home":"FORM"
+"home":"FORM",
+"series":[
+"Coaches and wrestlers",
+"The Dads"
+]
 },
 "CV-0076":{
 "room":"PAINT",
-"home":"FORM"
+"home":"FORM",
+"series":[
+"Coaches and wrestlers"
+]
 },
 "CV-0077":{
 "room":"PAINT",
@@ -529,14 +668,16 @@
 ],
 "series":[
 "Cowboys",
-"Smoking"
+"Smoking",
+"Video Games"
 ]
 },
 "CV-0079":{
 "room":"PAINT",
 "home":"POP",
 "also":[
-"FORM"
+"FORM",
+"PROP"
 ],
 "series":[
 "Joe Camel",
@@ -601,13 +742,22 @@
 "CV-0087":{
 "room":"PAINT",
 "home":"ARCH",
+"also":[
+"TERRA"
+],
+"series":[
+"Environments",
+"Cartography"
+],
 "avail":"ask"
 },
 "CV-0088":{
 "room":"PAINT",
 "home":"POP",
 "series":[
-"Calvin and Hobbes"
+"Calvin and Hobbes",
+"Comics",
+"Saturday Morning Cartoons & TV"
 ],
 "show":23,
 "avail":"keep"
@@ -633,7 +783,8 @@
 "series":[
 "Winter Soldier",
 "Tarot",
-"Soviet posters"
+"Soviet posters",
+"Comics"
 ],
 "show":17,
 "avail":"ask"
@@ -641,17 +792,31 @@
 "CV-0092":{
 "room":"PAINT",
 "home":"POP",
+"series":[
+"Saturday Morning Cartoons & TV"
+],
 "avail":"keep"
 },
 "CV-0093":{
 "room":"PAINT",
 "home":"POP",
+"series":[
+"Cartography",
+"Saturday Morning Cartoons & TV"
+],
 "show":6,
 "avail":"ask"
 },
 "CV-0094":{
 "room":"PAINT",
-"home":"TERRA"
+"home":"TERRA",
+"also":[
+"FLORA"
+],
+"series":[
+"Environments",
+"D&D"
+]
 },
 "CV-0096":{
 "room":"PAINT",
@@ -667,6 +832,12 @@
 "FLORA",
 "POP"
 ],
+"series":[
+"The Dads",
+"D&D",
+"Trees",
+"Environments"
+],
 "avail":"ask"
 },
 "CV-0098":{
@@ -676,6 +847,10 @@
 "POP",
 "TERRA"
 ],
+"series":[
+"Trees",
+"Environments"
+],
 "avail":"ask"
 },
 "CV-0099":{
@@ -683,13 +858,22 @@
 "home":"POP",
 "also":[
 "FLORA"
+],
+"series":[
+"Saturday Morning Cartoons & TV"
 ]
 },
 "CV-0100":{
 "room":"PAINT",
 "home":"ARCH",
 "also":[
-"POP"
+"POP",
+"FORM",
+"TERRA"
+],
+"series":[
+"D&D",
+"Nudes"
 ]
 },
 "CV-0102":{
@@ -707,7 +891,9 @@
 "FLORA"
 ],
 "series":[
-"Calvin and Hobbes"
+"Calvin and Hobbes",
+"Saturday Morning Cartoons & TV",
+"Comics"
 ],
 "show":7,
 "avail":"keep"
@@ -720,8 +906,9 @@
 "POP"
 ],
 "series":[
+"The Dads",
 "Tarzan",
-"The Dads"
+"Nudes"
 ],
 "avail":"ask"
 },
@@ -745,7 +932,8 @@
 "room":"PAINT",
 "home":"POP",
 "series":[
-"The Jetsons"
+"The Jetsons",
+"Saturday Morning Cartoons & TV"
 ]
 },
 "CV-0110":{
@@ -763,7 +951,12 @@
 "room":"PAINT",
 "home":"ARCH",
 "also":[
-"TERRA"
+"TERRA",
+"FORM"
+],
+"series":[
+"D&D",
+"Tarot"
 ]
 },
 "CV-0112":{
@@ -772,6 +965,9 @@
 "also":[
 "FLORA",
 "POP"
+],
+"series":[
+"Creatures"
 ],
 "avail":"keep"
 },
@@ -787,7 +983,10 @@
 },
 "CV-0114":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"ARCH",
+"series":[
+"Tarot"
+]
 },
 "CV-0115":{
 "room":"PAINT",
@@ -821,6 +1020,9 @@
 "also":[
 "TERRA"
 ],
+"series":[
+"Saturday Morning Cartoons & TV"
+],
 "show":18
 },
 "CV-0119":{
@@ -838,6 +1040,9 @@
 "home":"FORM",
 "also":[
 "POP"
+],
+"series":[
+"Nudes"
 ]
 },
 "CV-0125":{
@@ -859,7 +1064,7 @@
 "room":"PAINT",
 "home":"PROP",
 "also":[
-"POP"
+"FORM"
 ],
 "series":[
 "Soviet posters",
@@ -901,6 +1106,10 @@
 "also":[
 "TERRA",
 "POP"
+],
+"series":[
+"Half-orcs",
+"Coaches and wrestlers"
 ]
 },
 "CV-0135":{
@@ -930,11 +1139,17 @@
 },
 "CV-0138":{
 "room":"PAINT",
-"home":"FORM"
+"home":"FORM",
+"series":[
+"Cowboys"
+]
 },
 "CV-0139":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FORM",
+"series":[
+"Nudes"
+]
 },
 "CV-0141":{
 "room":"PAINT",
@@ -952,6 +1167,10 @@
 "FLORA",
 "TERRA",
 "FORM"
+],
+"series":[
+"Environments",
+"Trees"
 ],
 "avail":"ask"
 },
@@ -973,21 +1192,32 @@
 "room":"PAINT",
 "home":"POP",
 "also":[
-"FORM",
-"ARCH"
+"FORM"
+],
+"series":[
+"Video Games"
 ]
 },
 "CV-0155":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"also":[
+"FORM"
+],
+"series":[
+"Comics"
+]
 },
 "CV-0156":{
 "room":"PAINT",
-"home":"ARCH",
+"home":"POP",
 "also":[
 "TERRA",
-"FORM",
-"POP"
+"FORM"
+],
+"series":[
+"Comics",
+"D&D"
 ]
 },
 "CV-0157":{
@@ -996,15 +1226,27 @@
 "also":[
 "FLORA"
 ],
+"series":[
+"Creatures"
+],
 "avail":"ask"
 },
 "CV-0158":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"series":[
+"Saturday Morning Cartoons & TV"
+]
 },
 "CV-0159":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"ARCH",
+"also":[
+"POP"
+],
+"series":[
+"Reproductions"
+]
 },
 "CV-0160":{
 "room":"PAINT",
@@ -1026,16 +1268,30 @@
 "CV-0163":{
 "room":"PAINT",
 "home":"POP",
+"series":[
+"Comics"
+],
 "show":10,
 "avail":"ask"
 },
 "CV-0164":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FLORA",
+"series":[
+"Trees",
+"Environments"
+]
 },
 "CV-0165":{
 "room":"PAINT",
-"home":"ARCH"
+"home":"ARCH",
+"also":[
+"TERRA",
+"FORM"
+],
+"series":[
+"D&D"
+]
 },
 "CV-0167":{
 "room":"PAINT",
@@ -1052,7 +1308,10 @@
 },
 "CV-0168":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FLORA",
+"series":[
+"Flowers"
+]
 },
 "CV-0169":{
 "room":"PAINT",
@@ -1063,6 +1322,9 @@
 "home":"POP",
 "also":[
 "PROP"
+],
+"series":[
+"Video Games"
 ]
 },
 "CV-0173":{
@@ -1082,7 +1344,8 @@
 ],
 "series":[
 "Conan",
-"Tarzan"
+"Tarzan",
+"Comics"
 ]
 },
 "CV-0176":{
@@ -1090,6 +1353,10 @@
 "home":"ARCH",
 "also":[
 "FORM"
+],
+"series":[
+"D&D",
+"Environments"
 ]
 },
 "CV-0178":{
@@ -1139,7 +1406,11 @@
 },
 "CV-0186":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FLORA",
+"series":[
+"Reproductions",
+"Environments"
+]
 },
 "CV-0187":{
 "room":"PAINT",
@@ -1148,12 +1419,17 @@
 "FORM"
 ],
 "series":[
-"The Dads"
+"The Dads",
+"Comics"
 ]
 },
 "CV-0188":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FLORA",
+"series":[
+"Reproductions",
+"Environments"
+]
 },
 "CV-0189":{
 "room":"PAINT",
@@ -1178,11 +1454,17 @@
 "also":[
 "TERRA"
 ],
+"series":[
+"Trees"
+],
 "avail":"keep"
 },
 "CV-0192":{
 "room":"PAINT",
 "home":"FLORA",
+"series":[
+"Creatures"
+],
 "avail":"ask"
 },
 "CV-0194":{
@@ -1198,6 +1480,9 @@
 "also":[
 "POP"
 ],
+"series":[
+"D&D"
+],
 "avail":"ask"
 },
 "CV-0196":{
@@ -1205,6 +1490,9 @@
 "home":"DECO",
 "also":[
 "FLORA"
+],
+"series":[
+"Flowers"
 ],
 "avail":"keep"
 },
@@ -1216,22 +1504,32 @@
 ],
 "series":[
 "Cowboys",
-"Smoking"
+"Smoking",
+"Video Games"
 ]
 },
 "CV-0199":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FLORA",
+"series":[
+"Flowers"
+]
 },
 "CV-0200":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FLORA",
+"series":[
+"Creatures"
+]
 },
 "CV-0201":{
 "room":"DECO",
 "home":"DECO",
 "also":[
 "POP"
+],
+"series":[
+"Reproductions"
 ],
 "avail":"ask"
 },
@@ -1240,6 +1538,9 @@
 "home":"DECO",
 "also":[
 "ARCH"
+],
+"series":[
+"D&D"
 ],
 "show":12,
 "avail":"ask"
@@ -1250,6 +1551,9 @@
 "also":[
 "ARCH",
 "FLORA"
+],
+"series":[
+"Cartography"
 ]
 },
 "CV-0205":{
@@ -1265,6 +1569,9 @@
 "also":[
 "ARCH"
 ],
+"series":[
+"D&D"
+],
 "avail":"ask"
 },
 "CV-0207":{
@@ -1274,11 +1581,17 @@
 "FLORA",
 "TERRA"
 ],
+"series":[
+"Trees"
+],
 "avail":"ask"
 },
 "CV-0208":{
 "room":"DECO",
 "home":"DECO",
+"series":[
+"Ornament"
+],
 "avail":"ask"
 },
 "CV-0209":{
@@ -1288,6 +1601,11 @@
 "POP",
 "TERRA"
 ],
+"series":[
+"D&D",
+"Creatures",
+"Faux Taxidermy"
+],
 "show":22,
 "avail":"ask"
 },
@@ -1296,6 +1614,9 @@
 "home":"JEWEL",
 "also":[
 "ARCH"
+],
+"series":[
+"Ornament"
 ],
 "show":11,
 "avail":"ask"
@@ -1308,8 +1629,8 @@
 "FLORA"
 ],
 "series":[
-"Trees",
-"Keys"
+"Keys",
+"Trees"
 ],
 "show":13,
 "avail":"ask"
@@ -1320,6 +1641,9 @@
 "also":[
 "POP"
 ],
+"series":[
+"Ornament"
+],
 "show":14,
 "avail":"keep"
 },
@@ -1328,6 +1652,9 @@
 "home":"JEWEL",
 "also":[
 "FLORA"
+],
+"series":[
+"Ornament"
 ],
 "avail":"ask"
 },
@@ -1356,6 +1683,9 @@
 "also":[
 "ARCH"
 ],
+"series":[
+"Ornament"
+],
 "avail":"ask"
 },
 "CV-0217":{
@@ -1368,7 +1698,10 @@
 },
 "CV-0220":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"series":[
+"Saturday Morning Cartoons & TV"
+]
 },
 "CV-0221":{
 "room":"PAINT",
@@ -1383,7 +1716,10 @@
 },
 "CV-0223":{
 "room":"PAINT",
-"home":"POP"
+"home":"POP",
+"series":[
+"Saturday Morning Cartoons & TV"
+]
 },
 "CV-0224":{
 "room":"PAINT",
@@ -1425,7 +1761,8 @@
 "room":"PAINT",
 "home":"POP",
 "series":[
-"The Jetsons"
+"The Jetsons",
+"Saturday Morning Cartoons & TV"
 ]
 },
 "CV-0265":{
@@ -1451,7 +1788,11 @@
 },
 "CV-0267":{
 "room":"PAINT",
-"home":"FORM"
+"home":"FORM",
+"series":[
+"Nudes",
+"The Dads"
+]
 },
 "CV-0268":{
 "room":"PAINT",
@@ -1468,6 +1809,9 @@
 "CV-0269":{
 "room":"PAINT",
 "home":"FORM",
+"also":[
+"PORT"
+],
 "series":[
 "The Dads",
 "Smoking"
@@ -1475,11 +1819,18 @@
 },
 "CV-0270":{
 "room":"PAINT",
-"home":"FLORA"
+"home":"FLORA",
+"series":[
+"Flowers"
+]
 },
 "CV-0271":{
 "room":"PAINT",
 "home":"FORM",
+"also":[
+"PORT",
+"ARCH"
+],
 "series":[
 "The Dads",
 "Smoking"
@@ -1496,7 +1847,7 @@
 "room":"PAINT",
 "home":"FLORA",
 "series":[
-"Chrysanthemums"
+"Flowers"
 ]
 },
 "CV-0274":{
@@ -1516,6 +1867,10 @@
 "also":[
 "FORM"
 ],
+"series":[
+"Reproductions",
+"Nudes"
+],
 "avail":"keep"
 },
 "CV-0276":{
@@ -1524,6 +1879,9 @@
 "also":[
 "FORM",
 "FLORA"
+],
+"series":[
+"Trees"
 ],
 "avail":"keep"
 },
@@ -1553,7 +1911,7 @@
 "room":"PAINT",
 "home":"FLORA",
 "series":[
-"Chrysanthemums"
+"Flowers"
 ]
 },
 "CV-0280":{
