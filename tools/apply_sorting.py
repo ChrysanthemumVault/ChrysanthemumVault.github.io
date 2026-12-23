@@ -8,7 +8,8 @@ It reads tools/vault-sorting.json, which holds for each catalogue number shown o
   home     the one sector the work lives in: FLORA 1000, TERRA 2000, ARCH 3000, POP 4000, FORM 5000,
            PROP 6000, PORT 7000 for a painting; the room itself for anything else
   also     other sectors it relates to (cross-references)
-  series   the series it belongs to; a series is drawn as a constellation
+  series   the series it belongs to, in order; a series is drawn as a constellation. The first is where the work
+           stands on its sector's plan (the cell of that series); the others reach it by a line
   show     its place in the showcase, 1 first; showcase pieces lead their room
   avail    ask (price on request), keep (not for sale) or sale, with price in dollars
 and rewrites index.html so that

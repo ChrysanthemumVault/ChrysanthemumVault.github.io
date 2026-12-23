@@ -17,9 +17,17 @@ It reads
   tools/vault-classified-making.json   a descriptor, caption and description for each in-progress picture named in
                              one of those cards' data-more
 and writes
-  assets/data/vault-works.js        the open galaxy and gallery, with only a count of the works behind the door
+  assets/data/vault-works.js        the open galaxy and gallery. Of the works behind the door it carries their number
+                             and, for the constellations, one nameless mark for each: the series it belongs to, its
+                             size and how far along it is. No title, number, picture or description of them is here.
   assets/data/vault-classified.js   the works behind the door, for the Classified sector's chart and systems. The
                              pages load it only after a visitor has said they are an adult.
+
+Every work is also given the two things a star chart shows of it: sz, its size in four steps (1 small, under
+200 square inches; 2 medium, under 500; 3 large, under 1,000; 4 extra large), read from the label, and lv, how far
+along it is (0 no longer with the artist, 1 in progress, 2 finishing, 3 needs varnish, 4 done), read from its status.
+The order of a work's series in tools/vault-sorting.json matters: the first one is where the work stands on a
+sector's plan; the others reach it by a line.
 
 It needs Pillow, to read the size of each picture so the pages can keep its place while it loads.
 
@@ -32,6 +40,37 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def path(*p): return os.path.join(ROOT, *p)
+
+# ---- what a star chart shows of a work: its size in four steps, and how far along it is ----
+PAPER = {'A4': (8.3, 11.7), 'B4': (10.1, 14.3), 'A3': (11.7, 16.5), 'F4': (13.1, 9.5), 'B2': (20.3, 28.7), 'B1': (28.7, 40.6)}
+def _inches(text):
+    total = 0.0
+    for part in text.strip().split():
+        if '/' in part:
+            a, b = part.split('/'); total += float(a) / float(b)
+        else:
+            total += float(part)
+    return total
+def size_step(label, cls):
+    """1 small, 2 medium, 3 large, 4 extra large. A painting with no size on its label is drawn medium;
+    anything that is not a painting is drawn small."""
+    m = re.search(r'(\d+(?: \d+/\d+)?)\s*×\s*(\d+(?: \d+/\d+)?)', label)
+    area = None
+    if m:
+        area = _inches(m.group(1)) * _inches(m.group(2))
+    else:
+        for name, (x, y) in PAPER.items():
+            if re.search(r'\b' + name + r'\b', label):
+                area = x * y; break
+    if area is None:
+        return 2 if cls == 'PTG' else 1
+    return 1 if area < 200 else 2 if area < 500 else 3 if area < 1000 else 4
+def level(status, wip, archive):
+    """0 no longer with the artist, 1 in progress, 2 finishing, 3 needs varnish, 4 done."""
+    if archive: return 0
+    if re.search(r'needs varnish', status, re.I): return 3
+    if re.search(r'finishing', status, re.I): return 2
+    return 1 if wip else 4
 
 codes = json.load(open(path('tools', 'vault-codes.json'), encoding='utf-8'))
 sorting = json.load(open(path('tools', 'vault-sorting.json'), encoding='utf-8'))
@@ -91,17 +130,8 @@ for c in cards:
                       full=c['full'], thumb=c['thumb'], alt=c['alt'], w=c['w'], h=c['h'], fw=fw, fh=fh,
                       cls=code['class'], genre=code['genre'], subs=subs, arms=arms, home=srt['home'],
                       also=srt.get('also', []), series=srt.get('series', []), show=srt.get('show', 0), avail=srt.get('avail', ''),
+                      sz=size_step(label, code['class']), lv=level(c['status'], bool(re.search(r'in progress', c['status'], re.I)), c['archive']),
                       process=p.get('wip', []), refs=p.get('refs', []), details=p.get('detail', []) + views))
-
-js = json.dumps(works, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-with open(path('assets', 'data', 'vault-works.js'), 'w', encoding='utf-8') as f:
-    f.write("/* Chrysanthemum Vault: the works shown in the galaxy and the gallery.\n"
-            "   Made by tools/build_vault_data.py from the home page's cards, the public part of the catalogue codes\n"
-            "   (class, genre, theme) and each work's sorting. Owner names, notes, descriptors, flags and sources are not here. */\n"
-            "window.VAULT_WORKS=" + js + ";\n"
-            "/* how many works stand behind the door (Classified, 12,000): a count only, nothing of the works themselves */\n"
-            "window.VAULT_CLASSIFIED=%d;\n" % len(re.findall(r'<figure class="art-card"', open(path('eighteen-plus.html'), encoding='utf-8').read())))
-print('%d works written to assets/data/vault-works.js' % len(works))
 
 # ---- the works behind the door: the same record for each, from the room's own cards ----
 room = open(path('eighteen-plus.html'), encoding='utf-8').read()
@@ -148,7 +178,9 @@ for m in re.finditer(r'<figure class="art-card"([^>]*)>(.*?)</figure>', room, re
                        full=full, thumb=thumb, alt=html.unescape(g(r'alt="([^"]*)"')),
                        w=int(g(r'width="(\d+)"') or 0), h=int(g(r'height="(\d+)"') or 0), fw=fw, fh=fh,
                        cls=codes.get(cv, {}).get('class', 'PTG'), genre='', subs=[], arms=['CLASSIFIED'], also=sorting.get(cv, {}).get('also', []),
-                       series=sorting.get(cv, {}).get('series', []), process=stages, refs=[], details=views))
+                       series=sorting.get(cv, {}).get('series', []),
+                       sz=size_step(label, codes.get(cv, {}).get('class', 'PTG')), lv=level(status, bool(re.search(r'in progress', status, re.I)), 'data-archive' in attrs),
+                       process=stages, refs=[], details=views))
 js = json.dumps(behind, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 with open(path('assets', 'data', 'vault-classified.js'), 'w', encoding='utf-8') as f:
     f.write("/* Chrysanthemum Vault: the works behind the door (Classified, 12,000).\n"
@@ -156,3 +188,18 @@ with open(path('assets', 'data', 'vault-classified.js'), 'w', encoding='utf-8') 
             "   a visitor has said they are 18 or older; until then it knows nothing of these works but how many there are. */\n"
             "window.VAULT_CLASSIFIED_WORKS=" + js + ";\n")
 print('%d works written to assets/data/vault-classified.js' % len(behind))
+
+# ---- one nameless mark for each work behind the door, for the open pages' constellations ----
+marks = sorted((dict(s=b['series'], z=b['sz'], l=b['lv']) for b in behind), key=lambda m: (json.dumps(m['s'], ensure_ascii=False), m['z'], m['l']))
+js = json.dumps(works, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+with open(path('assets', 'data', 'vault-works.js'), 'w', encoding='utf-8') as f:
+    f.write("/* Chrysanthemum Vault: the works shown in the galaxy and the gallery.\n"
+            "   Made by tools/build_vault_data.py from the home page's cards, the public part of the catalogue codes\n"
+            "   (class, genre, theme) and each work's sorting. Owner names, notes, descriptors, flags and sources are not here. */\n"
+            "window.VAULT_WORKS=" + js + ";\n"
+            "/* how many works stand behind the door (Classified, 12,000) */\n"
+            "window.VAULT_CLASSIFIED=%d;\n"
+            "/* one nameless mark for each of them, so a series can be drawn whole: the series it belongs to (s), its size (z)\n"
+            "   and how far along it is (l). They are in no order that says which work is which. */\n"
+            "window.VAULT_CLASSIFIED_STARS=%s;\n" % (len(behind), json.dumps(marks, ensure_ascii=False, separators=(',', ':'))))
+print('%d works written to assets/data/vault-works.js' % len(works))
