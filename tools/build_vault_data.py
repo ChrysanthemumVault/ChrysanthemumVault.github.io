@@ -120,6 +120,7 @@ for m in re.finditer(r'<figure class="art-card"([^>]*)>(.*?)</figure>', room, re
     cv = cv.group(0)
     seen[cv] = seen.get(cv, 0) + 1
     key = cv + ('-%d' % seen[cv] if seen[cv] > 1 else '')
+    if cv in count: key += '-18'     # a work with a view in the open rooms too: this one is its view behind the door
     title, meta, status = (html.unescape(g(r'data-%s="([^"]*)"' % k)) for k in ('title', 'meta', 'status'))
     parts = [p.strip() for p in meta.split(' · ')]
     dated = [p for p in parts if re.search(r'\b(19|20)\d\d\b', p)]
@@ -146,7 +147,7 @@ for m in re.finditer(r'<figure class="art-card"([^>]*)>(.*?)</figure>', room, re
                        wip=bool(re.search(r'in progress', status, re.I)), archive='data-archive' in attrs,
                        full=full, thumb=thumb, alt=html.unescape(g(r'alt="([^"]*)"')),
                        w=int(g(r'width="(\d+)"') or 0), h=int(g(r'height="(\d+)"') or 0), fw=fw, fh=fh,
-                       cls='PTG', genre='', subs=[], arms=['CLASSIFIED'], also=sorting.get(cv, {}).get('also', []),
+                       cls=codes.get(cv, {}).get('class', 'PTG'), genre='', subs=[], arms=['CLASSIFIED'], also=sorting.get(cv, {}).get('also', []),
                        series=sorting.get(cv, {}).get('series', []), process=stages, refs=[], details=views))
 js = json.dumps(behind, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 with open(path('assets', 'data', 'vault-classified.js'), 'w', encoding='utf-8') as f:
