@@ -500,6 +500,23 @@ main.gx p.bcap{margin:0 0 6px}
   .console.series,.console.plan{grid-template-areas:"read read read" "bl stage br"}
   .console.series .bank.sbank,.console.plan .bank.sbank{max-height:calc(var(--sh) + var(--grow));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent}
 }
+/* a long list of names: the rows closed up where a mouse is in use, then a tab at the foot of the list for the
+   names out of sight and one at its head to come back (assets/js/vault-series.js, fitLists) */
+@media(min-width:1021px) and (pointer:fine){
+  .console.dense .sk{padding-top:3px;padding-bottom:4px}
+  .console.dense .sk::before{top:4px;bottom:5px}
+  .console.dense .sk .sb{margin:3px 0 2px}
+}
+.bmore{position:sticky;z-index:2;display:block;flex:none;height:0;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bmore[hidden]{display:block;visibility:hidden}
+.bmore.up{top:0}
+.bmore.dn{bottom:0}
+.bmore::after{content:attr(data-t);position:absolute;left:0;right:0;display:block;white-space:pre;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:16px;letter-spacing:.2em;line-height:1.2;text-transform:uppercase;color:#fff3cf}
+.bmore.dn::after{bottom:0;padding:30px 6px 4px;background:linear-gradient(to bottom,rgba(10,12,15,0),var(--bg) 56%)}
+.bmore.up::after{top:0;padding:4px 6px 30px;background:linear-gradient(to top,rgba(10,12,15,0),var(--bg) 56%)}
+.bank.left .bmore::after{padding-left:18px}
+.bank.right .bmore::after{padding-right:18px}
+@media(hover:hover){.bmore:hover::after{text-shadow:0 0 14px rgba(255,226,150,.8)}}
 
 /* the charts themselves */
 .schart{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;-webkit-user-select:none;user-select:none}

@@ -407,6 +407,44 @@ function bankItem(sr,count){
   const b=el('button',{type:'button',class:'sk','aria-pressed':'false'},[sn,el('span',{class:'sb'},[bar,com]),ss]);
   return {sr:sr,b:b,bar:bar,com:com,ss:ss};
 }
+/* ───────── A LONG LIST OF NAMES ─────────
+   Beside the stage a list is as tall as the stage and no taller. When its names do not all fit, it is drawn
+   closer: first without the second line under each name (many), then with the rows closed up (dense). Names
+   still out of sight are counted on a tab at the foot of the list, which brings them up when it is pressed,
+   as the wheel or a finger does; a tab at the head takes them back. The tabs take no room of their own. */
+function fitLists(root,banks){
+  if(!root)return;
+  banks.forEach(b=>{if(b._up){b._up.hidden=true;b._dn.hidden=true;}});
+  root.classList.remove('many','dense');
+  const over=()=>banks.some(b=>b.scrollHeight>b.clientHeight+2);
+  if(over()){root.classList.add('many');if(over())root.classList.add('dense');}
+  banks.forEach(listTabs);
+}
+function listTabs(b){
+  if(!b._up||b._up.parentNode!==b){
+    const mk=c=>el('button',{class:'bmore '+c,type:'button',tabindex:'-1','aria-hidden':'true',hidden:''});
+    b._up=mk('up');b._dn=mk('dn');b.insertBefore(b._up,b.firstChild);b.appendChild(b._dn);
+    const turn=d=>{const by=d*Math.max(120,b.clientHeight-96);if(reduce)b.scrollTop+=by;else b.scrollBy({top:by,behavior:'smooth'});};
+    b._up.addEventListener('click',()=>turn(-1));b._dn.addEventListener('click',()=>turn(1));
+    if(!b._watch){b._watch=true;b.addEventListener('scroll',()=>{countLists(b);clearTimeout(b._after);b._after=setTimeout(()=>countLists(b),160);},{passive:true});}
+  }
+  countLists(b);
+}
+function countLists(b){
+  const up=b._up,dn=b._dn;if(!up)return;
+  let above=0,below=0;
+  if(b.scrollHeight>b.clientHeight+2){
+    const r=b.getBoundingClientRect(),ks=b.querySelectorAll('.sk');
+    const head=b.scrollTop>1,foot=b.scrollTop<b.scrollHeight-b.clientHeight-1;
+    for(let i=0;i<ks.length;i++){const q=ks[i].getBoundingClientRect();if(head&&q.top<r.top-1)above++;else if(foot&&q.bottom>r.bottom+1)below++;}
+  }
+  up.hidden=!above;dn.hidden=!below;
+  if(above)up.setAttribute('data-t','\u25B4  '+above+' above');
+  if(below)dn.setAttribute('data-t','\u25BE  '+below+' more');
+}
+let planFit=null,planFitT=0;
+addEventListener('resize',()=>{clearTimeout(planFitT);planFitT=setTimeout(()=>{if(planFit)planFit();},260);});
+
 /* how the names answer the pointer, a finger and the keyboard, for both charts:
    resting on a name shows it for as long as the pointer stays; pressing it holds it */
 function wire(it,api){
@@ -471,11 +509,7 @@ function chart(o){
     top0=top;fitBanks();
   }
   /* where the banks would run past the chart, each name gives up the line under it: what that line says is in the readout */
-  function fitBanks(){
-    if(!o.root)return;
-    o.root.classList.remove('many');
-    if(o.banks.some(b=>b.scrollHeight>b.clientHeight+2))o.root.classList.add('many');
-  }
+  function fitBanks(){fitLists(o.root,o.banks);}
 
   /* Leaving a name lets its figure go a moment later, so that passing from one name to the next
      goes straight from figure to figure and never through the chart at rest. */
@@ -737,6 +771,9 @@ function plan(o){
       wire(it,api);b.appendChild(it.b);items.push(it);
     });
   });
+  const proot=o.banks[0]&&o.banks[0].closest?o.banks[0].closest('.console'):null;
+  planFit=()=>{if(host.clientWidth)fitLists(proot,o.banks);};
+  planFit();
   /* the same works written out, cell by cell: the plan for a keyboard, a screen reader or a small screen */
   if(o.list){
     o.list.textContent='';
@@ -785,7 +822,7 @@ function plan(o){
   const let_go=()=>{st.pin=null;st.hover=null;paint();if(o.address)o.address(null);};
   if(o.release)o.release.onclick=let_go;
   paint();
-  return {set:function(pin){st.pin=Mo.by[pin]&&hereN(Mo.by[pin])?pin:null;paint();},state:function(){return {pin:st.pin,hover:st.hover,small:small,sector:one};},small:small,width:host.clientWidth};
+  return {set:function(pin){st.pin=Mo.by[pin]&&hereN(Mo.by[pin])?pin:null;paint();planFit=()=>{if(host.clientWidth)fitLists(proot,o.banks);};planFit();},state:function(){return {pin:st.pin,hover:st.hover,small:small,sector:one};},small:small,width:host.clientWidth};
 }
 
 root.VaultSeries={chart:chart,plan:plan,key:key,model:model,names:function(){return model().series.map(s=>s.name);},ORDER:ORDER};
